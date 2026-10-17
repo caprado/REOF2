@@ -2,8 +2,10 @@
 #include "demo_loader.h"
 #include "demo_title.h"
 #include "demo_stubs.h"
+#include "demo_single.h"
 #include "../../game/game_data.h"
 #include "../../game/game_state_manager.h"       // setFrameEntryDestructor
+#include "../../game/resource_queue.h"           // handOffToGame / handOffToNetwork
 #include "../../game/install_check.h"            // loadNetworkOverlay
 #include "../../graphics/game_font.h"            // loadFontIndex
 #include "../../audio/sound_bank.h"              // loadStartSoundBank
@@ -17,8 +19,6 @@ DemoOverlayState g_demoOv;
 /* ELF functions not ported yet (stubs in src/stubs.c) */
 extern void func_001d9170(int32_t* textureHandles);   // loads pit_tex\demo_com.tex, fills the handle list
 extern void func_001d9260(void);                       // releases the demo textures (0x1d3ae0(1, 0xf), 0x18db10)
-extern void func_001b7970(void);                       // hands entry 4 to game.bin, queues slot 8 / 9
-extern void func_001b79d0(void);                       // hands entry 4 to netwk.bin, queues slot 9
 
 /**
  * @category game/ui
@@ -97,14 +97,14 @@ static void finishSubMenu(DemoMenuWork* work) {
             clearPointerArray();                                  // 0x543b48 jal 0x1af240
             g_game.menuSeqWord6348 = 0;
             g_game.state37d2 = 0;                                 // delay slot of jal 0x1b7970
-            func_001b7970();
+            handOffToGame();                                      // 0x543b58 jal 0x1b7970
             break;
         case 1:                                                   // 0x543b68
             func_001d9260();
             clearPointerArray();
             g_game.state37d2 = 1;
             g_game.menuSeqWord6348 = 0;                           // delay slot of jal 0x1b79d0
-            func_001b79d0();
+            handOffToNetwork();                                   // 0x543b84 jal 0x1b79d0
             break;
         default:                                                  // 0x543b94
             resetTitleMenu(work);
@@ -125,7 +125,7 @@ static void finishSubMenu(DemoMenuWork* work) {
  */
 static void updateSubMenu(DemoMenuWork* work) {
     switch (work->selectedItem) {
-        case 0: demo_func_00550d50(work); break;
+        case 0: updateSingleSubMenu(work); break;                     // 0x550d50
         case 1: demo_func_00551060(work); break;
         case 2: demo_func_00551370(work); break;
         case 3: demo_func_00551680(work); break;
@@ -165,6 +165,7 @@ static void updateDemoOverlay(void) {
 
     g_demoOv.pressStartAlpha = 0;                                                 // Windows: new tick, drop last tick's draw requests
     g_demoOv.captionVisible = 0;
+    g_demoOv.subMenuVisible = 0;
 
     switch (work->mode) {
         case 0: updateMovieSequences(work); break;                                // 0x543314 jal 0x543350

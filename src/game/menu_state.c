@@ -7,8 +7,8 @@
 // byte 0 == 1 means the controller on that port is open and connected.
 
 // The menu state block at 0x00307f90 (0x1c bytes) lives in GameData:
-//   +0x00 sequenceActive, +0x01 gameStateFlag, +0x0c menuState1 (= currentTimer),
-//   +0x0e menuState2 (= sequenceIndex), +0x10 menuState3, +0x14 sequenceArray, +0x18 sequenceCount
+//   +0x00 sequenceActive (pad connected), +0x01 gameStateFlag (vibration sequence running),
+//   +0x0c menuState1 (frames left), +0x0e menuState2 (step), +0x10 menuState3 (sequence address)
 
 /**
  * @category game/menu
@@ -25,12 +25,8 @@ void initializeMenuState(void) {
     g_game.sequenceActive = 0;
     g_game.gameStateFlag = 0;
     g_game.menuState1 = 0;
-    g_game.currentTimer = 0;
     g_game.menuState2 = 0;
-    g_game.sequenceIndex = 0;
     g_game.menuState3 = 0;
-    g_game.sequenceArray = NULL;
-    g_game.sequenceCount = 0;
 }
 
 /**
@@ -73,10 +69,8 @@ void updateMenuSequence(int32_t index) {
         // Original: sb $zero, 0($a2)
         g_game.sequenceActive = 0;
         g_game.menuState1 = 0;
-        g_game.currentTimer = 0;
-        g_game.menuState2 = 0;
-        g_game.sequenceIndex = 0;
-        g_game.menuState3 = 0;
+            g_game.menuState2 = 0;
+            g_game.menuState3 = 0;
 
         // Original: sb $zero, 1($a2) (in delay slot of branch)
         g_game.gameStateFlag = 0;
@@ -103,7 +97,7 @@ static const uint32_t s_menuSequenceTable[9] = {
  */
 void startMenuSequence(int32_t unused, int32_t index) {
     (void)unused;
-    if (g_game.systemStateBuffer[0x2f] == 0) {          // 0x3137cf
+    if (g_game.vibrationEnabled == 0) {                 // 0x3137cf
         return;
     }
     if (g_game.sequenceActive == 0) {
@@ -114,9 +108,7 @@ void startMenuSequence(int32_t unused, int32_t index) {
     }
     g_game.menuState3 = s_menuSequenceTable[index];
     g_game.menuState2 = 0;
-    g_game.sequenceIndex = 0;
     g_game.menuState1 = 1;
-    g_game.currentTimer = 1;
     g_game.gameStateFlag = 1;
 }
 

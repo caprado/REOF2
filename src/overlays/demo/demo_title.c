@@ -78,7 +78,8 @@ static void titleDebugHook(DemoMenuWork* work) {
  * @overlay demo.bin (BIN/1.DAT, slot 1)
  * @description Main menu panel: a 6-step reveal animation on work->step (jump table 0x56c150)
  *              followed by the sprite draw loop. Step 0 seeds sprites 3-9 from the tables and
- *              jumps to step 3 (title and items darken from white to grey); step 4 blinks the
+ *              jumps to step 3 (sprite 0 and 1 colours step down by 0x22 / 0x0a and clamp at 0x55 /
+ *              0xcd); step 4 blinks the
  *              chosen item five times; step 5 re-greys the items when the cursor moved. Steps 1
  *              and 2 animate the artwork sprites and are entered from other panel states.
  * @windows_compatibility high
@@ -150,12 +151,12 @@ void updateMenuPanel(DemoMenuWork* work) {
             }
             case 3: {                                                     // 0x55055c: title and items darken
                 int32_t v = (int32_t)((uint32_t)work->spriteParam[0][2] & 0xff) - 0x22;
-                if (v >= 0x56) {
+                if (v < 0x56) {                                           // 0x550564 slti / beqz: clamp from below
                     v = 0x55;
                 }
                 work->spriteParam[0][2] = (int32_t)(0xff000000u | ((uint32_t)v << 16) | ((uint32_t)v << 8) | (uint32_t)v);
                 v = (int32_t)((uint32_t)work->spriteParam[1][2] & 0xff) - 0xa;
-                if (v >= 0xce) {
+                if (v < 0xce) {                                           // 0x550598 slti / beqz
                     v = 0xcd;
                 }
                 work->spriteParam[1][2] = (int32_t)(0xff000000u | ((uint32_t)v << 16) | ((uint32_t)v << 8) | (uint32_t)v);

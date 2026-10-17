@@ -205,6 +205,19 @@ static void renderDemoOverlay(void) {
         int y = (s_demoSpriteParam[13][0] >> 16) & 0xffff;
         drawGameTextShadowEx("PRESS START BUTTON", x, y, a, a, a, 0.1f * a, 0.1f * a, 0.5f * a);
     }
+    if (work->mode == 2 && work->selectedItem == 0 && g_demoOv.subMenuVisible) {
+        // SINGLE PLAY sub-menu: two items (choice 0 starts the character select, 1 the load screen)
+        static const char* const s_singleItems[2] = { "NEW GAME", "LOAD GAME" };
+        for (i = 0; i < 2; i++) {
+            float c = (work->cursor == i) ? 1.0f : 0.33f;
+            int x = (640 - (int)strlen(s_singleItems[i]) * 14) / 2;
+            drawGameTextShadowEx(s_singleItems[i], x, 300 + i * 20, c, c, c, 0.1f, 0.1f, 0.5f);
+        }
+    }
+    if (work->mode == 2 && work->selectedItem == 0 && work->state == 5 && work->menuChoice == 0 &&
+        g_demoOv.select != NULL && g_demoOv.select->state >= 8) {
+        drawGameTextShadowEx("CHARACTER SELECT (screens not ported yet)", 40, 410, 0.8f, 0.8f, 0.8f, 0.1f, 0.1f, 0.5f);
+    }
     if (work->mode == 1 && work->state >= 3) {
         for (i = 4; i < 10; i++) {
             uint32_t c;

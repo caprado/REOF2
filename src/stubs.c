@@ -76,14 +76,12 @@ void func_001dd810(int32_t a0) { (void)a0; }
 /* demo.bin title flow (src/overlays/demo) */
 void func_001d9170(int32_t* textureHandles) { (void)textureHandles; }   // loads pit_tex\\demo_com.tex and fills the handle list
 void func_001d9260(void) {}        // releases the demo textures: 0x1d3ae0(1, 0xf), 0x18db10
-void func_001b7970(void) {         // hand-off to game.bin: 0x1afb40 mode -> 0x1b7720(0x5ce690, 4) + queue slot 8 / 9 (chunk 2b)
-    static int32_t s_reported = 0;
-    if (!s_reported) { s_reported = 1; printf("[stub] func_001b7970: game.bin hand-off not ported yet\n"); fflush(stdout); }
-}
-void func_001b79d0(void) {         // hand-off to netwk.bin: 0x1b7720(0x594050, 4) + queue slot 9 (chunk 2b)
-    static int32_t s_reported = 0;
-    if (!s_reported) { s_reported = 1; printf("[stub] func_001b79d0: netwk.bin hand-off not ported yet\n"); fflush(stdout); }
-}
+int32_t func_001d6fc0(void* buffer) { (void)buffer; return 0; }        // size of the item message data (spitem2.dat) in the additional buffer: nothing loaded yet
+void func_001d9290(int32_t a0, void* textures, int32_t slot) { (void)a0; (void)textures; (void)slot; }   // pit_tex\\select.tex load + upload
+void func_001d3c20(int32_t value) { (void)value; }                      // stores gp-0x7ae4 (texture base)
+void func_001d6fa0(void* buffer) { (void)buffer; }                      // loads a scene data file into 0x313870
+void func_001d9360(int32_t slot) { (void)slot; }                        // releases texture group: 0x1d3ae0(0x4200, slot), 0x18db10
+int32_t func_001b9800(int32_t index, int32_t value, int32_t a2) { (void)index; (void)value; (void)a2; return 0; }   // game variable 0x4912f4[index] with BGM fade handling
 int32_t func_001d3cb0(int32_t slot) { (void)slot; return 1; }           // texture slot handle; 1 = resident (slot 0xb is loaded with demo_com.tex)
 void func_0019d440(int32_t a0, int32_t* handle) { (void)a0; (void)handle; }   // sprite texture bind
 void func_001aea70(int32_t a0, int32_t a1) { (void)a0; (void)a1; }      // render state pair

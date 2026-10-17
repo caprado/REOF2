@@ -7,6 +7,7 @@
 
 #include "../../game/game_data.h"
 #include "../../io/memcard.h"
+#include "../../overlays/demo/demo_state.h"
 
 /* Frame entry table defined in src/game/game_state_manager.c (FrameEntry[32], 32 bytes
  * each on the Windows build: state at +8, subState at +9, counter at +10, same as PS2). */

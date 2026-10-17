@@ -37,10 +37,10 @@ typedef struct DemoMenuWork {
     int32_t  menuChoice;        // +0x68  copied to 0x30809a for the next overlay
     int32_t  word6c;            // +0x6c
     int32_t  subMenuDone;       // +0x70  set by a sub-menu when it finishes (finishSubMenu runs)
-    uint8_t  spriteVisible[10]; // +0x74  title menu panel sprites (0-2 artwork, 3 title, 4-9 items)
-    uint8_t  pad7e[6];
-    int32_t  spriteTexture[10]; // +0x84  texture handle per panel sprite
-    uint8_t  padac[0x18];
+    uint8_t  spriteVisible[13]; // +0x74  menu panel sprites (title: 0-2 artwork, 3 title, 4-9 items; sub-menu clears 13)
+    uint8_t  pad81[3];
+    int32_t  spriteTexture[13]; // +0x84  texture handle per panel sprite
+    uint8_t  padb8[0xc];
     int32_t  spriteParam[10][5];// +0xc4  per sprite: {x | y<<16, w | h<<16, color RGBA, u0 | v0<<16, u1 | v1<<16}
     uint8_t  pad18c[0x78];
     int16_t  cursorShown;       // +0x204 item the panel currently highlights
@@ -70,10 +70,51 @@ _Static_assert(sizeof(DemoMenuWork) == 0x228, "DemoMenuWork must be 0x228 bytes"
  * game tick; the port records what they would draw and renderFrame() (src/main_windows.c) draws
  * it on the next display frame. The requests are cleared at the start of every overlay tick.
  */
+/*
+ * Character select / load-game work block (0xad00 bytes, pointer at gp-0x6070 = 0x0024b080), placed
+ * in the additional buffer 0x31381c by initCharacterSelect / initLoadGameScreen.
+ */
+typedef struct CharSelectWork {
+    uint8_t  pad00[4];
+    uint32_t demoRef;          // +0x04  PS2 pointer to the demo work block (not dereferenced on Windows)
+    int8_t   state;            // +0x08  character select state (0-22)
+    int8_t   step;             // +0x09
+    int8_t   byte0a;           // +0x0a
+    uint8_t  pad0b;
+    uint16_t held;             // +0x0c  merged pad held word
+    uint16_t pressed;          // +0x0e  merged pad pressed word
+    uint16_t any;              // +0x10  merged repeat | pressed
+    uint8_t  pad12[2];
+    int32_t  timer;            // +0x14
+    uint8_t  pad18[0xc];
+    int32_t  fadeTimer;        // +0x24
+    uint8_t  pad28[0x8f8 - 0x28];
+    uint8_t  textures[0x759c - 0x8f8];   // +0x8f8 select.tex handles (func_001d9290) and sub-screen data
+    int32_t  word759c;         // +0x759c
+    uint8_t  pad75a0[0x871c - 0x75a0];
+    int32_t  menuChoice;       // +0x871c copied from 0x30809a
+    int32_t  flag71;           // +0x8720 copied from 0x308071
+    int32_t  movieFrames;      // +0x8724 frames since the select movie started
+    int32_t  movieFlag;        // +0x8728 0 playing, 1 stopped and waiting to restart
+    int32_t  idleFrames;       // +0x872c idle timeout counter (9000 frames)
+    int32_t  moviePlaying;     // +0x8730 1 select movie started, 2 stopped
+    uint8_t  pad8734[0xad00 - 0x8734];
+} CharSelectWork;
+
+_Static_assert(offsetof(CharSelectWork, timer) == 0x14, "CharSelectWork.timer");
+_Static_assert(offsetof(CharSelectWork, fadeTimer) == 0x24, "CharSelectWork.fadeTimer");
+_Static_assert(offsetof(CharSelectWork, textures) == 0x8f8, "CharSelectWork.textures");
+_Static_assert(offsetof(CharSelectWork, word759c) == 0x759c, "CharSelectWork.word759c");
+_Static_assert(offsetof(CharSelectWork, menuChoice) == 0x871c, "CharSelectWork.menuChoice");
+_Static_assert(offsetof(CharSelectWork, moviePlaying) == 0x8730, "CharSelectWork.moviePlaying");
+_Static_assert(sizeof(CharSelectWork) == 0xad00, "CharSelectWork must be 0xad00 bytes");
+
 typedef struct DemoOverlayState {
     DemoMenuWork* work;         // gp-0x6080 (0x0024b070)
+    CharSelectWork* select;     // gp-0x6070 (0x0024b080)
     uint8_t pressStartAlpha;    // alpha drawPressStartText produced this tick (0 = not drawn)
     uint8_t captionVisible;     // drawDemonstrationCaption ran this tick
+    uint8_t subMenuVisible;     // drawSingleSubMenu ran this tick
 } DemoOverlayState;
 
 extern DemoOverlayState g_demoOv;

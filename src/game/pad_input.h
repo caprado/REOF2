@@ -20,6 +20,7 @@ int32_t readPadPort(int32_t port);                // func_001a5cf0
 void    updatePadResult(void);                    // func_001a5b10
 void    updatePadEntity(void);                    // func_001a17e0
 int32_t isPadEntityActive(int32_t port);          // func_001a19a0
+void    sendPadActuator(int32_t port, const uint8_t* pattern);   // func_001ba070
 
 int16_t analogByteToSigned(int32_t value);        // func_001a5c40
 void    computeAnalogVector(PadAnalog* analog, int16_t threshold);   // func_001a6030

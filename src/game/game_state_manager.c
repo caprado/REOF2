@@ -1,5 +1,6 @@
 #include "game_state_manager.h"
 #include "game_data.h"
+#include "pad_input.h"
 #include "game_init.h"
 #include "game_secondary_init.h"
 #include "frame_update.h"
@@ -77,6 +78,28 @@ void initializeFrameEntry(uintptr_t callback, int32_t index) {
 void setFrameEntryDestructor(int32_t index, uintptr_t destructor) {
     if (index < 0 || index >= 32) return;
     s_frameEntryTable[index].subCallback = destructor;
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001b7720
+ * @address 0x001b7720
+ * @description Replaces a frame entry's callback: runs the old destructor (+0x14) if any, clears
+ *              the entry, stores the new callback and sets type 4 (runs on the next frame).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void replaceFrameEntry(uintptr_t callback, int32_t index) {
+    FrameEntry* e;
+    if (index < 0 || index >= 32) return;
+    e = &s_frameEntryTable[index];
+    if (e->subCallback != 0) {
+        ((void (*)(void))e->subCallback)();
+    }
+    memset(e, 0, sizeof(FrameEntry));
+    e->callback = callback;
+    e->type = 4;
 }
 
 /**
@@ -219,75 +242,94 @@ state_running:
     finalizeFrame();
 }
 
+/*
+ * Pad vibration sequences (ELF .data 0x21ca00..0x21cae0), selected by startMenuSequence through the
+ * table 0x21caf0: {frames, actuator pattern} steps, a 0-frame step ends the sequence. Pattern bytes
+ * are the two actuator values at 0x21c9e8.. (small motor on/off, big motor power).
+ */
+typedef struct VibrationStep {
+    int16_t frames;
+    uint8_t pattern[2];
+} VibrationStep;
+static const VibrationStep s_vib21ca00[] = { { 1, { 0x00, 0x00 } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21ca10[] = { { 15, { 0x01, 0x00 } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21ca20[] = { { 7, { 0x00, 0xbf } }, { 8, { 0x01, 0x00 } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21ca40[] = { { 7, { 0x00, 0xff } }, { 8, { 0x01, 0x00 } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21ca60[] = { { 8, { 0x00, 0xff } }, { 8, { 0x00, 0xbf } }, { 8, { 0x00, 0x7f } }, { 6, { 0x01, 0x00 } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21ca90[] = { { 10, { 0x00, 0xdf } }, { 10, { 0x01, 0x00 } }, { 10, { 0x00, 0x9f } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21cab0[] = { { 5, { 0x00, 0x7f } }, { 5, { 0x01, 0x00 } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21cad0[] = { { 10, { 0x00, 0xbf } }, { 0, { 0, 0 } } };
+static const VibrationStep s_vib21cae0[] = { { 15, { 0x00, 0xff } }, { 0, { 0, 0 } } };
+
+static const VibrationStep* vibrationSequence(uint32_t ps2Address) {
+    switch (ps2Address) {
+        case 0x0021ca00: return s_vib21ca00;
+        case 0x0021ca10: return s_vib21ca10;
+        case 0x0021ca20: return s_vib21ca20;
+        case 0x0021ca40: return s_vib21ca40;
+        case 0x0021ca60: return s_vib21ca60;
+        case 0x0021ca90: return s_vib21ca90;
+        case 0x0021cab0: return s_vib21cab0;
+        case 0x0021cad0: return s_vib21cad0;
+        case 0x0021cae0: return s_vib21cae0;
+        default: return NULL;
+    }
+}
+
 /**
- * @category game/state
+ * @category game/menu
  * @status complete
  * @original func_001ba0f0
  * @address 0x001ba0f0
- * @description Processes game state sequence timer. Decrements timer and advances sequence.
+ * @description Vibration sequence runner (block 0x307f90): stops when no pad is connected or no
+ *              sequence is set; otherwise menuState1 counts down by 1 << 0x3137ac per frame and,
+ *              at zero, the next step frame count is loaded (0 ends the sequence), its pattern is
+ *              sent to pad 0 and the step index advances.
  * @windows_compatibility high
  * @author caprado
  */
 void processGameStateManager(void) {
-    // Check if sequence is active
-    if (g_game.sequenceActive == 0) {
+    const VibrationStep* seq;
+    const VibrationStep* step;
+    if (g_game.sequenceActive == 0) {                              // 0x1ba108
         resetGameStateManager();
         return;
     }
-
-    // Check if sequence array pointer is valid
-    if (g_game.sequenceArray == NULL) {
+    if (g_game.menuState3 == 0) {                                  // 0x1ba114
         resetGameStateManager();
         return;
     }
-
-    // Decrement timer by (1 << timerShift)
-    int16_t decrement = 1 << g_game.timerShift;
-    g_game.currentTimer = g_game.currentTimer - decrement;
-
-    // If timer still positive, keep waiting
-    if (g_game.currentTimer > 0) {
+    g_game.menuState1 = (int16_t)(g_game.menuState1 - (int16_t)(1 << g_game.timerShift));   // 0x3137ac
+    if (g_game.menuState1 > 0) {
         return;
     }
-
-    // Timer expired - load next sequence entry
-    int16_t index = g_game.sequenceIndex;
-    int16_t nextDuration = g_game.sequenceArray[index].duration;
-
-    // Store as new timer value
-    g_game.currentTimer = nextDuration;
-
-    // If duration is 0, sequence has ended
-    if (nextDuration == 0) {
+    seq = vibrationSequence(g_game.menuState3);
+    step = seq ? &seq[g_game.menuState2] : NULL;
+    g_game.menuState1 = step ? step->frames : 0;                   // 0x1ba160
+    if (g_game.menuState1 == 0) {
         resetGameStateManager();
         return;
     }
-
-    // Call the callback function for this sequence entry
-    MenuCallback callback = g_game.sequenceArray[index].callback;
-    if (callback != NULL) {
-        callback();
-    }
-
-    // Advance to next sequence entry
-    g_game.sequenceIndex = g_game.sequenceIndex + 1;
+    sendPadActuator(0, step->pattern);                             // 0x1ba180 jal 0x1ba070
+    g_game.menuState2 = (int16_t)(g_game.menuState2 + 1);
 }
 
 /**
- * @category game/state
+ * @category game/menu
  * @status complete
  * @original func_001ba010
  * @address 0x001ba010
- * @description Resets game state manager. Clears timer, index, and sequence pointer.
+ * @description Ends the vibration sequence: actuator off on pad 0, menuState1/2/3 = 0, gameStateFlag = 0.
  * @windows_compatibility high
  * @author caprado
  */
 void resetGameStateManager(void) {
-    // Clear all game state manager variables
-    g_game.currentTimer = 0;      // Original: sh $zero, 0x7f9c($at)
-    g_game.sequenceIndex = 0;     // Original: sh $zero, 0x7f9e($at)
-    g_game.sequenceArray = NULL;  // Original: sw $zero, 0x7fa0($at) - clearing pointer
-    g_game.gameStateFlag = 0;     // Original: sb $zero, 0x7f91($at)
+    static const uint8_t s_off[2] = { 0, 0 };
+    sendPadActuator(0, s_off);                                     // 0x1ba020 jal 0x1ba070
+    g_game.menuState1 = 0;
+    g_game.menuState2 = 0;
+    g_game.menuState3 = 0;
+    g_game.gameStateFlag = 0;
 }
 
 /**
@@ -378,43 +420,6 @@ static void updateFadeBuffer1(void) {
         default:
             break;
     }
-
-    // Check if sequence array pointer is valid
-    if (g_game.sequenceArray == NULL) {
-        resetGameStateManager();
-        return;
-    }
-
-    // Decrement timer by (1 << timerShift)
-    int16_t decrement = 1 << g_game.timerShift;
-    g_game.currentTimer = g_game.currentTimer - decrement;
-
-    // If timer still positive, keep waiting
-    if (g_game.currentTimer > 0) {
-        return;
-    }
-
-    // Timer expired - load next sequence entry
-    int16_t index = g_game.sequenceIndex;
-    int16_t nextDuration = g_game.sequenceArray[index].duration;
-
-    // Store as new timer value
-    g_game.currentTimer = nextDuration;
-
-    // If duration is 0, sequence has ended
-    if (nextDuration == 0) {
-        resetGameStateManager();
-        return;
-    }
-
-    // Call the callback function for this sequence entry
-    MenuCallback callback = g_game.sequenceArray[index].callback;
-    if (callback != NULL) {
-        callback();
-    }
-
-    // Advance to next sequence entry
-    g_game.sequenceIndex = g_game.sequenceIndex + 1;
 }
 
 

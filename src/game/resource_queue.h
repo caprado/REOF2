@@ -17,7 +17,7 @@
  * @windows_compatibility high
  * @author caprado
  */
-void queueResourceLoad(int32_t slot, int32_t target, int32_t source);
+void queueResourceLoad(int32_t slot1, int32_t slot2);   // func_001b78b0
 
 /**
  * @category game/state
@@ -35,5 +35,8 @@ void queueResourceLoad(int32_t slot, int32_t target, int32_t source);
  * @author caprado
  */
 void loadCompanyLogos(void);
+uint8_t getNetworkMode(void);        // func_001afb40: 0x3137d2 (0 single, 1 network)
+void handOffToGame(void);            // func_001b7970: entry 4 -> game.bin, queue slot 8 (single) / 9 (network)
+void handOffToNetwork(void);         // func_001b79d0: entry 4 -> netwk.bin, queue slot 9
 
 #endif // RESOURCE_QUEUE_H

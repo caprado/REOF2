@@ -20,6 +20,7 @@ typedef struct MovieObject {
     int32_t  started;                  // Windows: playback handed to the media player
     int32_t  playSlot;                 // Windows: queue entry currently playing
     uint16_t openTick;                 // Windows: g_game.counter1 when 0x162290 started the stream
+    uint16_t latencyTicks;             // Windows: ticks after openTick until the status byte reads 2
 } MovieObject;
 
 typedef struct MovieList {

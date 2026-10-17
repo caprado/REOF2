@@ -4,74 +4,96 @@
 #include "../overlays/demo/demo_entry.h"
 #include <stdio.h>
 
-/** @category io/filesystem @status complete @original func_001b78b0 @address 0x001b78b0 @description Queue resource slot for disc loading from NETBIO00.DAT
- *
- * Original ASM:
- *   lbu $v1, 0x37d8($at)        ; v1 = state37d8 (last loaded slot 1)
- *   beq $a2, $v1, skip1         ; if source already loaded, skip
- *   lb $v1, -0x7cd4($gp)        ; v1 = pendingResourceSlot1
- *   beq $v1, $a2, skip1         ; if source already pending, skip
- *   sb $a0, -0x7cd4($gp)        ; queue source to pending slot 1
- * skip1:
- *   beq $a0, -1, return         ; if slot == -1, return
- *   lbu $v1, 0x37d9($at)        ; v1 = state37d9 (last loaded slot 2)
- *   beq $a0, $v1, return        ; if slot already loaded, return
- *   lb $v1, -0x7cd0($gp)        ; v1 = pendingResourceSlot2
- *   beq $v1, $a0, return        ; if slot already pending, return
- *   sb $a1, -0x7cd0($gp)        ; queue target to pending slot 2
- *
+/* Overlay entry callbacks that replace the demo overlay in frame entry 4 (not ported yet) */
+extern void game_func_005ce690(void* entry);    // game.bin entry (src/overlays/game/game_stubs.c)
+extern void netwk_func_00594050(void* entry);   // netwk.bin entry (src/overlays/netwk/netwk_stubs.c)
+
+/**
+ * @category io/filesystem
+ * @status complete
+ * @original func_001b78b0
+ * @address 0x001b78b0
+ * @description Queues overlay loads for finalizeFrame: slot1 goes to pending slot 1 (gp-0x7cd4)
+ *              unless it is the slot already loaded there (0x3137d8) or already pending; slot2
+ *              (-1 = none) goes to pending slot 2 (gp-0x7cd0) with the same guard against
+ *              0x3137d9. Both arguments are sign-extended bytes.
  * @windows_compatibility high
  * @author caprado
  */
-void queueResourceLoad(int32_t slot, int32_t target, int32_t source) {
-    if (source != (int32_t)g_game.state37d8 && source != (int32_t)g_game.pendingResourceSlot1) {
-        g_game.pendingResourceSlot1 = (int8_t)slot;
+void queueResourceLoad(int32_t slot1, int32_t slot2) {
+    int8_t s1 = (int8_t)slot1;
+    int8_t s2 = (int8_t)slot2;
+    if (s1 != (int8_t)g_game.state37d8 && s1 != g_game.pendingResourceSlot1) {      // 0x1b78c0 / 0x1b78cc
+        g_game.pendingResourceSlot1 = s1;
     }
-
-    // Second: check if target (a1) should be queued to pendingResourceSlot2
-    // Guard: skip if slot == -1, or slot already loaded (state37d9), or already pending (pendingSlot2)
-    if (slot == -1) {
+    if (s2 == -1) {                                                                    // 0x1b78e4
         return;
     }
-    if (slot != (int32_t)g_game.state37d9 && slot != (int32_t)g_game.pendingResourceSlot2) {
-        g_game.pendingResourceSlot2 = (int8_t)target;
+    if (s2 != (int8_t)g_game.state37d9 && s2 != g_game.pendingResourceSlot2) {      // 0x1b78f0 / 0x1b78fc
+        g_game.pendingResourceSlot2 = s2;
     }
 }
 
-/** @category game/state @status complete @original func_001b7940 @address 0x001b7940 @description Register demo overlay callback and queue resource slot 1 for loading
- *
- * Original ASM:
- *   lui $a0, 0x54
- *   addiu $a0, 0x3080           ; a0 = 0x543080 (PS2 logo callback address)
- *   jal 0x1b76c0               ; initializeFrameEntry(0x543080, 4)
- *   addiu $a1, $zero, 4         ; a1 = 4 (slot index, delay slot)
- *   addiu $a0, $zero, 1         ; a0 = 1 (resource slot)
- *   jal 0x1b78b0               ; queueResourceLoad(1, -1, ?)
- *   addiu $a1, $zero, -1        ; a1 = -1 (target, delay slot)
- *
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001b7940
+ * @address 0x001b7940
+ * @description Registers the demo overlay entry (0x543080) in frame entry 4 and queues demo.bin
+ *              (slot 1) for loading; called once from boot state 10.
  * @windows_compatibility high
  * @author caprado
  */
 void loadCompanyLogos(void) {
-    // Register demo overlay callback at frame entry slot 4
-    // Original: 0x543080 is PS2 overlay code from demo.bin
-    // On Windows: demoEntryCallback (src/overlays/demo/demo_entry.c) is the compiled entry point
-    // Only register once — on PS2 this also runs every frame from state 10
-    // but the entry transition 0xc→8 takes 2 frames, and re-registering resets it
-    static int s_registered = 0;
-    if (!s_registered) {
-        initializeFrameEntry((uintptr_t)demoEntryCallback, 4);
-        s_registered = 1;
-    }
+    initializeFrameEntry((uintptr_t)demoEntryCallback, 4);      // 0x1b7948 jal 0x1b76c0 (0x543080, 4)
+    queueResourceLoad(1, -1);                                    // 0x1b7954 jal 0x1b78b0
+}
 
-    // Queue resource slot 1 (demo.bin) for loading
-    // Original: jal 0x1b78b0 with a0=1 (slot), a1=-1 (target)
-    // a2 is the register carry from prior function calls in the boot state
-    // The guard checks: if source == state37d8 OR source == pendingSlot1, skip
-    // We set pendingResourceSlot1 directly, bypassing the guard for the first call
-    // Subsequent calls: state37d8 will be 1, matching the slot, so the entry
-    // won't be re-cleared in finalizeFrame
-    if (g_game.pendingResourceSlot1 == -1 && g_game.state37d8 != 1) {
-        g_game.pendingResourceSlot1 = 1;
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001afb40
+ * @address 0x001afb40
+ * @description Returns the network mode byte 0x3137d2 (0 single player, 1 network).
+ * @windows_compatibility high
+ * @author caprado
+ */
+uint8_t getNetworkMode(void) {
+    return g_game.state37d2;
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001b7970
+ * @address 0x001b7970
+ * @description Hands frame entry 4 to game.bin's entry (0x5ce690, type 4) and queues the gameplay
+ *              overlay: slot 2 plus slot 9 (netaq) in network mode or slot 8 (single) otherwise.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void handOffToGame(void) {
+    uint8_t mode = getNetworkMode();                             // 0x1b7978 jal 0x1afb40
+    replaceFrameEntry((uintptr_t)game_func_005ce690, 4);         // 0x1b798c jal 0x1b7720
+    if (mode == 1) {
+        queueResourceLoad(2, 9);                                 // 0x1b79a0
+    } else if (mode == 0) {
+        queueResourceLoad(2, 8);                                 // 0x1b79b8
     }
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001b79d0
+ * @address 0x001b79d0
+ * @description Hands frame entry 4 to netwk.bin's entry (0x594050, type 4) and queues slot 3 plus
+ *              slot 9. The network mode is read and ignored.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void handOffToNetwork(void) {
+    getNetworkMode();                                            // 0x1b79d8 jal 0x1afb40 (result unused)
+    replaceFrameEntry((uintptr_t)netwk_func_00594050, 4);        // 0x1b79e8 jal 0x1b7720
+    queueResourceLoad(3, 9);                                     // 0x1b79f4 jal 0x1b78b0
 }

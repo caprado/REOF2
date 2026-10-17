@@ -15,10 +15,12 @@ extern void submain_func_0034c320(void);
  * the opening movie: startOpeningMovie runs on frame 450 of the boot trace and the demo overlay
  * sees status 2 on frame 475 (validation/boot, demo.step 1->2), i.e. 25 frames later.
  * submainMovieTick runs before the frame counter of its tick is incremented, so the count below
- * is one less than the measured distance. The other movies have not been measured yet and use
- * the same value.
+ * is one less than the measured distance. PS2select.sfd was measured the same way in the
+ * menu-single trace: startSelectMovie on frame 818, status 2 on frame 840 (22 frames). The
+ * other movies have not been measured yet and use the opening value.
  */
 #define MOVIE_START_LATENCY_TICKS 24
+#define SELECT_MOVIE_START_LATENCY_TICKS 21
 
 /* --- Sofdec library calls (ELF 0x1624c8 / 0x162320 / 0x162290 / 0x15f1d0 / object vtable) --- */
 
@@ -37,6 +39,7 @@ static void sofdecStart(MovieObject* m) {                            // 0x162290
     m->started = 0;
     m->playSlot = 0;
     m->openTick = g_game.counter1;
+    m->latencyTicks = MOVIE_START_LATENCY_TICKS;
 }
 
 static void sofdecQueueAndStart(MovieObject* m, int32_t afsIndex) {  // 0x15f1d0(obj, 3, index)
@@ -216,6 +219,36 @@ void startTitleLoopMovie(void) {
 /**
  * @category graphics/render
  * @status complete
+ * @original func_0034db10
+ * @address 0x0034db10
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description Starts the character select movie "PS2select.sfd" (frame 512x416), queued and
+ *              started in one call (0x162588). Unknown file -> stopMovie.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void startSelectMovie(void) {
+    MovieObject* m;
+    int32_t index;
+    if (isDebugFeatureEnabled(0xe) != 0) {
+        return;
+    }
+    m = acquireMovieObject(0x200, 0x1a0);
+    if (m == NULL) {
+        return;
+    }
+    index = lookupAfsIndexByName("PS2select.sfd");                // 0x35f810
+    if (index == -1) {
+        stopMovie();
+        return;
+    }
+    sofdecQueueAndStart(m, index);                                 // 0x34dbac jal 0x162588
+    m->latencyTicks = SELECT_MOVIE_START_LATENCY_TICKS;
+}
+
+/**
+ * @category graphics/render
+ * @status complete
  * @original func_0034d9d0
  * @address 0x0034d9d0
  * @overlay submain.bin (BIN/0.DAT, slot 0)
@@ -298,7 +331,7 @@ void submainMovieTick(void) {
         return;
     }
     if (!m->started) {
-        if ((uint16_t)(g_game.counter1 - m->openTick) < MOVIE_START_LATENCY_TICKS) {
+        if ((uint16_t)(g_game.counter1 - m->openTick) < m->latencyTicks) {
             return;
         }
         m->started = 1;

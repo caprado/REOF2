@@ -26,10 +26,6 @@ void initializeGameData(void) {
 
     // --- Menu sequence system ---
     g_game.sequenceActive = 0;
-    g_game.currentTimer = 0;
-    g_game.sequenceIndex = 0;
-    g_game.sequenceArray = NULL;
-    g_game.timerShift = 0;
 
     // --- Game state manager ---
     g_game.gameStateManagerState = 0;
@@ -89,7 +85,6 @@ void shutdownGameData(void) {
     g_game.textArrayCapacity = 0;
 
     // Free sequence array if dynamically allocated
-    // Note: sequenceArray is typically a static array, not freed here
 
     // Zero out the entire structure
     memset(&g_game, 0, sizeof(GameData));

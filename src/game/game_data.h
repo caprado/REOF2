@@ -33,25 +33,6 @@
 struct MenuSequenceEntry;
 
 /**
- * @brief Menu sequence callback function pointer type
- * @description Function pointer for menu sequence callbacks.
- *              On PS2, these were stored as integer addresses in the sequence array.
- *              On Windows, these must be real function pointers.
- */
-typedef void (*MenuCallback)(void);
-
-/**
- * @brief Menu sequence entry structure
- * @description Defines a timed sequence step with duration and callback.
- *              PS2 version stored callback as int32_t address.
- *              Windows version uses proper function pointer.
- */
-typedef struct MenuSequenceEntry {
-    int16_t duration;        // Duration in frames (0 = end of sequence)
-    MenuCallback callback;   // Function to call when sequence activates (NULL = no callback)
-} MenuSequenceEntry;
-
-/**
  * @brief Central game data structure
  * @description Replaces all PS2 GP-relative globals with a unified structure.
  *              This enables proper Windows compilation and eliminates hardcoded
@@ -64,16 +45,13 @@ typedef struct GameData {
     uint8_t gameStateFlag;           // Original: 0x00307f91 - triggers game state manager
 
     // --- Menu state ---
-    uint16_t menuState1;             // Original: 0x00307f9c
-    uint16_t menuState2;             // Original: 0x00307f9e
-    uint32_t menuState3;             // Original: 0x00307fa0
+    int16_t  menuState1;             // Original: 0x00307f9c - Vibration sequence: frames left in the current step
+    int16_t  menuState2;             // Original: 0x00307f9e - Vibration sequence: step index
+    uint32_t menuState3;             // Original: 0x00307fa0 - Vibration sequence: PS2 address of the sequence table (0x21ca00..), 0 = none
+    uint8_t  timerShift;             // Original: 0x003137ac - Vibration sequence countdown shift (frames per tick = 1 << timerShift)
 
     // --- Menu sequence system ---
     uint8_t sequenceActive;          // Original: 0x00307f90 - 1 if sequence is running, 0 otherwise
-    int16_t currentTimer;            // Original: 0x00307f9c - Current frame timer for active sequence
-    int16_t sequenceIndex;           // Original: 0x00307f9e - Current index in sequence array
-    MenuSequenceEntry* sequenceArray; // Pointer to active sequence array
-    int16_t sequenceCount;           // Number of entries in sequence array (for bounds checking)
     uint8_t systemStateBuffer[256];  // Original: 0x003137a0 - System state buffer (cleared on init)
 
     // --- Settings buffer (from func_001ae690) ---
@@ -91,7 +69,6 @@ typedef struct GameData {
     uint8_t bgmVolume;               // Original: 0x003137a9
     uint8_t seVolume;                // Original: 0x003137aa
     uint8_t state37ab;               // Original: 0x003137ab
-    uint8_t timerShift;              // Original: 0x003137ac
     uint8_t state37af;               // Original: 0x003137af
     uint16_t state37ba;              // Original: 0x003137ba
     uint8_t state37b5;               // Original: 0x003137b5 - Conditional subsystem update flag
@@ -323,6 +300,7 @@ typedef struct GameData {
 
     // --- Demo overlay / menu hand-off globals (src/overlays/demo) ---
     uint8_t  selectBlock[0x36];      // Original: 0x00308070 - Selection block; [0x2a] (0x30809a) = chosen main-menu item
+    uint8_t  byte313878;             // Original: 0x00313878 - Cleared by the character select start
     uint8_t  demoReturnCode;         // Original: 0x00313879 - Code left for the demo overlay on return (1 font 6 + title menu, 3 sub-menu)
     int16_t  menuSeqWord6348;        // Original: gp-0x6348 (0x0024ada8) - Cleared by the main-menu hand-off
     uint8_t  state4912dc;            // Original: 0x004912dc - Set to 1 when the movie player is stopped (func_0034d560)
@@ -357,9 +335,6 @@ void shutdownGameData(void);
 #define g_menuState2             (&g_game.menuState2)
 #define g_menuState3             (&g_game.menuState3)
 #define g_sequenceActive         (&g_game.sequenceActive)
-#define g_currentTimer           (&g_game.currentTimer)
-#define g_sequenceIndex          (&g_game.sequenceIndex)
-#define g_sequenceData           (&g_game.sequenceArray)
 #define g_timerShift             (&g_game.timerShift)
 #define g_gameStateManagerState  (&g_game.gameStateManagerState)
 #define g_gameCounter1           (&g_game.counter1)

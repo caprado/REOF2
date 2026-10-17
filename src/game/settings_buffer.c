@@ -16,9 +16,10 @@
 
 #define SETTINGS_BUFFER_SIZE 0x10
 
+/* ELF .data 0x23db80: stereo 0, BGM 7, SE 7, layout 0, vibration 1, brightness 0x80, offsets 0 */
 static const uint8_t s_defaultSettings[SETTINGS_BUFFER_SIZE] = {
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0
+    0x00, 0x07, 0x07, 0x00, 0x01, 0x80, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
 
 void initializeSettingsBuffer(void) {

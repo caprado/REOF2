@@ -76,6 +76,11 @@ static int32_t padLibRead(int32_t handle, uint8_t out[18]) {              // 0x1
     return 18;
 }
 
+static int32_t padLibSetActuator(int32_t handle, int32_t a1, const uint8_t* mode, int32_t a3, const uint16_t* data) {   // 0x189770
+    (void)handle; (void)a1; (void)mode; (void)a3; (void)data;   // no rumble on Windows
+    return 0;
+}
+
 /* ------------------------------------------------------------------------------------------ */
 
 /**
@@ -698,4 +703,28 @@ int32_t isPadEntityActive(int32_t port) {
         return 0;
     }
     return (e->type == 0x8000) ? 0 : 1;
+}
+
+/**
+ * @category system/irq
+ * @status complete
+ * @original func_001ba070
+ * @address 0x001ba070
+ * @description Sends an actuator pattern to a pad port when its mode info is known and it is
+ *              connected: library call 0x189770(handle, 1, mode 3, 2, (pattern[1] << 1) | (pattern[0] & 1)).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void sendPadActuator(int32_t port, const uint8_t* pattern) {
+    PadStatus* st = &g_game.padStatus[port];
+    uint8_t mode = 3;
+    uint16_t data;
+    if (st->modeFlags == 0) {
+        return;
+    }
+    if (st->connected != 1) {
+        return;
+    }
+    data = (uint16_t)(((uint16_t)pattern[1] << 1) | (pattern[0] & 1));
+    padLibSetActuator(st->handle, 1, &mode, 2, &data);
 }

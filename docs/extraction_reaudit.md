@@ -1,6 +1,6 @@
 # Extraction re-audit
 
-Functions checked: 343 (tagged in extracted/ or named by @original in src/).
+Functions checked: 358 (tagged in extracted/ or named by @original in src/).
 Instructions below were missing from the old pseudo-C these ports were based on.
 
 ## Totals by kind
@@ -185,6 +185,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001af280 | 0 | 0 | 0 | 0 | 0 | 0 | src/core/utility/array.c |
 | func_001af2f0 | 0 | 0 | 0 | 0 | 0 | 0 | src/core/utility/array.c |
 | func_001af3a0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
+| func_001afb40 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c |
 | func_001afe50 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_init.c, src/game/game_state_init.h |
 | func_001aff00 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_init.c, src/game/game_state_init.h |
 | func_001b0430 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/pad_blocks.c |
@@ -209,11 +210,13 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001b7490 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_sequence.c |
 | func_001b74b0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c, src/game/game_state_manager.h |
 | func_001b76c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c, src/game/game_state_manager.h |
-| func_001b7720 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001b7720 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
 | func_001b7790 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
 | func_001b7890 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
 | func_001b78b0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c, src/game/resource_queue.h |
 | func_001b7940 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c, src/game/resource_queue.h |
+| func_001b7970 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c |
+| func_001b79d0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c |
 | func_001b7a60 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001b7a70 | 0 | 0 | 0 | 0 | 0 | 0 | src/system/debug_flags.c |
 | func_001b7a80 | 0 | 0 | 0 | 0 | 0 | 0 |  |
@@ -231,7 +234,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001b9f60 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/menu_state.c |
 | func_001ba010 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c, src/game/game_state_manager.h |
 | func_001ba060 | 0 | 0 | 0 | 0 | 0 | 0 |  |
-| func_001ba070 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/options_screen.c, src/game/options_screen.h |
+| func_001ba070 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/options_screen.c, src/game/options_screen.h, src/game/pad_input.c |
 | func_001ba0f0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c, src/game/game_state_manager.h |
 | func_001ba1c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/menu_state.c |
 | func_001ba1d0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c, src/game/game_state_manager.h |
@@ -321,6 +324,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0034d560 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034d9d0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034da30 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0034db10 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e0c0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e220 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e310 | – | | | | | | no longer a function start (merged into a neighbour) |
@@ -352,7 +356,18 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0054fb00 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0054fe60 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00550300 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005507b0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00550c10 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00550c20 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00550c90 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00550d00 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00550d50 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551840 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552630 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552660 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552c10 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552c80 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055bae0 | – | | | | | | no longer a function start (merged into a neighbour) |
 
 ## Details (functions with anything beyond ld/sd register saves)
 
