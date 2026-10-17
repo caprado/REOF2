@@ -1010,9 +1010,9 @@ int32_t updateMemoryCardCheck(void) {
     McContext* ctx = mcContext();
     int32_t r;
 
-    ctx->f08_pad = (uint16_t)g_game.padWord35f8;
-    ctx->f0a_padCur = (uint16_t)g_game.padWord35f0;
-    ctx->f0c_padAny = (uint16_t)(g_game.padWord3608 | ctx->f0a_padCur);
+    ctx->f08_pad = (uint16_t)g_game.padMerged.held;
+    ctx->f0a_padCur = (uint16_t)g_game.padMerged.pressed;
+    ctx->f0c_padAny = (uint16_t)(g_game.padMerged.repeat | ctx->f0a_padCur);
 
     switch (ctx->f01_state) {
         case 0: {

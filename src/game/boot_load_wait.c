@@ -29,7 +29,7 @@ int32_t waitForBootLoad(void* entryPtr) {
     int32_t loadResult;
     uint16_t buttons;
 
-    buttons = (uint16_t)g_game.controllerState;
+    buttons = (uint16_t)g_game.padBlock[0].pressed;
 
     subState = FE_COUNTER(entryPtr);
 

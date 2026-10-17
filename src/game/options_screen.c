@@ -53,9 +53,7 @@ void updateOptionsScreen(void) {
 
     if (!s_active) return;
 
-    if (g_game.entityDataPtr != NULL) {
-        pressed = *(uint32_t*)((uint8_t*)g_game.entityDataPtr + 0x10);
-    }
+    pressed = g_game.padEntity[0].pressed;     // gp-0x6430 entity +0x10
 
     if (s_subScreen == -1) {
         if (pressed & 0x0001) {          // up

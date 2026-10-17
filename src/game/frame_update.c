@@ -1,6 +1,7 @@
 #include "frame_update.h"
 #include "game_data.h"
-#include "camera_update.h"
+#include "pad_input.h"
+#include "pad_blocks.h"
 #include "../audio/audio_channel_fade.h"
 #include "../graphics/render_state_manager.h"
 
@@ -488,36 +489,6 @@ uint32_t getStreamingActive(void) {
 }
 
 /**
- * @category game/input
- * @status complete
- * @original func_001ba8f0
- * @address 0x001ba8f0
- * @description Input/system state update dispatcher. Calls input processing loop,
- *              then processes button edge detection for 4 input state structures
- *              at 0x3136e0, 0x313710, 0x313740, 0x313770, then finalizes input.
- *
- * Original ASM:
- *   jal 0x1b0430       ; input state update loop
- *   jal 0x1b06a0       ; edge detect for struct at 0x3136e0 (a0 = 0x3136e0)
- *   jal 0x1b06a0       ; edge detect for struct at 0x313710
- *   jal 0x1b06a0       ; edge detect for struct at 0x313740
- *   jal 0x1b06a0       ; edge detect for struct at 0x313770
- *   jal 0x1b0ae0       ; input history + layout mapping
- *
- * @windows_compatibility high
- * @author caprado
- */
-static void updateInputState(void) {
-    // Original: func_001ba8f0 calls func_001b0430 (input loop), func_001b06a0 x4
-    // (edge detection for 4 input structs at 0x3136e0/3710/3740/3770), func_001b0ae0 (finalize)
-    //
-    // These sub-functions use PS2 absolute address pointers internally.
-    // On Windows: keyboard/controller input is handled by opengl_process_events().
-    // TODO: When input mapping is ported, populate g_game input state here
-    // and call Windows-native edge detection logic.
-}
-
-/**
  * @category game/update
  * @status complete
  * @original func_001d30b0
@@ -581,8 +552,8 @@ void updateGameSubsystems(void) {
 
     // 3. Camera/view update
     // Original: func_001a17e0
-    // Copies camera data from 0x2a0f40 to gp-0x6430 pointer, updates view matrices
-    updateCameraState();
+    // Pad result 0x2a0f40 -> pad entity gp-0x6430 (edges, hold timers)
+    updatePadEntity();
 
     // 4. Input/system state updates
     // Original: func_001ba8f0 at 0x001ba8f0

@@ -27,7 +27,7 @@ void splashTick(void) {
     if (s_timer > SPLASH_TICKS - 30) alpha = (float)(SPLASH_TICKS - s_timer) / 30.0f;
     if (s_timer < 30) alpha = (float)s_timer / 30.0f;
     s_alpha = alpha > 0.0f ? alpha : 0.0f;
-    if (s_timer <= 0 || (g_game.controllerState != 0 && s_timer < SPLASH_TICKS - 60)) {
+    if (s_timer <= 0 || (g_game.padBlock[0].pressed != 0 && s_timer < SPLASH_TICKS - 60)) {
         s_done = 1;
         s_alpha = 0.0f;
         triggerFade(8);

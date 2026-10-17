@@ -152,9 +152,9 @@ static void updateSubMenu(DemoMenuWork* work) {
  */
 static void updateDemoOverlay(void) {
     DemoMenuWork* work = g_demoOv.work;
-    uint32_t held = g_game.padWord36e8;
-    uint32_t pressed = g_game.controllerState;
-    uint32_t repeat = g_game.padWord36f8;
+    uint32_t held = g_game.padBlock[0].held;
+    uint32_t pressed = g_game.padBlock[0].pressed;
+    uint32_t repeat = g_game.padBlock[0].repeat;
 
     work->padHeld = (uint16_t)held;                                               // 0x543250
     work->padPressed = (uint16_t)pressed;                                         // 0x543260

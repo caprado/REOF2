@@ -2,6 +2,7 @@
 #define GAME_DATA_H
 
 #include <stdint.h>
+#include "pad_state.h"
 #include "../graphics/screen_fade.h"
 
 /**
@@ -24,7 +25,7 @@
  * Absolute addresses:
  * - 0x00307f91: gameStateFlag
  * - 0x00313884: systemState
- * - 0x003136e0: controllerState
+ * - 0x003136e0: padBlock[0] (pressed / held / repeat)
  * - 0x0021CC10: textArray base
  */
 
@@ -148,9 +149,6 @@ typedef struct GameData {
 
     // --- System state (legacy fields) ---
     uint16_t systemState;            // Original: 0x00313884 - Game system state flags
-    uint32_t controllerState;        // Original: 0x003136e0 - Pad block 0: buttons pressed this frame (game bit layout)
-    uint32_t padWord36e8;            // Original: 0x003136e8 - Pad block 0: buttons held
-    uint32_t padWord36f8;            // Original: 0x003136f8 - Pad block 0: repeat word
     uint32_t gameCompleteFlag;       // Game completion status
     uint16_t gameSystemFlag;         // Various system flags
 
@@ -269,9 +267,6 @@ typedef struct GameData {
     void* mcContext;                 // Original: gp-0x62dc - Memory-card UI context (McContext, 0xfc bytes; was misnamed scenarioDataPtr)
     int32_t mcSlotHandle[2];         // Original: gp-0x6300 - libmc2 slot handles (func_001bef00)
     uint8_t cdClock[8];              // Original: gp-0x6308 - CDVD clock read at init (sceCdCLOCK)
-    uint32_t padWord35f8;            // Original: 0x003135f8 - Pad word read by the memory-card UI
-    uint32_t padWord35f0;            // Original: 0x003135f0 - Pad word (current) read by the memory-card UI
-    uint32_t padWord3608;            // Original: 0x00313608 - Pad word OR-ed into the UI's 'any button' word
     int32_t installResult;           // Original: gp-0x6330 - Install (DNAS) check result: 0 running, 1 null input, 2 ok, -1 failed
     int8_t  installCheckResult;      // Original: gp-0x6208 - Sticky result of func_001dd9c0
     int8_t  installCheckStep;        // Original: gp-0x61fc - Step of func_001dd9c0
@@ -304,10 +299,27 @@ typedef struct GameData {
     int32_t  usbKb6210;              // Original: gp-0x6210
     uint8_t  usbKbDevice[0x10];      // Original: 0x0032fd70 - libusbkb device block (+4 word, +8 byte read by the steps)
 
-    // --- Entity/camera data (from camera_update / func_001b0720) ---
-    void* entityDataPtr;             // Original: gp-0x6430 - Pointer to entity data array (120 bytes per entity)
-    int8_t entityCount;              // Original: gp-0x6350 - Number of active entities
-    uint8_t cameraUpdateFlag;        // Original: gp-0x643c - Camera update pending flag
+    // --- Controller pipeline (src/game/pad_input.c, src/game/pad_blocks.c) ---
+    int8_t         entityCount;                       // Original: gp-0x6350 - Number of pad entities processed (1 after boot init)
+    PadStatus      padStatus[PAD_PORT_COUNT];         // Original: 0x002a0f20 - Pad port table (24 bytes each)
+    PadRaw         padRaw[PAD_PORT_COUNT];            // Original: 0x002a0f00 - This frame's raw pad data (32 bytes each)
+    PadRaw         padRawPrev[PAD_PORT_COUNT];        // Original: 0x002a0ee0 - Previous frame's raw pad data
+    PadRaw         padRawTemplate;                    // Original: 0x002a0ec0 - Idle template: no data, all buttons released
+    PadConfigEntry padConfig[PAD_PORT_COUNT][16];     // Original: 0x002a0e40 - Button configuration per port (0x80 each)
+    PadResult      padResult[PAD_PORT_COUNT];         // Original: 0x002a0f40 - Pad result blocks (0x24 each)
+    PadEntity      padEntity[PAD_PORT_COUNT];         // Original: 0x002a0480 - Pad entities (120 each); gp-0x6430 and gp-0x642c point here
+    int16_t        padAnalogConfig[PAD_PORT_COUNT][4];// Original: gp-0x6400 (0x0024acf0) - Analog configuration per port (8 bytes)
+    int16_t        padAnalogTable[PAD_PORT_COUNT][4]; // Original: gp-0x6438 (0x0024acb8) - Analog table rows (from 0x22a2c8)
+    int32_t        padPortCount;                      // Original: gp-0x6410 (0x0024ace0) - Configured pad ports
+    int32_t        padOpenMode;                       // Original: gp-0x7d68 (0x00249388) - -1: open port 0 only
+    int16_t        padDefaultAnalogConfig[4];         // Original: gp-0x7d60 (0x00249390) - {1, 1, 1, 0}
+    uint8_t        padUpdateFlag;                     // Original: gp-0x643c (0x0024acb4) - Pad entity updated this frame
+    uint8_t        padInputFlagCur;                   // Original: gp-0x640c (0x0024ace4)
+    uint8_t        padInputFlagPrev;                  // Original: gp-0x6408 (0x0024ace8)
+    PadBlock       padMerged;                         // Original: 0x003135f0 - Merged pad block (memory-card and menu UIs)
+    PadBlock       padBlockAlt[PAD_PORT_COUNT];       // Original: 0x00313620 - Alternate pad blocks
+    PadBlock       padBlock[PAD_PORT_COUNT];          // Original: 0x003136e0 - Pad blocks the game code reads
+    uint32_t       menuInputWord;                     // Original: 0x00491360 - Merged presses with square/cross/circle remapped by 0x3137cc
 
     // --- Demo overlay / menu hand-off globals (src/overlays/demo) ---
     uint8_t  selectBlock[0x36];      // Original: 0x00308070 - Selection block; [0x2a] (0x30809a) = chosen main-menu item

@@ -82,6 +82,13 @@ void trace_frame(void) {
     }
 }
 
+int trace_watch_value(const char* name, uint64_t* out) {
+#define TRACE_WATCH(n, expr) if (strcmp(name, n) == 0) { *out = (uint64_t)(expr); return 1; }
+    TRACE_WATCH_LIST
+#undef TRACE_WATCH
+    return 0;
+}
+
 void trace_shutdown(void) {
     if (s_out) {
         fclose(s_out);

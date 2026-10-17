@@ -95,6 +95,7 @@ int32_t func_0010b0e8(const void* a, const void* b, int32_t n) { (void)a; (void)
 // ============================================================================
 void func_0034d600(void) {}       // gated by state37b5 == 1
 void func_001aed20(void) {}       // dead code on Windows
+void func_001a6b40(int32_t port, int32_t a1, int32_t a2) { (void)port; (void)a1; (void)a2; }   // pad actuator (vibration) command
 
 // ============================================================================
 // Utility — called from array.c, not a PS2 function

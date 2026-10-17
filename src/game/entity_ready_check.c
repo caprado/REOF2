@@ -11,7 +11,7 @@
  * @author caprado
  */
 int32_t isEntityDataReady(void) {
-    uint8_t* entityBase = (uint8_t*)g_game.entityDataPtr;
+    uint8_t* entityBase = (uint8_t*)g_game.padEntity;   // gp-0x6430: pad entities
 
     if (entityBase == NULL) {
         return 0;

@@ -33,7 +33,7 @@
  * @author caprado
  */
 int32_t checkEntityLoadStatus(void) {
-    uint8_t* entityBase = (uint8_t*)g_game.entityDataPtr;
+    uint8_t* entityBase = (uint8_t*)g_game.padEntity;   // gp-0x6430: pad entities
     uint8_t a2 = 0;
     uint8_t entityState;
     uint16_t statusField;
@@ -80,7 +80,7 @@ int32_t checkEntityLoadStatus(void) {
         if (entityBase[1] == 0x73) {
             // Valid state: return gp-0x643c byte
             // Original: jal 0x1a1990 which is just: jr $ra / lbu $v0, -0x643c($gp)
-            return (int32_t)g_game.cameraUpdateFlag;
+            return (int32_t)g_game.padUpdateFlag;     // gp-0x643c: pad entity updated this frame
         }
     }
 

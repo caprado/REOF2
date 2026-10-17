@@ -3,9 +3,8 @@
 #include <string.h>
 #include <stddef.h>
 
-// Sequence table at 0x002a0f20 - 24-byte entries
-// Each entry's byte 0 indicates if the sequence is active (1) or not
-static uint8_t s_sequenceTable[32 * 24];  // Original: 0x002a0f20
+// The 24-byte table at 0x002a0f20 is the pad port table (g_game.padStatus, src/game/pad_input.c):
+// byte 0 == 1 means the controller on that port is open and connected.
 
 // The menu state block at 0x00307f90 (0x1c bytes) lives in GameData:
 //   +0x00 sequenceActive, +0x01 gameStateFlag, +0x0c menuState1 (= currentTimer),
@@ -59,7 +58,7 @@ void initializeMenuState(void) {
 void updateMenuSequence(int32_t index) {
     // Calculate entry address: base + (index * 24)
     // Original: index * 3 * 8 = index * 24
-    uint8_t* entry = s_sequenceTable + (index * 24);
+    uint8_t* entry = (uint8_t*)&g_game.padStatus[index];
 
     // Read byte 0 of the entry
     uint8_t entryActive = entry[0];
@@ -135,5 +134,5 @@ void beginMenuSequence(int32_t index) {
 }
 
 uint8_t* getSequenceTable(void) {
-    return s_sequenceTable;
+    return (uint8_t*)g_game.padStatus;
 }

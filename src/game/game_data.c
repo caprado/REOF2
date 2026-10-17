@@ -7,6 +7,12 @@ GameData g_game = {0};
 void initializeGameData(void) {
     // Zero out the structure
     memset(&g_game, 0, sizeof(GameData));
+    // ELF .data initial values read by the pad system init (func_001a5890)
+    g_game.padOpenMode = -1;                     // 0x00249388
+    g_game.padDefaultAnalogConfig[0] = 1;        // 0x00249390 {1, 1, 1, 0}
+    g_game.padDefaultAnalogConfig[1] = 1;
+    g_game.padDefaultAnalogConfig[2] = 1;
+    g_game.padDefaultAnalogConfig[3] = 0;
 
     // --- Menu controller state ---
     g_game.menuFlag1 = 0;
@@ -49,13 +55,10 @@ void initializeGameData(void) {
     memset(g_game.callbackArray, 0, sizeof(g_game.callbackArray));
 
     // --- Entity/camera data ---
-    g_game.entityDataPtr = NULL;
     g_game.entityCount = 0;
-    g_game.cameraUpdateFlag = 0;
 
     // --- System state (legacy fields) ---
     g_game.systemState = 0;
-    g_game.controllerState = 0;
     g_game.gameCompleteFlag = 0;
     g_game.gameSystemFlag = 0;
 

@@ -1,4 +1,5 @@
 #pragma once
+#include <stdint.h>
 /*
  * State-transition tracer for validating the Windows port against PCSX2.
  *
@@ -13,3 +14,5 @@
 void trace_init(void);
 void trace_frame(void);
 void trace_shutdown(void);
+/* Current value of a watch by name (tools/trace_watch.json); 0 when the name is unknown. */
+int trace_watch_value(const char* name, uint64_t* out);

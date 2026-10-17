@@ -111,16 +111,7 @@ do_load:
     // Skip file load, but mark as loaded so boot state machine can proceed
     if (slot == 0) {
         fprintf(stderr, "[ResourceLoader] Slot 0 (submain.bin): PS2 overlay, already compiled\n");
-        // Set entity data to indicate overlay is ready
-        // On PS2: the overlay code at 0x343000 initializes entity data
-        // On Windows: we set the expected state directly
-        if (g_game.entityDataPtr != NULL) {
-            uint8_t* entity = (uint8_t*)g_game.entityDataPtr;
-            // entityData[1] = 0x73 (ready state identifier)
-            // entityData[2..3] = 1 (status: loaded)
-            entity[1] = 0x73;
-            *(uint16_t*)(entity + 2) = 1;
-        }
+        // The pad entity (mode 0x73 / type 1) comes from the pad pipeline (src/game/pad_input.c)
         return;
     }
 

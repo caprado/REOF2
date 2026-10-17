@@ -161,6 +161,7 @@ static void initGameFrame(void* entry) {
 
     initMemoryCardSystem();
     loadTextFont();
+    g_game.entityCount = 1;                       // 0x1bbf10 sb -0x6350($gp)
     loadCommonSoundBank();
 
     applyRenderState(0x14, 0xff000000u);   // ASM 0x1bbf1c: a0 = 0x14, a1 = 0xff000000
@@ -382,7 +383,7 @@ static void bootStateMachine(void* entryPtr) {
             }
             // timer != 0: check controller input (0x3136e0 & 0x20)
             // Original: lw $v0, 0x36e0($at); andi $v0, 0x20
-            if (g_game.controllerState & 0x20) {
+            if (g_game.padBlock[0].pressed & 0x20) {
                 // Button pressed: reset to state 1, re-init
                 initializeFrameEntry((uintptr_t)processMenuController, 0xe);
                 FE_SUBSTATE(entryPtr) = 1;
