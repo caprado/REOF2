@@ -10,11 +10,15 @@ void func_001b26f0() {
     t0 = 0x2b << 16;                                            // 0x001b26f4: lui $t0, 0x2b
     v0 = g_002aa90c;  // Global at 0x002aa90c                   // 0x001b26f8: lh $v0, -0x56f4($at)
     if (v0 != 0) goto label_0x1b270c;                           // 0x001b26fc: bnez $v0, 0x1b270c
-    t0 = t0 + -0x5700;                                          // 0x001b2700: addiu $t0, $t0, -0x5700
+    t0 = 0x002aa900;  // t0 + -0x5700                           // 0x001b2700: addiu $t0, $t0, -0x5700
     goto label_0x1b276c;                                        // 0x001b2704: b 0x1b276c
+    v0 = 0;                                                     // 0x001b2708: move $v0, $zero
 label_0x1b270c:
     v1 = g_002aa90c;  // Global at 0x002aa90c                   // 0x001b270c: lh $v1, 0xc($t0)
+    a2 = (int64_t)a0 << 0x30;                                   // 0x001b2710: dsll32 $a2, $a0, 0x10
+    a2 = (int64_t)a2 >> 0x30;                                   // 0x001b2714: dsra32 $a2, $a2, 0x10
     goto label_0x1b275c;                                        // 0x001b2718: b 0x1b275c
+    a3 = 0;                                                     // 0x001b271c: move $a3, $zero
 label_0x1b2720:
     v0 = *(uint8_t*)((a0) + 0x274);                             // 0x001b2720: lbu $v0, 0x274($a0)
     if (v0 != 0) goto label_0x1b2758;                           // 0x001b2724: bnez $v0, 0x1b2758
@@ -36,7 +40,7 @@ label_0x1b275c:
     v0 = (a3 < v1) ? 1 : 0;                                     // 0x001b275c: slt $v0, $a3, $v1
     if (v0 != 0) goto label_0x1b2720;                           // 0x001b2760: bnez $v0, 0x1b2720
     a0 = t0 + a3;                                               // 0x001b2764: addu $a0, $t0, $a3
+    v0 = 0;                                                     // 0x001b2768: move $v0, $zero
 label_0x1b276c:
     return;                                                     // 0x001b276c: jr $ra
-    /* nop */                                                   // 0x001b2770: nop 
 }

@@ -8,5 +8,5 @@ void func_00178cb8() {
     
     v0 = 0x23 << 16;                                            // 0x00178cb8: lui $v0, 0x23
     return;                                                     // 0x00178cbc: jr $ra
-    v0 = &str_00229630;  // "SofdecStream            "          // 0x00178cc0: addiu $v0, $v0, -0x69d0
+    v0 = 0x00229630;  // v0 + -0x69d0                           // 0x00178cc0: addiu $v0, $v0, -0x69d0
 }

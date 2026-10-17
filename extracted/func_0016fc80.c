@@ -7,7 +7,15 @@ void func_0016fc80() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x30;                                            // 0x0016fc80: addiu $sp, $sp, -0x30
-    func_001701d8();  // 1701d8                                // 0x0016fca4: jal 0x1701d8
+    *(uint64_t*)(sp) = s0;                                      // 0x0016fc84: sd $s0, 0($sp)
+    s0 = a1;                                                    // 0x0016fc88: move $s0, $a1
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x0016fc8c: sd $s1, 8($sp)
+    s1 = a0;                                                    // 0x0016fc90: move $s1, $a0
+    *(uint64_t*)((sp) + 0x10) = s2;                             // 0x0016fc94: sd $s2, 0x10($sp)
+    s2 = a2;                                                    // 0x0016fc98: move $s2, $a2
+    *(uint64_t*)((sp) + 0x20) = ra;                             // 0x0016fc9c: sd $ra, 0x20($sp)
+    *(uint64_t*)((sp) + 0x18) = s3;                             // 0x0016fca0: sd $s3, 0x18($sp)
+    func_001701d8();  // 1701d8                                 // 0x0016fca4: jal 0x1701d8
     s3 = *(int32_t*)((s1) + 0x1b30);                            // 0x0016fca8: lw $s3, 0x1b30($s1)
     v1 = 1;                                                     // 0x0016fcac: addiu $v1, $zero, 1
     a1 = s0 + 0x2c;                                             // 0x0016fcb0: addiu $a1, $s0, 0x2c
@@ -53,7 +61,12 @@ void func_0016fc80() {
     v1 = *(int32_t*)((a1) + 0x44);                              // 0x0016fd50: lw $v1, 0x44($a1)
     a3 = *(int32_t*)((a1) + 0x4c);                              // 0x0016fd54: lw $a3, 0x4c($a1)
     *(uint32_t*)((v0) + 0x48) = v1;                             // 0x0016fd58: sw $v1, 0x48($v0)
+    s0 = *(int64_t*)(sp);                                       // 0x0016fd5c: ld $s0, 0($sp)
     v1 = *(int32_t*)((a1) + 0x48);                              // 0x0016fd60: lw $v1, 0x48($a1)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x0016fd64: ld $s1, 8($sp)
+    s2 = *(int64_t*)((sp) + 0x10);                              // 0x0016fd68: ld $s2, 0x10($sp)
+    s3 = *(int64_t*)((sp) + 0x18);                              // 0x0016fd6c: ld $s3, 0x18($sp)
+    ra = *(int64_t*)((sp) + 0x20);                              // 0x0016fd70: ld $ra, 0x20($sp)
     *(uint32_t*)((v0) + 0x3c) = t1;                             // 0x0016fd74: sw $t1, 0x3c($v0)
     *(uint32_t*)((v0) + 0x54) = a0;                             // 0x0016fd78: sw $a0, 0x54($v0)
     *(uint32_t*)((v0) + 0x40) = a2;                             // 0x0016fd7c: sw $a2, 0x40($v0)

@@ -8,11 +8,13 @@ void func_00150118() {
     
     v0 = 0x21 << 16;                                            // 0x00150118: lui $v0, 0x21
     sp = sp + -0x10;                                            // 0x0015011c: addiu $sp, $sp, -0x10
-    v0 = g_00213e40;  // Global at 0x00213e40                   // 0x00150120: lw $v0, 0x3e40($v0)
+    v0 = *(int32_t*)((v0) + 0x3e40);                            // 0x00150120: lw $v0, 0x3e40($v0)
     if (v0 == 0) goto label_0x150134;                           // 0x00150124: beqz $v0, 0x150134
+    *(uint64_t*)(sp) = ra;                                      // 0x00150128: sd $ra, 0($sp)
     /* call function at address in v0 */                        // 0x0015012c: jalr $v0
     /* nop */                                                   // 0x00150130: nop 
 label_0x150134:
+    ra = *(int64_t*)(sp);                                       // 0x00150134: ld $ra, 0($sp)
     return;                                                     // 0x00150138: jr $ra
     sp = sp + 0x10;                                             // 0x0015013c: addiu $sp, $sp, 0x10
 }

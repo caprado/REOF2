@@ -7,14 +7,17 @@ void func_00192d90() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00192d90: addiu $sp, $sp, -0x10
-    func_0018db00();  // 18db00                                // 0x00192d98: jal 0x18db00
+    *(uint64_t*)(sp) = ra;                                      // 0x00192d94: sd $ra, 0($sp)
+    func_0018db00();  // 18db00                                 // 0x00192d98: jal 0x18db00
     /* nop */                                                   // 0x00192d9c: nop 
     if (v0 == 0) goto label_0x192db0;                           // 0x00192da0: beqz $v0, 0x192db0
     /* nop */                                                   // 0x00192da4: nop 
     goto label_0x192db4;                                        // 0x00192da8: b 0x192db4
     v0 = *(int16_t*)((v0) + 2);                                 // 0x00192dac: lh $v0, 2($v0)
 label_0x192db0:
+    v0 = 0;                                                     // 0x00192db0: move $v0, $zero
 label_0x192db4:
+    ra = *(int64_t*)(sp);                                       // 0x00192db4: ld $ra, 0($sp)
     return;                                                     // 0x00192db8: jr $ra
     sp = sp + 0x10;                                             // 0x00192dbc: addiu $sp, $sp, 0x10
 }

@@ -7,6 +7,11 @@ void func_0014fcc0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x0014fcc0: addiu $sp, $sp, -0x10
+    t7 = a0;                                                    // 0x0014fcc4: move $t7, $a0
+    *(uint64_t*)(sp) = s0;                                      // 0x0014fcc8: sd $s0, 0($sp)
+    t9 = a1;                                                    // 0x0014fccc: move $t9, $a1
+    t6 = a2;                                                    // 0x0014fcd0: move $t6, $a2
+    t5 = 0;                                                     // 0x0014fcd4: move $t5, $zero
     v1 = *(int32_t*)((t7) + 4);                                 // 0x0014fcd8: lw $v1, 4($t7)
     v0 = *(int32_t*)((t7) + 8);                                 // 0x0014fcdc: lw $v0, 8($t7)
     a1 = (v1 < 0) ? 1 : 0;                                      // 0x0014fce0: slti $a1, $v1, 0
@@ -22,10 +27,14 @@ void func_0014fcc0() {
     if (t8 <= 0) goto label_0x14fdc0;                           // 0x0014fd08: blez $t8, 0x14fdc0
     s0 = t1 << 1;                                               // 0x0014fd0c: sll $s0, $t1, 1
     goto label_0x14fd20;                                        // 0x0014fd10: b 0x14fd20
+    a0 = lo = (uint64_t)t1 * t5; hi = high32;                   // 0x0014fd14: mult $a0, $t1, $t5
+label_0x14fd18:
+    a0 = lo = (uint64_t)t1 * t5; hi = high32;                   // 0x0014fd18: mult $a0, $t1, $t5
     /* nop */                                                   // 0x0014fd1c: nop 
 label_0x14fd20:
     v1 = s0 + t1;                                               // 0x0014fd20: addu $v1, $s0, $t1
     v1 = v1 << 7;                                               // 0x0014fd24: sll $v1, $v1, 7
+    t2 = 0;                                                     // 0x0014fd28: move $t2, $zero
     v0 = a0 << 1;                                               // 0x0014fd2c: sll $v0, $a0, 1
     v0 = v0 + a0;                                               // 0x0014fd30: addu $v0, $v0, $a0
     v0 = v0 << 8;                                               // 0x0014fd34: sll $v0, $v0, 8
@@ -37,6 +46,7 @@ label_0x14fd20:
     /* nop */                                                   // 0x0014fd4c: nop 
 label_0x14fd50:
     v0 = *(int32_t*)(t9);                                       // 0x0014fd50: lw $v0, 0($t9)
+    t0 = 0;                                                     // 0x0014fd54: move $t0, $zero
     v0 = a3 + v0;                                               // 0x0014fd58: addu $v0, $a3, $v0
     a0 = v0 + 3;                                                // 0x0014fd5c: addiu $a0, $v0, 3
 label_0x14fd60:
@@ -64,9 +74,10 @@ label_0x14fd68:
 label_0x14fdb0:
     t5 = t5 + 1;                                                // 0x0014fdb0: addiu $t5, $t5, 1
     v0 = (t5 < t8) ? 1 : 0;                                     // 0x0014fdb4: slt $v0, $t5, $t8
-    /* bnezl $v0, 0x14fd18 */                                   // 0x0014fdb8: bnezl $v0, 0x14fd18
-    a1 = *(int32_t*)(t7);                                       // 0x0014fdbc: lw $a1, 0($t7)
+    if (v0 != 0) { a1 = *(int32_t*)(t7); goto label_0x14fd18; } // 0x0014fdb8: bnezl $v0, 0x14fd18
+    /* (delay slot executed only when the branch above is taken) */  // 0x0014fdbc: lw $a1, 0($t7)
 label_0x14fdc0:
+    s0 = *(int64_t*)(sp);                                       // 0x0014fdc0: ld $s0, 0($sp)
     return;                                                     // 0x0014fdc4: jr $ra
     sp = sp + 0x10;                                             // 0x0014fdc8: addiu $sp, $sp, 0x10
 }

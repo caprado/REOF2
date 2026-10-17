@@ -7,7 +7,8 @@ void func_001a98a0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001a98a0: addiu $sp, $sp, -0x10
-    v0 = *(int32_t*)((gp) + -0x63ec);                           // 0x001a98a8: lw $v0, -0x63ec($gp)
+    *(uint64_t*)(sp) = ra;                                      // 0x001a98a4: sd $ra, 0($sp)
+    v0 = g_0024ad04;  // Global at 0x0024ad04 (gp-0x63ec)       // 0x001a98a8: lw $v0, -0x63ec($gp)
     if (v0 != 0) goto label_0x1a98d0;                           // 0x001a98ac: bnez $v0, 0x1a98d0
     at = 0x31 << 16;                                            // 0x001a98b0: lui $at, 0x31
 label_0x1a98b4:
@@ -33,25 +34,26 @@ label_0x1a98dc:
 label_0x1a98f8:
     *(uint32_t*)((v0) + 8) = v1;                                // 0x001a98f8: sw $v1, 8($v0)
     a1 = 0x22 << 16;                                            // 0x001a98fc: lui $a1, 0x22
-    v0 = *(int32_t*)((gp) + -0x63ec);                           // 0x001a9900: lw $v0, -0x63ec($gp)
+    v0 = g_0024ad04;  // Global at 0x0024ad04 (gp-0x63ec)       // 0x001a9900: lw $v0, -0x63ec($gp)
     a0 = 0x23 << 16;                                            // 0x001a9904: lui $a0, 0x23
-    a1 = a1 + -0x77d0;                                          // 0x001a9908: addiu $a1, $a1, -0x77d0
+    a1 = 0x00218830;  // a1 + -0x77d0                           // 0x001a9908: addiu $a1, $a1, -0x77d0
     v1 = 0x575;                                                 // 0x001a990c: addiu $v1, $zero, 0x575
-    a0 = &str_002357e0;  // "rfff/rfff.afs"                     // 0x001a9910: addiu $a0, $a0, 0x57e0
+    a0 = 0x002357e0;  // a0 + 0x57e0                            // 0x001a9910: addiu $a0, $a0, 0x57e0
     *(uint32_t*)((v0) + 0x1c) = 0;                              // 0x001a9914: sw $zero, 0x1c($v0)
-    v0 = *(int32_t*)((gp) + -0x63ec);                           // 0x001a9918: lw $v0, -0x63ec($gp)
+    v0 = g_0024ad04;  // Global at 0x0024ad04 (gp-0x63ec)       // 0x001a9918: lw $v0, -0x63ec($gp)
     *(uint32_t*)((v0) + 0xc) = a1;                              // 0x001a991c: sw $a1, 0xc($v0)
-    v0 = *(int32_t*)((gp) + -0x63ec);                           // 0x001a9920: lw $v0, -0x63ec($gp)
+    v0 = g_0024ad04;  // Global at 0x0024ad04 (gp-0x63ec)       // 0x001a9920: lw $v0, -0x63ec($gp)
     *(uint32_t*)((v0) + 0x18) = 0;                              // 0x001a9924: sw $zero, 0x18($v0)
-    v0 = *(int32_t*)((gp) + -0x63ec);                           // 0x001a9928: lw $v0, -0x63ec($gp)
+    v0 = g_0024ad04;  // Global at 0x0024ad04 (gp-0x63ec)       // 0x001a9928: lw $v0, -0x63ec($gp)
     *(uint32_t*)((v0) + 0x14) = v1;                             // 0x001a992c: sw $v1, 0x14($v0)
-    a1 = *(int32_t*)((gp) + -0x63ec);                           // 0x001a9930: lw $a1, -0x63ec($gp)
-    func_001a94a0();  // 1a94a0                                // 0x001a9934: jal 0x1a94a0
+    a1 = g_0024ad04;  // Global at 0x0024ad04 (gp-0x63ec)       // 0x001a9930: lw $a1, -0x63ec($gp)
+    func_001a94a0();  // 1a94a0                                 // 0x001a9934: jal 0x1a94a0
     a2 = 0x6000;                                                // 0x001a9938: addiu $a2, $zero, 0x6000
-    func_001aac80();  // 1aac80                                // 0x001a993c: jal 0x1aac80
+    func_001aac80();  // 1aac80                                 // 0x001a993c: jal 0x1aac80
     /* nop */                                                   // 0x001a9940: nop 
-    func_001aadb0();  // 1aadb0                                // 0x001a9944: jal 0x1aadb0
+    func_001aadb0();  // 1aadb0                                 // 0x001a9944: jal 0x1aadb0
     /* nop */                                                   // 0x001a9948: nop 
+    ra = *(int64_t*)(sp);                                       // 0x001a994c: ld $ra, 0($sp)
     return;                                                     // 0x001a9950: jr $ra
     sp = sp + 0x10;                                             // 0x001a9954: addiu $sp, $sp, 0x10
 }

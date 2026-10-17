@@ -20,5 +20,4 @@ label_0x103058:
     /* nop */                                                   // 0x00103070: nop 
 label_0x103074:
     return;                                                     // 0x00103074: jr $ra
-    /* nop */                                                   // 0x00103078: nop 
 }

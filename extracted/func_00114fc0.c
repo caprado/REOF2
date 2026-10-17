@@ -7,9 +7,11 @@ void func_00114fc0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00114fc0: addiu $sp, $sp, -0x10
-    CreateThread();  // 0x1140b0                                // 0x00114fc8: jal 0x1140b0
+    *(uint64_t*)(sp) = ra;                                      // 0x00114fc4: sd $ra, 0($sp)
+    func_001140b0();  // 1140b0                                 // 0x00114fc8: jal 0x1140b0
     /* nop */                                                   // 0x00114fcc: nop 
     /* memory sync */                                           // 0x00114fd0: sync 
+    ra = *(int64_t*)(sp);                                       // 0x00114fd4: ld $ra, 0($sp)
     return;                                                     // 0x00114fd8: jr $ra
     sp = sp + 0x10;                                             // 0x00114fdc: addiu $sp, $sp, 0x10
 }

@@ -8,8 +8,11 @@ void func_00169bc8() {
     
     sp = sp + -0x10;                                            // 0x00169bc8: addiu $sp, $sp, -0x10
     a2 = 1;                                                     // 0x00169bcc: addiu $a2, $zero, 1
-    func_00167960();  // 167960                                // 0x00169bd4: jal 0x167960
+    *(uint64_t*)(sp) = ra;                                      // 0x00169bd0: sd $ra, 0($sp)
+    func_00167960();  // 167960                                 // 0x00169bd4: jal 0x167960
     a1 = *(int32_t*)((a0) + 0x1ab4);                            // 0x00169bd8: lw $a1, 0x1ab4($a0)
+    v0 = 0;                                                     // 0x00169bdc: move $v0, $zero
+    ra = *(int64_t*)(sp);                                       // 0x00169be0: ld $ra, 0($sp)
     return;                                                     // 0x00169be4: jr $ra
     sp = sp + 0x10;                                             // 0x00169be8: addiu $sp, $sp, 0x10
 }

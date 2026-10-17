@@ -7,35 +7,33 @@ void func_00175f80() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x00175f80: addiu $sp, $sp, -0x20
-    func_00169af0();  // 169af0                                // 0x00175f9c: jal 0x169af0
+    *(uint64_t*)(sp) = s0;                                      // 0x00175f84: sd $s0, 0($sp)
+    s0 = a0;                                                    // 0x00175f88: move $s0, $a0
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x00175f8c: sd $s1, 8($sp)
+    s1 = a2;                                                    // 0x00175f90: move $s1, $a2
+    *(uint64_t*)((sp) + 0x10) = s2;                             // 0x00175f94: sd $s2, 0x10($sp)
+    *(uint64_t*)((sp) + 0x18) = ra;                             // 0x00175f98: sd $ra, 0x18($sp)
+    func_00169af0();  // 169af0                                 // 0x00175f9c: jal 0x169af0
+    s2 = a1;                                                    // 0x00175fa0: move $s2, $a1
     a1 = 0xff00 << 16;                                          // 0x00175fa4: lui $a1, 0xff00
+    a0 = s0;                                                    // 0x00175fa8: move $a0, $s0
+    a2 = s1;                                                    // 0x00175fac: move $a2, $s1
     if (v0 == 0) goto label_0x175fd8;                           // 0x00175fb0: beqz $v0, 0x175fd8
-    a1 = a1 | 0x127;                                            // 0x00175fb4: ori $a1, $a1, 0x127
-    return func_00169940();  // Tail call                        // 0x00175fcc: j 0x1698d0
+    a1 = 0xff000127;  // a1 | 0x127                             // 0x00175fb4: ori $a1, $a1, 0x127
+    s0 = *(int64_t*)(sp);                                       // 0x00175fb8: ld $s0, 0($sp)
+    a0 = 0;                                                     // 0x00175fbc: move $a0, $zero
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x00175fc0: ld $s1, 8($sp)
+    s2 = *(int64_t*)((sp) + 0x10);                              // 0x00175fc4: ld $s2, 0x10($sp)
+    ra = *(int64_t*)((sp) + 0x18);                              // 0x00175fc8: ld $ra, 0x18($sp)
+    return func_001698d0();  // Tail call                       // 0x00175fcc: j 0x1698d0
     sp = sp + 0x20;                                             // 0x00175fd0: addiu $sp, $sp, 0x20
     /* nop */                                                   // 0x00175fd4: nop 
 label_0x175fd8:
-    goto label_0x175ff8;                                        // 0x00175fec: j 0x175ff8
+    a1 = s2;                                                    // 0x00175fd8: move $a1, $s2
+    s2 = *(int64_t*)((sp) + 0x10);                              // 0x00175fdc: ld $s2, 0x10($sp)
+    s0 = *(int64_t*)(sp);                                       // 0x00175fe0: ld $s0, 0($sp)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x00175fe4: ld $s1, 8($sp)
+    ra = *(int64_t*)((sp) + 0x18);                              // 0x00175fe8: ld $ra, 0x18($sp)
+    return func_00175ff8();  // Tail call                       // 0x00175fec: j 0x175ff8
     sp = sp + 0x20;                                             // 0x00175ff0: addiu $sp, $sp, 0x20
-    /* nop */                                                   // 0x00175ff4: nop 
-label_0x175ff8:
-    sp = sp + -0x10;                                            // 0x00175ff8: addiu $sp, $sp, -0x10
-    goto label_0x176010;                                        // 0x00176004: j 0x176010
-    sp = sp + 0x10;                                             // 0x00176008: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x0017600c: nop 
-label_0x176010:
-    sp = sp + -0x10;                                            // 0x00176010: addiu $sp, $sp, -0x10
-    t1 = a0 + 0xcc0;                                            // 0x00176014: addiu $t1, $a0, 0xcc0
-    v0 = -5;                                                    // 0x0017601c: addiu $v0, $zero, -5
-    v1 = *(int32_t*)((t1) + 0x248);                             // 0x00176024: lw $v1, 0x248($t1)
-    if (v1 != v0) goto label_0x176040;                          // 0x00176028: bne $v1, $v0, 0x176040
-    return func_00176170();  // Tail call                        // 0x00176034: j 0x1760d8
-    sp = sp + 0x10;                                             // 0x00176038: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x0017603c: nop 
-label_0x176040:
-    *(uint32_t*)(a3) = v1;                                      // 0x00176040: sw $v1, 0($a3)
-    v1 = *(int32_t*)((t1) + 0x24c);                             // 0x0017604c: lw $v1, 0x24c($t1)
-    *(uint32_t*)(t0) = v1;                                      // 0x00176050: sw $v1, 0($t0)
-    return;                                                     // 0x00176054: jr $ra
-    sp = sp + 0x10;                                             // 0x00176058: addiu $sp, $sp, 0x10
 }

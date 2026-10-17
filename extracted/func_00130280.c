@@ -6,11 +6,13 @@ void func_00130280() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    a3 = a0;                                                    // 0x00130280: move $a3, $a0
     v0 = a1 << 0xb;                                             // 0x00130284: sll $v0, $a1, 0xb
     a2 = *(int32_t*)((a3) + 0x10);                              // 0x00130288: lw $a2, 0x10($a3)
     *(uint32_t*)((a3) + 0x54) = a1;                             // 0x0013028c: sw $a1, 0x54($a3)
     a0 = a2 + 0x7ff;                                            // 0x00130290: addiu $a0, $a2, 0x7ff
     v1 = (a2 < 0) ? 1 : 0;                                      // 0x00130294: slti $v1, $a2, 0
+    a1 = a2;                                                    // 0x00130298: move $a1, $a2
     v0 = (a2 < v0) ? 1 : 0;                                     // 0x0013029c: slt $v0, $a2, $v0
     if (v0 == 0) goto label_0x1302c0;                           // 0x001302a0: beqz $v0, 0x1302c0
     if (v1 != 0) a1 = a0;                                       // 0x001302a4: movn $a1, $a0, $v1

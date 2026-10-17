@@ -8,5 +8,5 @@ void func_00148ec8() {
     
     v0 = 0x21 << 16;                                            // 0x00148ec8: lui $v0, 0x21
     return;                                                     // 0x00148ecc: jr $ra
-    v0 = v0 + 0xe00;                                            // 0x00148ed0: addiu $v0, $v0, 0xe00
+    v0 = 0x00210e00;  // v0 + 0xe00                             // 0x00148ed0: addiu $v0, $v0, 0xe00
 }

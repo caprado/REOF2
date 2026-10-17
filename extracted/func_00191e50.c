@@ -6,13 +6,13 @@ void func_00191e50() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    /* move to FPU: $zero, $f0 */                               // 0x00191e50: mtc1 $zero, $f0
+    FPU_F0 = 0;  // move to FPU (bit copy)                      // 0x00191e50: mtc1 $zero, $f0
     /* nop */                                                   // 0x00191e54: nop 
-    /* FPU: c.olt.s $f12, $f0 */                                // 0x00191e58: c.olt.s $f12, $f0
-    /* bc1f 0x191e6c */                                         // 0x00191e5c: bc1f 0x191e6c
-    /* FPU: mov.s $f0, $f12 */                                  // 0x00191e60: mov.s $f0, $f12
-    /* FPU: neg.s $f12, $f12 */                                 // 0x00191e64: neg.s $f12, $f12
-    /* FPU: mov.s $f0, $f12 */                                  // 0x00191e68: mov.s $f0, $f12
+    FPU_cond = (FPU_F12 < FPU_F0);                              // 0x00191e58: c.lt.s $f12, $f0
+    if (!FPU_cond) goto label_0x191e6c;                         // 0x00191e5c: bc1f 0x191e6c
+    FPU_F0 = FPU_F12;                                           // 0x00191e60: mov.s $f0, $f12
+    FPU_F12 = -FPU_F12;                                         // 0x00191e64: neg.s $f12, $f12
+    FPU_F0 = FPU_F12;                                           // 0x00191e68: mov.s $f0, $f12
+label_0x191e6c:
     return;                                                     // 0x00191e6c: jr $ra
-    /* nop */                                                   // 0x00191e70: nop 
 }

@@ -8,7 +8,7 @@ void func_00116c90() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     t9 = 0xffff << 16;                                          // 0x00116c90: lui $t9, 0xffff
-    t9 = t9 | 0xffc0;                                           // 0x00116c94: ori $t9, $t9, 0xffc0
+    t9 = 0xffffffc0;  // t9 | 0xffc0                            // 0x00116c94: ori $t9, $t9, 0xffc0
     if (a1 <= 0) goto label_0x116d34;                           // 0x00116c98: blez $a1, 0x116d34
     t2 = a0 + a1;                                               // 0x00116c9c: addu $t2, $a0, $a1
     t0 = a0 & t9;                                               // 0x00116ca0: and $t0, $a0, $t9
@@ -53,5 +53,4 @@ label_0x116ce4:
     t0 = t0 + 0x200;                                            // 0x00116d30: addiu $t0, $t0, 0x200
 label_0x116d34:
     return;                                                     // 0x00116d34: jr $ra
-    /* nop */                                                   // 0x00116d38: nop 
 }

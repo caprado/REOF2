@@ -29,7 +29,7 @@ label_0x1c25c4:
     goto label_0x1c2600;                                        // 0x001c25d4: b 0x1c2600
     a1 = a1 + 2;                                                // 0x001c25d8: addiu $a1, $a1, 2
 label_0x1c25dc:
-    v1 = *(int32_t*)((gp) + -0x7b9c);                           // 0x001c25dc: lw $v1, -0x7b9c($gp)
+    v1 = g_00249554;  // Global at 0x00249554 (gp-0x7b9c)       // 0x001c25dc: lw $v1, -0x7b9c($gp)
     a2 = a2 << 1;                                               // 0x001c25e0: sll $a2, $a2, 1
     a0 = a0 + 1;                                                // 0x001c25e4: addiu $a0, $a0, 1
     a2 = v1 + a2;                                               // 0x001c25e8: addu $a2, $v1, $a2

@@ -7,10 +7,12 @@ void func_0013feb8() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v0 = *(int32_t*)((a0) + 0x10);                              // 0x0013feb8: lw $v0, 0x10($a0)
+    a2 = 0;                                                     // 0x0013febc: move $a2, $zero
     a3 = *(int32_t*)((a0) + 0xc);                               // 0x0013fec0: lw $a3, 0xc($a0)
     v0 = v0 + -1;                                               // 0x0013fec4: addiu $v0, $v0, -1
     if (v0 <= 0) goto label_0x13ff00;                           // 0x0013fec8: blez $v0, 0x13ff00
     *(uint32_t*)((a0) + 0x14) = a3;                             // 0x0013fecc: sw $a3, 0x14($a0)
+    a1 = a3;                                                    // 0x0013fed0: move $a1, $a3
     /* nop */                                                   // 0x0013fed4: nop 
 label_0x13fed8:
     *(uint32_t*)((a1) + 0xc) = 0;                               // 0x0013fed8: sw $zero, 0xc($a1)
@@ -22,6 +24,7 @@ label_0x13fed8:
     v0 = v0 + -1;                                               // 0x0013fef0: addiu $v0, $v0, -1
     v0 = (a2 < v0) ? 1 : 0;                                     // 0x0013fef4: slt $v0, $a2, $v0
     if (v0 != 0) goto label_0x13fed8;                           // 0x0013fef8: bnez $v0, 0x13fed8
+    a1 = v1;                                                    // 0x0013fefc: move $a1, $v1
 label_0x13ff00:
     v0 = a2 << 4;                                               // 0x0013ff00: sll $v0, $a2, 4
     a2 = 3;                                                     // 0x0013ff04: addiu $a2, $zero, 3
@@ -40,5 +43,4 @@ label_0x13ff20:
     if (a2 >= 0) goto label_0x13ff20;                           // 0x0013ff34: bgez $a2, 0x13ff20
     a0 = a0 + -4;                                               // 0x0013ff38: addiu $a0, $a0, -4
     return;                                                     // 0x0013ff3c: jr $ra
-    /* nop */                                                   // 0x0013ff40: nop 
 }

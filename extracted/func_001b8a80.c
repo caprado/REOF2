@@ -7,6 +7,7 @@ void func_001b8a80() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001b8a80: addiu $sp, $sp, -0x10
+    *(uint64_t*)(sp) = ra;                                      // 0x001b8a84: sd $ra, 0($sp)
     a2 = *(uint8_t*)((a0) + 0x550);                             // 0x001b8a88: lbu $a2, 0x550($a0)
     if (a2 != 0) goto label_0x1b8aa0;                           // 0x001b8a8c: bnez $a2, 0x1b8aa0
     /* nop */                                                   // 0x001b8a90: nop 
@@ -18,9 +19,11 @@ label_0x1b8aa0:
     a3 = a0 + 0x38;                                             // 0x001b8aa4: addiu $a3, $a0, 0x38
     a2 = a2 & 0xff;                                             // 0x001b8aa8: andi $a2, $a2, 0xff
     t0 = 1;                                                     // 0x001b8aac: addiu $t0, $zero, 1
-    func_001b8b40();  // 1b8b40                                // 0x001b8ab4: jal 0x1b8b40
+    t1 = 0;                                                     // 0x001b8ab0: move $t1, $zero
+    func_001b8b40();  // 1b8b40                                 // 0x001b8ab4: jal 0x1b8b40
     a0 = 0xc;                                                   // 0x001b8ab8: addiu $a0, $zero, 0xc
 label_0x1b8abc:
+    ra = *(int64_t*)(sp);                                       // 0x001b8abc: ld $ra, 0($sp)
     return;                                                     // 0x001b8ac0: jr $ra
     sp = sp + 0x10;                                             // 0x001b8ac4: addiu $sp, $sp, 0x10
 }

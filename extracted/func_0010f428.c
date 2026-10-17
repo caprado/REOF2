@@ -15,6 +15,7 @@ void func_0010f428() {
     goto label_0x10f44c;                                        // 0x0010f440: b 0x10f44c
     t0 = 1;                                                     // 0x0010f444: addiu $t0, $zero, 1
 label_0x10f448:
+    t0 = 0;                                                     // 0x0010f448: move $t0, $zero
 label_0x10f44c:
     a3 = 0xff;                                                  // 0x0010f44c: addiu $a3, $zero, 0xff
     v0 = a0 + 0xff;                                             // 0x0010f450: addiu $v0, $a0, 0xff
@@ -48,16 +49,19 @@ label_0x10f49c:
     if (a3 == 0) goto label_0x10f520;                           // 0x0010f4b0: beqz $a3, 0x10f520
     v0 = a1 + -1;                                               // 0x0010f4b4: addiu $v0, $a1, -1
     goto label_0x10f490;                                        // 0x0010f4b8: b 0x10f490
+    a2 = a3;                                                    // 0x0010f4bc: move $a2, $a3
 label_0x10f4c0:
     if (a3 == t1) goto label_0x10f520;                          // 0x0010f4c0: beq $a3, $t1, 0x10f520
+    v0 = a1;                                                    // 0x0010f4c4: move $v0, $a1
     goto label_0x10f518;                                        // 0x0010f4c8: b 0x10f518
+    a2 = a3;                                                    // 0x0010f4cc: move $a2, $a3
 label_0x10f4d0:
     a3 = *(int8_t*)(a1);                                        // 0x0010f4d0: lb $a3, 0($a1)
-    if (a3 == t1) goto label_0x10f490;                          // 0x0010f4d4: beql $a3, $t1, 0x10f490
-    a2 = 0x2d;                                                  // 0x0010f4d8: addiu $a2, $zero, 0x2d
+    if (a3 == t1) { a2 = 0x2d; goto label_0x10f490; }           // 0x0010f4d4: beql $a3, $t1, 0x10f490
+    /* (delay slot executed only when the branch above is taken) */  // 0x0010f4d8: addiu $a2, $zero, 0x2d
     v0 = (a3 < a2) ? 1 : 0;                                     // 0x0010f4dc: slt $v0, $a3, $a2
-    /* beqzl $v0, 0x10f4f0 */                                   // 0x0010f4e0: beqzl $v0, 0x10f4f0
-    a1 = a1 + 1;                                                // 0x0010f4e4: addiu $a1, $a1, 1
+    if (v0 == 0) { a1 = a1 + 1; goto label_0x10f4f0; }          // 0x0010f4e0: beqzl $v0, 0x10f4f0
+    /* (delay slot executed only when the branch above is taken) */  // 0x0010f4e4: addiu $a1, $a1, 1
     goto label_0x10f490;                                        // 0x0010f4e8: b 0x10f490
     a2 = 0x2d;                                                  // 0x0010f4ec: addiu $a2, $zero, 0x2d
 label_0x10f4f0:
@@ -76,5 +80,4 @@ label_0x10f518:
     v0 = a0 + a2;                                               // 0x0010f51c: addu $v0, $a0, $a2
 label_0x10f520:
     return;                                                     // 0x0010f520: jr $ra
-    /* nop */                                                   // 0x0010f524: nop 
 }

@@ -17,5 +17,4 @@ label_0x1591c8:
     *(uint32_t*)(a2) = v0;                                      // 0x001591d4: sw $v0, 0($a2)
 label_0x1591d8:
     return;                                                     // 0x001591d8: jr $ra
-    /* nop */                                                   // 0x001591dc: nop 
 }

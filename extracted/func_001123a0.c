@@ -9,5 +9,5 @@ void func_001123a0() {
     
     v0 = 0x1f << 16;                                            // 0x001123a0: lui $v0, 0x1f
     return;                                                     // 0x001123a4: jr $ra
-    v0 = v0 + 0x270;                                            // 0x001123a8: addiu $v0, $v0, 0x270
+    v0 = 0x001f0270;  // v0 + 0x270                             // 0x001123a8: addiu $v0, $v0, 0x270
 }

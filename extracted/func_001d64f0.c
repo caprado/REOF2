@@ -9,16 +9,17 @@ void func_001d64f0() {
     v0 = 0x33 << 16;                                            // 0x001d64f0: lui $v0, 0x33
     a1 = a1 & 0xffff;                                           // 0x001d64f4: andi $a1, $a1, 0xffff
     a0 = a0 & 0xffff;                                           // 0x001d64f8: andi $a0, $a0, 0xffff
-    v0 = v0 + -0x1570;                                          // 0x001d64fc: addiu $v0, $v0, -0x1570
+    v0 = 0x0032ea90;  // v0 + -0x1570                           // 0x001d64fc: addiu $v0, $v0, -0x1570
     goto label_0x1d653c;                                        // 0x001d6500: b 0x1d653c
+    a2 = 0;                                                     // 0x001d6504: move $a2, $zero
 label_0x1d6508:
-    v1 = g_0032ea90;  // Global at 0x0032ea90                   // 0x001d6508: lbu $v1, 0($v0)
+    v1 = *(uint8_t*)(v0);                                       // 0x001d6508: lbu $v1, 0($v0)
     if (v1 == 0) goto label_0x1d6534;                           // 0x001d650c: beqz $v1, 0x1d6534
     /* nop */                                                   // 0x001d6510: nop 
-    v1 = g_0032ea9c;  // Global at 0x0032ea9c                   // 0x001d6514: lhu $v1, 0xc($v0)
+    v1 = *(uint16_t*)((v0) + 0xc);                              // 0x001d6514: lhu $v1, 0xc($v0)
     if (v1 != a1) goto label_0x1d6534;                          // 0x001d6518: bne $v1, $a1, 0x1d6534
     /* nop */                                                   // 0x001d651c: nop 
-    v1 = g_0032ea98;  // Global at 0x0032ea98                   // 0x001d6520: lhu $v1, 8($v0)
+    v1 = *(uint16_t*)((v0) + 8);                                // 0x001d6520: lhu $v1, 8($v0)
     if (v1 != a0) goto label_0x1d6534;                          // 0x001d6524: bne $v1, $a0, 0x1d6534
     /* nop */                                                   // 0x001d6528: nop 
     goto label_0x1d654c;                                        // 0x001d652c: b 0x1d654c
@@ -30,7 +31,7 @@ label_0x1d653c:
     v1 = (a2 < 4) ? 1 : 0;                                      // 0x001d653c: slti $v1, $a2, 4
     if (v1 != 0) goto label_0x1d6508;                           // 0x001d6540: bnez $v1, 0x1d6508
     /* nop */                                                   // 0x001d6544: nop 
+    v0 = 0;                                                     // 0x001d6548: move $v0, $zero
 label_0x1d654c:
     return;                                                     // 0x001d654c: jr $ra
-    /* nop */                                                   // 0x001d6550: nop 
 }

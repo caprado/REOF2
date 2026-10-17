@@ -10,24 +10,25 @@ void func_001a5460() {
     v0 = 0x80;                                                  // 0x001a5464: addiu $v0, $zero, 0x80
     a0 = 0x10;                                                  // 0x001a5468: addiu $a0, $zero, 0x10
     if (v1 != 0) a0 = v0;                                       // 0x001a546c: movn $a0, $v0, $v1
-    /* divide: a1 / a0 -> hi:lo */                              // 0x001a5470: divu $zero, $a1, $a0
+    lo = (unsigned)a1 / (unsigned)a0; hi = (unsigned)a1 % (unsigned)a0;  // 0x001a5470: divu $zero, $a1, $a0
     /* nop */                                                   // 0x001a5474: nop 
     /* nop */                                                   // 0x001a5478: nop 
-    /* mfhi $v0 */                                              // 0x001a547c
+    v0 = hi;                                                    // 0x001a547c: mfhi $v0
     if (v0 == 0) goto label_0x1a54bc;                           // 0x001a5480: beqz $v0, 0x1a54bc
-    /* divide: a1 / a0 -> hi:lo */                              // 0x001a5488: divu $zero, $a1, $a0
+    v0 = a1;                                                    // 0x001a5484: move $v0, $a1
+    lo = (unsigned)a1 / (unsigned)a0; hi = (unsigned)a1 % (unsigned)a0;  // 0x001a5488: divu $zero, $a1, $a0
     /* nop */                                                   // 0x001a548c: nop 
     /* nop */                                                   // 0x001a5490: nop 
-    /* mflo $v0 */                                              // 0x001a5494
-    /* multiply: a0 * v0 -> hi:lo */                            // 0x001a5498: mult $ac2, $a0, $v0
+    v0 = lo;                                                    // 0x001a5494: mflo $v0
+    v0 = lo = (uint64_t)a0 * v0; hi = high32;                   // 0x001a5498: mult $v0, $a0, $v0
     v0 = a1 - v0;                                               // 0x001a549c: subu $v0, $a1, $v0
-    /* divide: v0 / a0 -> hi:lo */                              // 0x001a54a0: divu $zero, $v0, $a0
+    lo = (unsigned)v0 / (unsigned)a0; hi = (unsigned)v0 % (unsigned)a0;  // 0x001a54a0: divu $zero, $v0, $a0
     /* nop */                                                   // 0x001a54a4: nop 
     /* nop */                                                   // 0x001a54a8: nop 
-    /* mfhi $v0 */                                              // 0x001a54ac
+    v0 = hi;                                                    // 0x001a54ac: mfhi $v0
     v0 = a0 - v0;                                               // 0x001a54b0: subu $v0, $a0, $v0
     a1 = a1 + v0;                                               // 0x001a54b4: addu $a1, $a1, $v0
+    v0 = a1;                                                    // 0x001a54b8: move $v0, $a1
 label_0x1a54bc:
     return;                                                     // 0x001a54bc: jr $ra
-    /* nop */                                                   // 0x001a54c0: nop 
 }

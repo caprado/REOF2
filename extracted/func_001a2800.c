@@ -7,9 +7,15 @@ void func_001a2800() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x001a2800: addiu $sp, $sp, -0x20
-    func_001a27b0();  // 1a27b0                                // 0x001a280c: jal 0x1a27b0
-    func_001a2830();  // 1a2830                                // 0x001a2818: jal 0x1a2830
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001a2824: xori.b $w0, $w0, 0xb0
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001a2804: sd $ra, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x001a2808: sq $s0, 0($sp)
+    func_001a27b0();  // 1a27b0                                 // 0x001a280c: jal 0x1a27b0
+    s0 = a0;                                                    // 0x001a2810: move $s0, $a0
+    a0 = s0;                                                    // 0x001a2814: move $a0, $s0
+    func_001a2830();  // 1a2830                                 // 0x001a2818: jal 0x1a2830
+    a1 = v0;                                                    // 0x001a281c: move $a1, $v0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001a2820: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001a2824: lq $s0, 0($sp)
     return;                                                     // 0x001a2828: jr $ra
     sp = sp + 0x20;                                             // 0x001a282c: addiu $sp, $sp, 0x20
 }

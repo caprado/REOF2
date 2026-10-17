@@ -6,16 +6,15 @@ void func_001b2530() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    v1 = *(int16_t*)((gp) + -0x6368);                           // 0x001b2530: lh $v1, -0x6368($gp)
+    v1 = g_0024ad88;  // Global at 0x0024ad88 (gp-0x6368)       // 0x001b2530: lh $v1, -0x6368($gp)
     at = (v1 < 0x100) ? 1 : 0;                                  // 0x001b2534: slti $at, $v1, 0x100
     if (at == 0) goto label_0x1b2554;                           // 0x001b2538: beqz $at, 0x1b2554
     /* nop */                                                   // 0x001b253c: nop 
-    a0 = *(int32_t*)((gp) + -0x6370);                           // 0x001b2540: lw $a0, -0x6370($gp)
+    a0 = g_0024ad80;  // Global at 0x0024ad80 (gp-0x6370)       // 0x001b2540: lw $a0, -0x6370($gp)
     v1 = v1 + 1;                                                // 0x001b2544: addiu $v1, $v1, 1
-    *(uint16_t*)((gp) + -0x6368) = v1;                          // 0x001b2548: sh $v1, -0x6368($gp)
+    g_0024ad88 = v1;  // Global at 0x0024ad88 (gp-0x6368)       // 0x001b2548: sh $v1, -0x6368($gp)
     v1 = a0 + -2;                                               // 0x001b254c: addiu $v1, $a0, -2
-    *(uint32_t*)((gp) + -0x6370) = v1;                          // 0x001b2550: sw $v1, -0x6370($gp)
+    g_0024ad80 = v1;  // Global at 0x0024ad80 (gp-0x6370)       // 0x001b2550: sw $v1, -0x6370($gp)
 label_0x1b2554:
     return;                                                     // 0x001b2554: jr $ra
-    /* nop */                                                   // 0x001b2558: nop 
 }

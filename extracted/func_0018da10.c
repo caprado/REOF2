@@ -7,6 +7,7 @@ void func_0018da10() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     goto label_0x18da2c;                                        // 0x0018da10: b 0x18da2c
+    a3 = 0;                                                     // 0x0018da14: move $a3, $zero
 label_0x18da18:
     a3 = a3 + 1;                                                // 0x0018da18: addiu $a3, $a3, 1
     a1 = v1 + 1;                                                // 0x0018da1c: addiu $a1, $v1, 1
@@ -16,6 +17,6 @@ label_0x18da18:
 label_0x18da2c:
     v1 = (a3 < a2) ? 1 : 0;                                     // 0x0018da2c: slt $v1, $a3, $a2
     if (v1 != 0) goto label_0x18da18;                           // 0x0018da30: bnez $v1, 0x18da18
+    v1 = a1;                                                    // 0x0018da34: move $v1, $a1
     return;                                                     // 0x0018da38: jr $ra
-    /* nop */                                                   // 0x0018da3c: nop 
 }

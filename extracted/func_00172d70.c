@@ -7,6 +7,9 @@ void func_00172d70() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00172d70: addiu $sp, $sp, -0x10
+    *(uint64_t*)(sp) = s0;                                      // 0x00172d74: sd $s0, 0($sp)
+    s0 = a0;                                                    // 0x00172d78: move $s0, $a0
+    *(uint64_t*)((sp) + 8) = ra;                                // 0x00172d7c: sd $ra, 8($sp)
     v1 = *(int32_t*)((s0) + 0x1b7c);                            // 0x00172d80: lw $v1, 0x1b7c($s0)
     v0 = v1 << 3;                                               // 0x00172d84: sll $v0, $v1, 3
     v0 = v0 - v1;                                               // 0x00172d88: subu $v0, $v0, $v1
@@ -23,12 +26,15 @@ void func_00172d70() {
     a1 = *(int32_t*)((s0) + 0xc);                               // 0x00172db4: lw $a1, 0xc($s0)
     a0 = 0x64;                                                  // 0x00172db8: addiu $a0, $zero, 0x64
     v1 = a1 << 2;                                               // 0x00172dbc: sll $v1, $a1, 2
-    /* beqzl $a0, 0x172dc8 */                                   // 0x00172dc0: beqzl $a0, 0x172dc8
-    /* break (trap) */                                          // 0x00172dc4: break 0, 7
+    if (a0 == 0) { /* break (trap) */ goto label_0x172dc8; }    // 0x00172dc0: beqzl $a0, 0x172dc8
+    /* (delay slot executed only when the branch above is taken) */  // 0x00172dc4: break 0, 7
+label_0x172dc8:
     v1 = v1 + a1;                                               // 0x00172dc8: addu $v1, $v1, $a1
+    s0 = *(int64_t*)(sp);                                       // 0x00172dcc: ld $s0, 0($sp)
     v1 = v1 << 4;                                               // 0x00172dd0: sll $v1, $v1, 4
-    /* divide: v1 / a0 -> hi:lo */                              // 0x00172dd8: div $zero, $v1, $a0
-    /* mflo $v1 */                                              // 0x00172ddc
+    ra = *(int64_t*)((sp) + 8);                                 // 0x00172dd4: ld $ra, 8($sp)
+    lo = v1 / a0; hi = v1 % a0;                                 // 0x00172dd8: div $zero, $v1, $a0
+    v1 = lo;                                                    // 0x00172ddc: mflo $v1
     v0 = (v0 < v1) ? 1 : 0;                                     // 0x00172de0: slt $v0, $v0, $v1
     v0 = ((unsigned)v0 < (unsigned)1) ? 1 : 0;                  // 0x00172de4: sltiu $v0, $v0, 1
     return;                                                     // 0x00172de8: jr $ra

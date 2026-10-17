@@ -7,11 +7,11 @@ void func_001af240() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    *(uint32_t*)((gp) + -0x63b4) = 0;                           // 0x001af240: sw $zero, -0x63b4($gp)
+    g_0024ad3c = 0;  // Global at 0x0024ad3c (gp-0x63b4)        // 0x001af240: sw $zero, -0x63b4($gp)
     a1 = 7;                                                     // 0x001af244: addiu $a1, $zero, 7
-    *(uint32_t*)((gp) + -0x63b8) = 0;                           // 0x001af248: sw $zero, -0x63b8($gp)
+    g_0024ad38 = 0;  // Global at 0x0024ad38 (gp-0x63b8)        // 0x001af248: sw $zero, -0x63b8($gp)
     a0 = 0x2b << 16;                                            // 0x001af24c: lui $a0, 0x2b
-    a0 = a0 + -0x5770;                                          // 0x001af250: addiu $a0, $a0, -0x5770
+    a0 = 0x002aa890;  // a0 + -0x5770                           // 0x001af250: addiu $a0, $a0, -0x5770
 label_0x1af254:
     v1 = a1 << 2;                                               // 0x001af254: sll $v1, $a1, 2
     v1 = a0 + v1;                                               // 0x001af258: addu $v1, $a0, $v1
@@ -21,5 +21,4 @@ label_0x1af254:
     if (a1 >= 0) goto label_0x1af254;                           // 0x001af268: bgez $a1, 0x1af254
     /* nop */                                                   // 0x001af26c: nop 
     return;                                                     // 0x001af270: jr $ra
-    /* nop */                                                   // 0x001af274: nop 
 }

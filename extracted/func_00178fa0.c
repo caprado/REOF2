@@ -12,8 +12,8 @@ void func_00178fa0() {
     if (v0 == 0) goto label_0x178fc0;                           // 0x00178fac: beqz $v0, 0x178fc0
     v0 = 1;                                                     // 0x00178fb0: addiu $v0, $zero, 1
     if (v1 == 0) goto label_0x178fc0;                           // 0x00178fb4: beqz $v1, 0x178fc0
+    v0 = 0;                                                     // 0x00178fb8: move $v0, $zero
     v0 = 1;                                                     // 0x00178fbc: addiu $v0, $zero, 1
 label_0x178fc0:
     return;                                                     // 0x00178fc0: jr $ra
-    /* nop */                                                   // 0x00178fc4: nop 
 }

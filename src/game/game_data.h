@@ -2,6 +2,7 @@
 #define GAME_DATA_H
 
 #include <stdint.h>
+#include "../graphics/screen_fade.h"
 
 /**
  * @file game_data.h
@@ -147,7 +148,9 @@ typedef struct GameData {
 
     // --- System state (legacy fields) ---
     uint16_t systemState;            // Original: 0x00313884 - Game system state flags
-    uint32_t controllerState;        // Original: 0x003136e0 - Button press flags
+    uint32_t controllerState;        // Original: 0x003136e0 - Pad block 0: buttons pressed this frame (game bit layout)
+    uint32_t padWord36e8;            // Original: 0x003136e8 - Pad block 0: buttons held
+    uint32_t padWord36f8;            // Original: 0x003136f8 - Pad block 0: repeat word
     uint32_t gameCompleteFlag;       // Game completion status
     uint16_t gameSystemFlag;         // Various system flags
 
@@ -263,13 +266,56 @@ typedef struct GameData {
     void (*callbackArray[64])(void); // Original: 0x002aa890 - Function pointer array (max 64 entries)
 
     // --- Scenario data (from func_001c2a50) ---
-    void* scenarioDataPtr;           // Original: gp-0x62dc - Pointer to scenario config structure (0xfc bytes)
-    int32_t sceneHandle;             // Original: gp-0x6330 - Scene handle (0=not loaded, nonzero=loaded)
+    void* mcContext;                 // Original: gp-0x62dc - Memory-card UI context (McContext, 0xfc bytes; was misnamed scenarioDataPtr)
+    int32_t mcSlotHandle[2];         // Original: gp-0x6300 - libmc2 slot handles (func_001bef00)
+    uint8_t cdClock[8];              // Original: gp-0x6308 - CDVD clock read at init (sceCdCLOCK)
+    uint32_t padWord35f8;            // Original: 0x003135f8 - Pad word read by the memory-card UI
+    uint32_t padWord35f0;            // Original: 0x003135f0 - Pad word (current) read by the memory-card UI
+    uint32_t padWord3608;            // Original: 0x00313608 - Pad word OR-ed into the UI's 'any button' word
+    int32_t installResult;           // Original: gp-0x6330 - Install (DNAS) check result: 0 running, 1 null input, 2 ok, -1 failed
+    int8_t  installCheckResult;      // Original: gp-0x6208 - Sticky result of func_001dd9c0
+    int8_t  installCheckStep;        // Original: gp-0x61fc - Step of func_001dd9c0
+    int8_t  installCheckProgress[2]; // Original: gp-0x6200, gp-0x6204 - insdnas progress outputs
+    uint8_t* installBuffers[3];      // Original: 0x00313890/94/98 - Install buffer pointers (set by func_001c69d0)
+    uint8_t installId[0x10];         // Original: 0x00307fb0 - Install id ("BIO-VOL2" data, 10 bytes used)
+    uint8_t netOverlaySlot;          // Original: 0x0031387a - Network overlay slot loaded (4 netdnas / 6 insdnas)
+
+    // --- Boot init state (func_001bc6d0 and callees) ---
+    uint8_t backgroundColor[3];      // Original: 0x0031348c..e - r/g/b from the table at 0x21bf70 (func_001aeef0)
+    int32_t currentFontIndex;        // Original: 0x002ac544 - Font index currently loaded (func_001b45a0)
+    uint8_t textBuffer[0x1190];      // Original: 0x00306c00 - Text system buffer (func_001b44c0)
+    BarOverlay barOverlay;           // Original: 0x00308020 - Bar overlay block (frame entry 10)
+    ScreenFade screenFade;           // Original: 0x00308050 - Full-screen fade block (frame entry 11)
+    uint8_t  sortEntries[256][0x20]; // Original: 0x003082b0 - Render sort entries
+    uint16_t sortFreeStack[256];     // Original: 0x003080b0..0x003082b0 - Free index stack (grows down on PS2)
+    int32_t  sortFreeTop;            // Original: gp-0x6370 - Stack pointer (count of pushed indices here)
+    uint16_t sortFreeCount;          // Original: gp-0x6368
+    uint16_t sort636c;               // Original: gp-0x636c
+    uint8_t  sortFlag;               // Original: gp-0x6364
+    void*    sortPool[0xa0];         // Original: 0x0030a2b0 - Linked pointer pool (func_001a57e0)
+
+    // --- USB keyboard init (func_001dbdc0 steps) ---
+    int8_t   usbKbStep;              // Original: gp-0x6224 - Init step (0-5)
+    int8_t   usbKbInitDone;          // Original: gp-0x6220 - Library initialised
+    int8_t   usbKbEnabled;           // Original: gp-0x621c - Set when init completes
+    int16_t  usbKbReady;             // Original: gp-0x6228 - Set when init completes
+    int32_t  usbKbLastResult;        // Original: gp-0x6214 - Last status result
+    int32_t  usbKb620c;              // Original: gp-0x620c
+    int32_t  usbKb6210;              // Original: gp-0x6210
+    uint8_t  usbKbDevice[0x10];      // Original: 0x0032fd70 - libusbkb device block (+4 word, +8 byte read by the steps)
 
     // --- Entity/camera data (from camera_update / func_001b0720) ---
     void* entityDataPtr;             // Original: gp-0x6430 - Pointer to entity data array (120 bytes per entity)
     int8_t entityCount;              // Original: gp-0x6350 - Number of active entities
     uint8_t cameraUpdateFlag;        // Original: gp-0x643c - Camera update pending flag
+
+    // --- Demo overlay / menu hand-off globals (src/overlays/demo) ---
+    uint8_t  selectBlock[0x36];      // Original: 0x00308070 - Selection block; [0x2a] (0x30809a) = chosen main-menu item
+    uint8_t  demoReturnCode;         // Original: 0x00313879 - Code left for the demo overlay on return (1 font 6 + title menu, 3 sub-menu)
+    int16_t  menuSeqWord6348;        // Original: gp-0x6348 (0x0024ada8) - Cleared by the main-menu hand-off
+    uint8_t  state4912dc;            // Original: 0x004912dc - Set to 1 when the movie player is stopped (func_0034d560)
+    int32_t  word249690;             // Original: gp-0x7a60 (0x00249690) - Set to -1 when the movie player is stopped
+    int32_t  word24b05c;             // Original: gp-0x6094 (0x0024b05c) - Cleared when the movie player is stopped
 } GameData;
 
 /**

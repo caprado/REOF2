@@ -1,0 +1,27 @@
+void func_005d2ef0() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    at = 0x63 << 16;                                            // 0x005d2ef0: lui $at, 0x63
+    v1 = 6;                                                     // 0x005d2ef4: addiu $v1, $zero, 6
+    a0 = g_0062ddf0;  // Global at 0x0062ddf0                   // 0x005d2ef8: lb $a0, -0x2210($at)
+    if (a0 == v1) goto label_0x5d2f30;                          // 0x005d2efc: beq $a0, $v1, 0x5d2f30
+    at = 0x63 << 16;                                            // 0x005d2f00: lui $at, 0x63
+    v1 = 0xe;                                                   // 0x005d2f04: addiu $v1, $zero, 0xe
+    a0 = g_0062e21b;  // Global at 0x0062e21b                   // 0x005d2f08: lbu $a0, -0x1de5($at)
+    if (a0 != v1) goto label_0x5d2f30;                          // 0x005d2f0c: bne $a0, $v1, 0x5d2f30
+    /* nop */                                                   // 0x005d2f10: nop 
+    at = 0x63 << 16;                                            // 0x005d2f14: lui $at, 0x63
+    g_0062e21b = 0;  // Global at 0x0062e21b                    // 0x005d2f18: sb $zero, -0x1de5($at)
+    at = 0x63 << 16;                                            // 0x005d2f1c: lui $at, 0x63
+    v1 = g_0062de00;  // Global at 0x0062de00                   // 0x005d2f20: lb $v1, -0x2200($at)
+    v1 = v1 + 1;                                                // 0x005d2f24: addiu $v1, $v1, 1
+    at = 0x63 << 16;                                            // 0x005d2f28: lui $at, 0x63
+    g_0062de00 = v1;  // Global at 0x0062de00                   // 0x005d2f2c: sb $v1, -0x2200($at)
+label_0x5d2f30:
+    return;                                                     // 0x005d2f30: jr $ra
+}

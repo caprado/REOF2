@@ -7,19 +7,25 @@ void func_00139390() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00139390: addiu $sp, $sp, -0x10
+    *(uint64_t*)(sp) = s0;                                      // 0x00139394: sd $s0, 0($sp)
+    s0 = a0;                                                    // 0x00139398: move $s0, $a0
+    *(uint64_t*)((sp) + 8) = ra;                                // 0x0013939c: sd $ra, 8($sp)
     v0 = *(int32_t*)((s0) + 0x1c);                              // 0x001393a0: lw $v0, 0x1c($s0)
-    /* beqzl $v0, 0x139448 */                                   // 0x001393a4: beqzl $v0, 0x139448
-    func_001413c0();  // 1413c0                                // 0x001393ac: jal 0x1413c0
+    if (v0 == 0) { s0 = *(int64_t*)(sp); goto label_0x139448; } // 0x001393a4: beqzl $v0, 0x139448
+    /* (delay slot executed only when the branch above is taken) */  // 0x001393a8: ld $s0, 0($sp)
+    func_001413c0();  // 1413c0                                 // 0x001393ac: jal 0x1413c0
     /* nop */                                                   // 0x001393b0: nop 
-    func_001372c8();  // 1372c8                                // 0x001393b4: jal 0x1372c8
+    func_001372c8();  // 1372c8                                 // 0x001393b4: jal 0x1372c8
     a0 = *(int32_t*)((s0) + 0x1c);                              // 0x001393b8: lw $a0, 0x1c($s0)
+    v1 = v0;                                                    // 0x001393bc: move $v1, $v0
     v0 = ((unsigned)v1 < (unsigned)0xa) ? 1 : 0;                // 0x001393c0: sltiu $v0, $v1, 0xa
-    /* beqzl $v0, 0x139438 */                                   // 0x001393c4: beqzl $v0, 0x139438
+    if (v0 == 0) { s0 = *(int64_t*)(sp); goto label_0x139438; } // 0x001393c4: beqzl $v0, 0x139438
+    /* (delay slot executed only when the branch above is taken) */  // 0x001393c8: ld $s0, 0($sp)
     v0 = v1 << 2;                                               // 0x001393cc: sll $v0, $v1, 2
     v1 = 0x22 << 16;                                            // 0x001393d0: lui $v1, 0x22
     v1 = v1 + v0;                                               // 0x001393d4: addu $v1, $v1, $v0
-    v1 = g_002252e0;  // Global at 0x002252e0                   // 0x001393d8: lw $v1, 0x52e0($v1)
-    /* jump to address in v1 */                                 // 0x001393dc: jr $v1
+    v1 = *(int32_t*)((v1) + 0x52e0);                            // 0x001393d8: lw $v1, 0x52e0($v1)
+    /* indirect jump via v1 (switch / jump table) */            // 0x001393dc: jr $v1
     /* nop */                                                   // 0x001393e0: nop 
     /* nop */                                                   // 0x001393e4: nop 
     v0 = 3;                                                     // 0x001393e8: addiu $v0, $zero, 3
@@ -39,12 +45,17 @@ void func_00139390() {
     *(uint8_t*)((s0) + 2) = 0;                                  // 0x00139420: sb $zero, 2($s0)
     a0 = *(int32_t*)((s0) + 0x1c);                              // 0x00139424: lw $a0, 0x1c($s0)
 label_0x139428:
-    func_00137088();  // 137088                                // 0x00139428: jal 0x137088
+    func_00137088();  // 137088                                 // 0x00139428: jal 0x137088
     /* nop */                                                   // 0x0013942c: nop 
     *(uint32_t*)((s0) + 0x1c) = 0;                              // 0x00139430: sw $zero, 0x1c($s0)
-    return func_00141450();  // Tail call                        // 0x0013943c: j 0x141438
+    s0 = *(int64_t*)(sp);                                       // 0x00139434: ld $s0, 0($sp)
+label_0x139438:
+    ra = *(int64_t*)((sp) + 8);                                 // 0x00139438: ld $ra, 8($sp)
+    return func_00141438();  // Tail call                       // 0x0013943c: j 0x141438
     sp = sp + 0x10;                                             // 0x00139440: addiu $sp, $sp, 0x10
     /* nop */                                                   // 0x00139444: nop 
+label_0x139448:
+    ra = *(int64_t*)((sp) + 8);                                 // 0x00139448: ld $ra, 8($sp)
     return;                                                     // 0x0013944c: jr $ra
     sp = sp + 0x10;                                             // 0x00139450: addiu $sp, $sp, 0x10
 }

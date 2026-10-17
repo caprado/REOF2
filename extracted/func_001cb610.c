@@ -8,6 +8,7 @@ void func_001cb610() {
     
     a1 = *(int32_t*)(a1);                                       // 0x001cb610: lw $a1, 0($a1)
     goto label_0x1cb630;                                        // 0x001cb614: b 0x1cb630
+    a2 = 0;                                                     // 0x001cb618: move $a2, $zero
 label_0x1cb61c:
     v1 = a2 << 2;                                               // 0x001cb61c: sll $v1, $a2, 2
     v1 = a0 + v1;                                               // 0x001cb620: addu $v1, $a0, $v1
@@ -18,5 +19,4 @@ label_0x1cb630:
     if (a1 != 0) goto label_0x1cb61c;                           // 0x001cb630: bnez $a1, 0x1cb61c
     /* nop */                                                   // 0x001cb634: nop 
     return;                                                     // 0x001cb638: jr $ra
-    /* nop */                                                   // 0x001cb63c: nop 
 }

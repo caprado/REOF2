@@ -28,8 +28,10 @@ void initializeMenuState(void);
  */
 void updateMenuSequence(int32_t index);
 
+void startMenuSequence(int32_t unused, int32_t index);   // func_001b9f60
+void beginMenuSequence(int32_t index);                   // func_001ba1c0
+
 // Accessor functions for menu state data
-uint8_t* getMenuStateBlock(void);
 uint8_t* getSequenceTable(void);
 
 #endif // MENU_STATE_H

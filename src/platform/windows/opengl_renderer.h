@@ -13,6 +13,7 @@ bool opengl_create_window(const char* title, int width, int height);
 void opengl_destroy_window(void);
 bool opengl_process_events(void);
 void opengl_swap_buffers(void);
+bool opengl_set_vsync(bool enabled);
 
 // Rendering
 void opengl_clear(float r, float g, float b, float a);

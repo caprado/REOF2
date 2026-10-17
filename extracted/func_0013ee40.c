@@ -8,14 +8,9 @@ void func_0013ee40() {
     
     sp = sp + -0x10;                                            // 0x0013ee40: addiu $sp, $sp, -0x10
     a0 = 0x22 << 16;                                            // 0x0013ee44: lui $a0, 0x22
-    a0 = &str_00226230;  // "PS2RNA_SetStmHdInfo: not implemented\n" // 0x0013ee4c: addiu $a0, $a0, 0x6230
-    return func_00116598();  // Tail call                        // 0x0013ee54: j 0x116508
+    *(uint64_t*)(sp) = ra;                                      // 0x0013ee48: sd $ra, 0($sp)
+    a0 = 0x00226230;  // a0 + 0x6230                            // 0x0013ee4c: addiu $a0, $a0, 0x6230
+    ra = *(int64_t*)(sp);                                       // 0x0013ee50: ld $ra, 0($sp)
+    return func_00116508();  // Tail call                       // 0x0013ee54: j 0x116508
     sp = sp + 0x10;                                             // 0x0013ee58: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x0013ee5c: nop 
-    a0 = 0x22 << 16;                                            // 0x0013ee60: lui $a0, 0x22
-    sp = sp + -0x10;                                            // 0x0013ee64: addiu $sp, $sp, -0x10
-    func_00116508();  // 116508                                // 0x0013ee6c: jal 0x116508
-    a0 = &str_00226260;  // "SJMEM Error"                       // 0x0013ee70: addiu $a0, $a0, 0x6260
-    return;                                                     // 0x0013ee7c: jr $ra
-    sp = sp + 0x10;                                             // 0x0013ee80: addiu $sp, $sp, 0x10
 }

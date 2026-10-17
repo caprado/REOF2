@@ -1,4 +1,5 @@
 #include "game_font.h"
+#include "../game/game_data.h"
 #include "../io/afs_reader.h"
 #include "../io/file_loader.h"
 #include <stdio.h>
@@ -311,4 +312,60 @@ void shutdownGameFont(void) {
         s_gothicFontTexture = 0;
     }
     s_gameFontReady = 0;
+}
+
+// Not yet ported font internals: glyph table build (0x1b47f0) and reset (0x1b5020); stubs in src/stubs.c
+extern void func_001b47f0(int32_t fontIndex, void* buffer, int32_t a2, int32_t handle);
+extern void func_001b5020(int32_t a0);
+
+static int32_t fontAtlasLoaded(int32_t index) {
+    if (index == 6) return s_lightFontTexture != 0;
+    if (index == 7) return s_gothicFontTexture != 0;
+    return 0;
+}
+
+// Font file table at 0x21c4e0 (8 entries)
+static const char* const s_fontFileTable[8] = {
+    "DATA\\ROM\\FONT\\SCE20I22.GF",
+    "DATA\\ROM\\FONT\\SCE20I22.BN",
+    "DATA\\ROM\\FONT\\SCE20I22.NEC",
+    "DATA\\ROM\\FONT\\SCE20I22.NE1",
+    "DATA\\ROM\\FONT\\S20RM04.BIN",
+    "DATA\\ROM\\FONT\\S20RM16.BIN",
+    "DATA\\ROM\\FONT\\D20LE04.BIN",
+    "DATA\\ROM\\FONT\\D20GO04.BIN",
+};
+
+/**
+ * @category game/ui
+ * @status complete
+ * @original func_001b45a0
+ * @address 0x001b45a0
+ * @description Loads a font by table index (bit 31 of the argument = "do not load the
+ *              file"). Clears 0x3137b6, skips the file load when 0x3137cb == 1 and the
+ *              index is already current (0x2ac544), otherwise loads the file into the
+ *              aligned buffer and sets 0x3137cb = 1; then builds the glyph table
+ *              (0x1b47f0), resets the text state (0x1b5020) and sets 0x3137b6 = 1.
+ *              Glyph rendering on Windows comes from the atlases built by initGameFont().
+ * @windows_compatibility high
+ * @author caprado
+ */
+void loadFontIndex(int32_t fontIndex) {
+    int32_t noLoad = (fontIndex & 0x80000000) != 0;
+    int32_t index = fontIndex & 0x7fffffff;
+
+    g_game.systemStateBuffer[0x16] = 0;                                   // 0x3137b6
+    if (!(g_game.systemStateBuffer[0x2b] == 1 && index == g_game.currentFontIndex)) {   // 0x3137cb, 0x2ac544
+        if (noLoad != 0) {
+            return;
+        }
+        // 0x1d3390 loads s_fontFileTable[index] into the aligned buffer; on Windows the glyph
+        // data is the atlas initGameFont() built from the same file (6 = d20le04, 7 = d20go04)
+        if (fontAtlasLoaded(index) > 0) {
+            g_game.systemStateBuffer[0x2b] = 1;
+        }
+    }
+    func_001b47f0(index, g_game.alignedBuffer, 0x200, g_game.resourceHandle);
+    func_001b5020(0);
+    g_game.systemStateBuffer[0x16] = 1;
 }

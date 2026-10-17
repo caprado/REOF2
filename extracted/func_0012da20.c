@@ -11,7 +11,7 @@ void func_0012da20() {
     v0 = (v1 < 0) ? 1 : 0;                                      // 0x0012da28: slti $v0, $v1, 0
     if (v0 != 0) v1 = a2;                                       // 0x0012da2c: movn $v1, $a2, $v0
     v1 = v1 >> 5;                                               // 0x0012da30: sra $v1, $v1, 5
-    /* multiply: v1 * a0 -> hi:lo */                            // 0x0012da34: mult $ac3, $v1, $a0
+    v1 = lo = (uint64_t)v1 * a0; hi = high32;                   // 0x0012da34: mult $v1, $v1, $a0
     v0 = v1 << 3;                                               // 0x0012da38: sll $v0, $v1, 3
     v0 = v0 + v1;                                               // 0x0012da3c: addu $v0, $v0, $v1
     v0 = v0 << 1;                                               // 0x0012da40: sll $v0, $v0, 1

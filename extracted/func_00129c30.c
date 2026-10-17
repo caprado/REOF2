@@ -9,7 +9,7 @@ void func_00129c30() {
     a0 = a0 << 2;                                               // 0x00129c30: sll $a0, $a0, 2
     v0 = 0x1f << 16;                                            // 0x00129c34: lui $v0, 0x1f
     v0 = v0 + a0;                                               // 0x00129c38: addu $v0, $v0, $a0
-    v0 = g_001f3300;  // Global at 0x001f3300                   // 0x00129c3c: lw $v0, 0x3300($v0)
+    v0 = *(int32_t*)((v0) + 0x3300);                            // 0x00129c3c: lw $v0, 0x3300($v0)
     return;                                                     // 0x00129c40: jr $ra
     v0 = v0 + 0x10;                                             // 0x00129c44: addiu $v0, $v0, 0x10
 }

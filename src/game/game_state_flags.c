@@ -63,3 +63,23 @@ void initializeGameStateFlags(void) {
     setSeVolume(g_game.seVolume);
     setBgmVolume(g_game.bgmVolume);
 }
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001bbf70
+ * @address 0x001bbf70
+ * @description Clears the four state bytes at 0x313880-0x313883 and the four halfwords
+ *              at 0x313884-0x31388b (0x313884 is systemState). Both live in the
+ *              0x3137a0 state buffer, so the buffer bytes are cleared as well.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void clearSystemStateFlags(void) {
+    for (int32_t i = 0; i < 4; i++) {
+        g_game.systemStateBuffer[0xe0 + i] = 0;
+        g_game.systemStateBuffer[0xe4 + i * 2] = 0;
+        g_game.systemStateBuffer[0xe5 + i * 2] = 0;
+    }
+    g_game.systemState = 0;
+}

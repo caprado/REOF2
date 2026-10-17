@@ -8,21 +8,23 @@ void func_00199b40() {
     
     v1 = 0x7000 << 16;                                          // 0x00199b40: lui $v1, 0x7000
     t2 = 1;                                                     // 0x00199b44: addiu $t2, $zero, 1
-    t3 = v1 | 0x3700;                                           // 0x00199b48: ori $t3, $v1, 0x3700
+    t3 = 0x70003700;  // v1 | 0x3700                            // 0x00199b48: ori $t3, $v1, 0x3700
 label_0x199b4c:
     v1 = a1 & t2;                                               // 0x00199b4c: and $v1, $a1, $t2
     if (v1 == 0) goto label_0x199b78;                           // 0x00199b50: beqz $v1, 0x199b78
     /* nop */                                                   // 0x00199b54: nop 
-    /* FPU: ori.b $w0, $w0, 0x66 */                             // 0x00199b58: ori.b $w0, $w0, 0x66
-    /* FPU: adds_s.d $w0, $w0, $w7 */                           // 0x00199b5c: adds_s.d $w0, $w0, $w7
-    /* FPU: ld.b $w0, 0x168($zero) */                           // 0x00199b60: ld.b $w0, 0x168($zero)
-    /* FPU: addu.qb $zero, $a0, $a3 */                          // 0x00199b6c: addu.qb $zero, $a0, $a3
-    /* FPU: dpa.w.ph $ac0, $a0, $t1 */                          // 0x00199b74: dpa.w.ph $ac0, $a0, $t1
+    a2 = *(vec128_t*)(t3);                                      // 0x00199b58: lq $a2, 0($t3)
+    a3 = *(vec128_t*)((t3) + 0x10);                             // 0x00199b5c: lq $a3, 0x10($t3)
+    t0 = *(vec128_t*)((t3) + 0x20);                             // 0x00199b60: lq $t0, 0x20($t3)
+    t1 = *(vec128_t*)((t3) + 0x30);                             // 0x00199b64: lq $t1, 0x30($t3)
+    *(vec128_t*)(a0) = a2;                                      // 0x00199b68: sq $a2, 0($a0)
+    *(vec128_t*)((a0) + 0x10) = a3;                             // 0x00199b6c: sq $a3, 0x10($a0)
+    *(vec128_t*)((a0) + 0x20) = t0;                             // 0x00199b70: sq $t0, 0x20($a0)
+    *(vec128_t*)((a0) + 0x30) = t1;                             // 0x00199b74: sq $t1, 0x30($a0)
 label_0x199b78:
     t2 = t2 << 1;                                               // 0x00199b78: sll $t2, $t2, 1
     a0 = a0 + 0x40;                                             // 0x00199b7c: addiu $a0, $a0, 0x40
     if (t2 != 0) goto label_0x199b4c;                           // 0x00199b80: bnez $t2, 0x199b4c
     t3 = t3 + 0x40;                                             // 0x00199b84: addiu $t3, $t3, 0x40
     return;                                                     // 0x00199b88: jr $ra
-    /* nop */                                                   // 0x00199b8c: nop 
 }

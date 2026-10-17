@@ -9,9 +9,11 @@ void func_001562f8() {
     v0 = a1 + 4;                                                // 0x001562f8: addiu $v0, $a1, 4
     v1 = -4;                                                    // 0x001562fc: addiu $v1, $zero, -4
     t1 = v0 & v1;                                               // 0x00156300: and $t1, $v0, $v1
+    t7 = a2;                                                    // 0x00156304: move $t7, $a2
     a1 = a1 - t1;                                               // 0x00156308: subu $a1, $a1, $t1
     t2 = *(int8_t*)(t1);                                        // 0x0015630c: lb $t2, 0($t1)
     t1 = t1 + 1;                                                // 0x00156310: addiu $t1, $t1, 1
+    t6 = a0;                                                    // 0x00156314: move $t6, $a0
     v1 = *(uint8_t*)(t1);                                       // 0x00156318: lbu $v1, 0($t1)
     t1 = t1 + 1;                                                // 0x0015631c: addiu $t1, $t1, 1
     a2 = *(uint8_t*)(t1);                                       // 0x00156320: lbu $a2, 0($t1)
@@ -52,6 +54,7 @@ void func_001562f8() {
     t2 = t0 << 1;                                               // 0x001563ac: sll $t2, $t0, 1
 label_0x1563b0:
     t5 = (unsigned)t2 >> 0x1e;                                  // 0x001563b0: srl $t5, $t2, 0x1e
+    t2 = t0;                                                    // 0x001563b4: move $t2, $t0
 label_0x1563b8:
     t0 = *(int8_t*)(t1);                                        // 0x001563b8: lb $t0, 0($t1)
     t1 = t1 + 1;                                                // 0x001563bc: addiu $t1, $t1, 1
@@ -76,8 +79,8 @@ label_0x1563f8:
 label_0x156404:
     a1 = a1 + 2;                                                // 0x00156404: addiu $a1, $a1, 2
     v0 = (a1 < 0x20) ? 1 : 0;                                   // 0x00156408: slti $v0, $a1, 0x20
-    /* bnezl $v0, 0x156454 */                                   // 0x0015640c: bnezl $v0, 0x156454
-    t2 = t2 << 2;                                               // 0x00156410: sll $t2, $t2, 2
+    if (v0 != 0) { t2 = t2 << 2; goto label_0x156454; }         // 0x0015640c: bnezl $v0, 0x156454
+    /* (delay slot executed only when the branch above is taken) */  // 0x00156410: sll $t2, $t2, 2
     a1 = a1 + -0x20;                                            // 0x00156414: addiu $a1, $a1, -0x20
     t2 = t0 << a1;                                              // 0x00156418: sllv $t2, $t0, $a1
     t0 = *(int8_t*)(t1);                                        // 0x0015641c: lb $t0, 0($t1)
@@ -94,6 +97,7 @@ label_0x156404:
     t1 = t1 + 1;                                                // 0x00156448: addiu $t1, $t1, 1
     t0 = t0 << 8;                                               // 0x0015644c: sll $t0, $t0, 8
     t0 = t0 | v0;                                               // 0x00156450: or $t0, $t0, $v0
+label_0x156454:
     v0 = (a1 < 0x1d) ? 1 : 0;                                   // 0x00156454: slti $v0, $a1, 0x1d
     if (v0 != 0) goto label_0x1564c8;                           // 0x00156458: bnez $v0, 0x1564c8
     t4 = (unsigned)t2 >> 0x1d;                                  // 0x0015645c: srl $t4, $t2, 0x1d
@@ -108,6 +112,7 @@ label_0x156404:
     t2 = t0 << a1;                                              // 0x00156480: sllv $t2, $t0, $a1
     /* nop */                                                   // 0x00156484: nop 
 label_0x156488:
+    t2 = t0;                                                    // 0x00156488: move $t2, $t0
 label_0x15648c:
     t0 = *(int8_t*)(t1);                                        // 0x0015648c: lb $t0, 0($t1)
     t1 = t1 + 1;                                                // 0x00156490: addiu $t1, $t1, 1
@@ -130,8 +135,8 @@ label_0x1564c8:
 label_0x1564d0:
     a1 = a1 + 1;                                                // 0x001564d0: addiu $a1, $a1, 1
     v0 = (a1 < 0x20) ? 1 : 0;                                   // 0x001564d4: slti $v0, $a1, 0x20
-    /* bnezl $v0, 0x156520 */                                   // 0x001564d8: bnezl $v0, 0x156520
-    t2 = t2 << 1;                                               // 0x001564dc: sll $t2, $t2, 1
+    if (v0 != 0) { t2 = t2 << 1; goto label_0x156520; }         // 0x001564d8: bnezl $v0, 0x156520
+    /* (delay slot executed only when the branch above is taken) */  // 0x001564dc: sll $t2, $t2, 1
     a1 = a1 + -0x20;                                            // 0x001564e0: addiu $a1, $a1, -0x20
     t2 = t0 << a1;                                              // 0x001564e4: sllv $t2, $t0, $a1
     t0 = *(int8_t*)(t1);                                        // 0x001564e8: lb $t0, 0($t1)
@@ -148,6 +153,7 @@ label_0x1564d0:
     t1 = t1 + 1;                                                // 0x00156514: addiu $t1, $t1, 1
     t0 = t0 << 8;                                               // 0x00156518: sll $t0, $t0, 8
     t0 = t0 | v0;                                               // 0x0015651c: or $t0, $t0, $v0
+label_0x156520:
     v0 = (a1 < 0x11) ? 1 : 0;                                   // 0x00156520: slti $v0, $a1, 0x11
     if (v0 != 0) goto label_0x156590;                           // 0x00156524: bnez $v0, 0x156590
     t3 = (unsigned)t2 >> 0x11;                                  // 0x00156528: srl $t3, $t2, 0x11
@@ -161,6 +167,7 @@ label_0x1564d0:
     goto label_0x156554;                                        // 0x00156548: b 0x156554
     t2 = t0 << a1;                                              // 0x0015654c: sllv $t2, $t0, $a1
 label_0x156550:
+    t2 = t0;                                                    // 0x00156550: move $t2, $t0
 label_0x156554:
     t0 = *(int8_t*)(t1);                                        // 0x00156554: lb $t0, 0($t1)
     t1 = t1 + 1;                                                // 0x00156558: addiu $t1, $t1, 1
@@ -183,8 +190,8 @@ label_0x156590:
 label_0x156598:
     a1 = a1 + 1;                                                // 0x00156598: addiu $a1, $a1, 1
     v0 = (a1 < 0x20) ? 1 : 0;                                   // 0x0015659c: slti $v0, $a1, 0x20
-    /* bnezl $v0, 0x1565e8 */                                   // 0x001565a0: bnezl $v0, 0x1565e8
-    t2 = t2 << 1;                                               // 0x001565a4: sll $t2, $t2, 1
+    if (v0 != 0) { t2 = t2 << 1; goto label_0x1565e8; }         // 0x001565a0: bnezl $v0, 0x1565e8
+    /* (delay slot executed only when the branch above is taken) */  // 0x001565a4: sll $t2, $t2, 1
     a1 = a1 + -0x20;                                            // 0x001565a8: addiu $a1, $a1, -0x20
     t2 = t0 << a1;                                              // 0x001565ac: sllv $t2, $t0, $a1
     t0 = *(int8_t*)(t1);                                        // 0x001565b0: lb $t0, 0($t1)
@@ -201,6 +208,7 @@ label_0x156598:
     t1 = t1 + 1;                                                // 0x001565dc: addiu $t1, $t1, 1
     t0 = t0 << 8;                                               // 0x001565e0: sll $t0, $t0, 8
     t0 = t0 | v0;                                               // 0x001565e4: or $t0, $t0, $v0
+label_0x1565e8:
     v0 = (a1 < 0x11) ? 1 : 0;                                   // 0x001565e8: slti $v0, $a1, 0x11
     if (v0 != 0) goto label_0x156658;                           // 0x001565ec: bnez $v0, 0x156658
     a3 = (unsigned)t2 >> 0x11;                                  // 0x001565f0: srl $a3, $t2, 0x11
@@ -214,6 +222,7 @@ label_0x156598:
     goto label_0x15661c;                                        // 0x00156610: b 0x15661c
     t2 = t0 << a1;                                              // 0x00156614: sllv $t2, $t0, $a1
 label_0x156618:
+    t2 = t0;                                                    // 0x00156618: move $t2, $t0
 label_0x15661c:
     t0 = *(int8_t*)(t1);                                        // 0x0015661c: lb $t0, 0($t1)
     t1 = t1 + 1;                                                // 0x00156620: addiu $t1, $t1, 1
@@ -236,8 +245,8 @@ label_0x156658:
 label_0x156660:
     a1 = a1 + 1;                                                // 0x00156660: addiu $a1, $a1, 1
     v0 = (a1 < 0x20) ? 1 : 0;                                   // 0x00156664: slti $v0, $a1, 0x20
-    /* bnezl $v0, 0x1566b0 */                                   // 0x00156668: bnezl $v0, 0x1566b0
-    t2 = t2 << 1;                                               // 0x0015666c: sll $t2, $t2, 1
+    if (v0 != 0) { t2 = t2 << 1; goto label_0x1566b0; }         // 0x00156668: bnezl $v0, 0x1566b0
+    /* (delay slot executed only when the branch above is taken) */  // 0x0015666c: sll $t2, $t2, 1
     a1 = a1 + -0x20;                                            // 0x00156670: addiu $a1, $a1, -0x20
     t2 = t0 << a1;                                              // 0x00156674: sllv $t2, $t0, $a1
     t0 = *(int8_t*)(t1);                                        // 0x00156678: lb $t0, 0($t1)
@@ -254,10 +263,11 @@ label_0x156660:
     t1 = t1 + 1;                                                // 0x001566a4: addiu $t1, $t1, 1
     t0 = t0 << 8;                                               // 0x001566a8: sll $t0, $t0, 8
     t0 = t0 | v0;                                               // 0x001566ac: or $t0, $t0, $v0
+label_0x1566b0:
     a1 = a1 + 1;                                                // 0x001566b0: addiu $a1, $a1, 1
     v0 = (a1 < 0x20) ? 1 : 0;                                   // 0x001566b4: slti $v0, $a1, 0x20
-    /* bnezl $v0, 0x1566f8 */                                   // 0x001566b8: bnezl $v0, 0x1566f8
-    t2 = t2 << 1;                                               // 0x001566bc: sll $t2, $t2, 1
+    if (v0 != 0) { t2 = t2 << 1; goto label_0x1566f8; }         // 0x001566b8: bnezl $v0, 0x1566f8
+    /* (delay slot executed only when the branch above is taken) */  // 0x001566bc: sll $t2, $t2, 1
     a1 = a1 + -0x20;                                            // 0x001566c0: addiu $a1, $a1, -0x20
     t2 = t0 << a1;                                              // 0x001566c4: sllv $t2, $t0, $a1
     t0 = *(int8_t*)(t1);                                        // 0x001566c8: lb $t0, 0($t1)
@@ -272,12 +282,13 @@ label_0x156660:
     t0 = t0 | v1;                                               // 0x001566ec: or $t0, $t0, $v1
     t0 = t0 << 8;                                               // 0x001566f0: sll $t0, $t0, 8
     t0 = t0 | a0;                                               // 0x001566f4: or $t0, $t0, $a0
+label_0x1566f8:
     v0 = (a1 < 0xa) ? 1 : 0;                                    // 0x001566f8: slti $v0, $a1, 0xa
     if (v0 != 0) goto label_0x156724;                           // 0x001566fc: bnez $v0, 0x156724
     a2 = (unsigned)t2 >> 0xa;                                   // 0x00156700: srl $a2, $t2, 0xa
     a1 = a1 + -0xa;                                             // 0x00156704: addiu $a1, $a1, -0xa
-    /* beqzl $a1, 0x156728 */                                   // 0x00156708: beqzl $a1, 0x156728
-    v0 = t3 << 0xd;                                             // 0x0015670c: sll $v0, $t3, 0xd
+    if (a1 == 0) { v0 = t3 << 0xd; goto label_0x156728; }       // 0x00156708: beqzl $a1, 0x156728
+    /* (delay slot executed only when the branch above is taken) */  // 0x0015670c: sll $v0, $t3, 0xd
     v0 = 0x16;                                                  // 0x00156710: addiu $v0, $zero, 0x16
     v0 = v0 - a1;                                               // 0x00156714: subu $v0, $v0, $a1
     v0 = (unsigned)t0 >> v0;                                    // 0x00156718: srlv $v0, $t0, $v0
@@ -285,6 +296,7 @@ label_0x156660:
     a2 = (unsigned)t2 >> 0xa;                                   // 0x00156720: srl $a2, $t2, 0xa
 label_0x156724:
     v0 = t3 << 0xd;                                             // 0x00156724: sll $v0, $t3, 0xd
+label_0x156728:
     a0 = t4 << 0x1c;                                            // 0x00156728: sll $a0, $t4, 0x1c
     a0 = a0 | v0;                                               // 0x0015672c: or $a0, $a0, $v0
     v0 = ((unsigned)t5 < (unsigned)1) ? 1 : 0;                  // 0x00156730: sltiu $v0, $t5, 1

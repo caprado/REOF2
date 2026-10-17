@@ -6,8 +6,10 @@ void func_00175b80() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    a1 = a0;                                                    // 0x00175b80: move $a1, $a0
     a0 = 4;                                                     // 0x00175b84: addiu $a0, $zero, 4
     v1 = *(int32_t*)((a1) + 0x48);                              // 0x00175b88: lw $v1, 0x48($a1)
+    v0 = 0;                                                     // 0x00175b8c: move $v0, $zero
     if (v1 != a0) goto label_0x175bac;                          // 0x00175b90: bne $v1, $a0, 0x175bac
     a2 = a1 + 0x94c;                                            // 0x00175b94: addiu $a2, $a1, 0x94c
     v1 = *(int32_t*)((a1) + 0x50);                              // 0x00175b98: lw $v1, 0x50($a1)
@@ -17,5 +19,4 @@ void func_00175b80() {
     v0 = ((unsigned)v0 < (unsigned)1) ? 1 : 0;                  // 0x00175ba8: sltiu $v0, $v0, 1
 label_0x175bac:
     return;                                                     // 0x00175bac: jr $ra
-    /* nop */                                                   // 0x00175bb0: nop 
 }

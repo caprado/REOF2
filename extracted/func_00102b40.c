@@ -8,11 +8,11 @@ void func_00102b40() {
     
     v0 = 0x1000 << 16;                                          // 0x00102b40: lui $v0, 0x1000
     a0 = 1;                                                     // 0x00102b44: addiu $a0, $zero, 1
-    v0 = v0 | 0x3c10;                                           // 0x00102b48: ori $v0, $v0, 0x3c10
+    v0 = 0x10003c10;  // v0 | 0x3c10                            // 0x00102b48: ori $v0, $v0, 0x3c10
     v1 = 0x1000 << 16;                                          // 0x00102b4c: lui $v1, 0x1000
-    g_10000000 = a0;  // Global at 0x10000000                   // 0x00102b50: sw $a0, 0($v0)
-    v1 = v1 | 0x3c20;                                           // 0x00102b54: ori $v1, $v1, 0x3c20
+    g_10003c10 = a0;  // Global at 0x10003c10                   // 0x00102b50: sw $a0, 0($v0)
+    v1 = 0x10003c20;  // v1 | 0x3c20                            // 0x00102b54: ori $v1, $v1, 0x3c20
     v0 = 6;                                                     // 0x00102b58: addiu $v0, $zero, 6
     return;                                                     // 0x00102b5c: jr $ra
-    g_10000000 = v0;  // Global at 0x10000000                   // 0x00102b60: sw $v0, 0($v1)
+    g_10003c20 = v0;  // Global at 0x10003c20                   // 0x00102b60: sw $v0, 0($v1)
 }

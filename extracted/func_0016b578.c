@@ -8,7 +8,7 @@ void func_0016b578() {
     
     v0 = 0x7fff << 16;                                          // 0x0016b578: lui $v0, 0x7fff
     v1 = -1;                                                    // 0x0016b57c: addiu $v1, $zero, -1
-    v0 = v0 | 0xffff;                                           // 0x0016b580: ori $v0, $v0, 0xffff
+    v0 = 0x7fffffff;  // v0 | 0xffff                            // 0x0016b580: ori $v0, $v0, 0xffff
     *(uint32_t*)((a0) + 0x2c) = v1;                             // 0x0016b584: sw $v1, 0x2c($a0)
     *(uint32_t*)((a0) + 0x1c) = v0;                             // 0x0016b588: sw $v0, 0x1c($a0)
     a2 = 0x43;                                                  // 0x0016b58c: addiu $a2, $zero, 0x43

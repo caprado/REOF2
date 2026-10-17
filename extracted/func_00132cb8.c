@@ -7,9 +7,9 @@ void func_00132cb8() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00132cb8: addiu $sp, $sp, -0x10
+    *(uint64_t*)(sp) = ra;                                      // 0x00132cbc: sd $ra, 0($sp)
     a0 = *(int32_t*)((a0) + 4);                                 // 0x00132cc0: lw $a0, 4($a0)
-    return func_0012c940();  // Tail call                        // 0x00132cc8: j 0x12c910
+    ra = *(int64_t*)(sp);                                       // 0x00132cc4: ld $ra, 0($sp)
+    return func_0012c910();  // Tail call                       // 0x00132cc8: j 0x12c910
     sp = sp + 0x10;                                             // 0x00132ccc: addiu $sp, $sp, 0x10
-    return;                                                     // 0x00132cd0: jr $ra
-    /* nop */                                                   // 0x00132cd4: nop 
 }

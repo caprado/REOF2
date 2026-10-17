@@ -7,8 +7,8 @@ void func_00155db0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v1 = a2 & 0xf;                                              // 0x00155db0: andi $v1, $a2, 0xf
-    /* beqzl $v1, 0x155de0 */                                   // 0x00155db4: beqzl $v1, 0x155de0
-    a2 = (unsigned)a2 >> 4;                                     // 0x00155db8: srl $a2, $a2, 4
+    if (v1 == 0) { a2 = (unsigned)a2 >> 4; goto label_0x155de0; }  // 0x00155db4: beqzl $v1, 0x155de0
+    /* (delay slot executed only when the branch above is taken) */  // 0x00155db8: srl $a2, $a2, 4
     /* nop */                                                   // 0x00155dbc: nop 
 label_0x155dc0:
     v0 = *(int32_t*)(a1);                                       // 0x00155dc0: lw $v0, 0($a1)
@@ -19,6 +19,7 @@ label_0x155dc0:
     if (v1 != 0) goto label_0x155dc0;                           // 0x00155dd4: bnez $v1, 0x155dc0
     a0 = a0 + 4;                                                // 0x00155dd8: addiu $a0, $a0, 4
     a2 = (unsigned)a2 >> 4;                                     // 0x00155ddc: srl $a2, $a2, 4
+label_0x155de0:
     if (a2 == 0) goto label_0x155eb4;                           // 0x00155de0: beqz $a2, 0x155eb4
     /* nop */                                                   // 0x00155de4: nop 
 label_0x155de8:
@@ -75,5 +76,4 @@ label_0x155de8:
     a0 = a0 + 0x40;                                             // 0x00155eb0: addiu $a0, $a0, 0x40
 label_0x155eb4:
     return;                                                     // 0x00155eb4: jr $ra
-    /* nop */                                                   // 0x00155eb8: nop 
 }

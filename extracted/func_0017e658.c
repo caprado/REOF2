@@ -8,4 +8,5 @@ void func_0017e658() {
     
     v1 = 0x21 << 16;                                            // 0x0017e658: lui $v1, 0x21
     return;                                                     // 0x0017e65c: jr $ra
+    v0 = g_00215f80;  // Global at 0x00215f80                   // 0x0017e660: ld $v0, 0x5f80($v1)
 }

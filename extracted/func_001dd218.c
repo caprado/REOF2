@@ -8,7 +8,9 @@ void func_001dd218() {
     
     v0 = 0x38;                                                  // 0x001dd218: addiu $v0, $zero, 0x38
     a1 = 0x33 << 16;                                            // 0x001dd21c: lui $a1, 0x33
+    a0 = lo = (uint64_t)a0 * v0; hi = high32;                   // 0x001dd220: mult $a0, $a0, $v0
     v1 = g_0032fec4;  // Global at 0x0032fec4                   // 0x001dd224: lw $v1, -0x13c($a1)
+    v0 = 0;                                                     // 0x001dd228: move $v0, $zero
     v1 = v1 + a0;                                               // 0x001dd22c: addu $v1, $v1, $a0
     v1 = v1 + 0x10;                                             // 0x001dd230: addiu $v1, $v1, 0x10
     *(uint32_t*)((v1) + 4) = 0;                                 // 0x001dd234: sw $zero, 4($v1)

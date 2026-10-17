@@ -8,19 +8,22 @@ void func_001dd5c8() {
     
     v0 = 0x54;                                                  // 0x001dd5c8: addiu $v0, $zero, 0x54
     t0 = a0 & 1;                                                // 0x001dd5cc: andi $t0, $a0, 1
+    a0 = lo = (uint64_t)t0 * v0; hi = high32;                   // 0x001dd5d0: mult $a0, $t0, $v0
     t1 = 0x25 << 16;                                            // 0x001dd5d4: lui $t1, 0x25
-    a2 = t1 + -0x7098;                                          // 0x001dd5d8: addiu $a2, $t1, -0x7098
+    a2 = 0x00248f68;  // t1 + -0x7098                           // 0x001dd5d8: addiu $a2, $t1, -0x7098
     a1 = a1 & 0xff;                                             // 0x001dd5dc: andi $a1, $a1, 0xff
+    t2 = a1;                                                    // 0x001dd5e0: move $t2, $a1
     v0 = a0 + a2;                                               // 0x001dd5e4: addu $v0, $a0, $a2
     v1 = *(uint8_t*)(v0);                                       // 0x001dd5e8: lbu $v1, 0($v0)
     if (a1 == v1) goto label_0x1dd624;                          // 0x001dd5ec: beq $a1, $v1, 0x1dd624
+    a3 = 0;                                                     // 0x001dd5f0: move $a3, $zero
     a3 = a3 + 1;                                                // 0x001dd5f4: addiu $a3, $a3, 1
 label_0x1dd5f8:
     v0 = ((unsigned)a3 < (unsigned)0x15) ? 1 : 0;               // 0x001dd5f8: sltiu $v0, $a3, 0x15
     if (v0 == 0) goto label_0x1dd630;                           // 0x001dd5fc: beqz $v0, 0x1dd630
     v1 = 0x54;                                                  // 0x001dd600: addiu $v1, $zero, 0x54
     a0 = a3 << 2;                                               // 0x001dd604: sll $a0, $a3, 2
-    /* multiply: t0 * v1 -> hi:lo */                            // 0x001dd608: mult $ac3, $t0, $v1
+    v1 = lo = (uint64_t)t0 * v1; hi = high32;                   // 0x001dd608: mult $v1, $t0, $v1
     a2 = t1 + -0x7098;                                          // 0x001dd60c: addiu $a2, $t1, -0x7098
     a0 = a0 + v1;                                               // 0x001dd610: addu $a0, $a0, $v1
     v0 = a0 + a2;                                               // 0x001dd614: addu $v0, $a0, $a2
@@ -33,4 +36,5 @@ label_0x1dd624:
     a1 = v1 | 0x4000;                                           // 0x001dd62c: ori $a1, $v1, 0x4000
 label_0x1dd630:
     return;                                                     // 0x001dd630: jr $ra
+    v0 = a1;                                                    // 0x001dd634: move $v0, $a1
 }

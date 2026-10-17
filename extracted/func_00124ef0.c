@@ -12,5 +12,4 @@ void func_00124ef0() {
     *(uint32_t*)((a0) + 4) = v0;                                // 0x00124efc: sw $v0, 4($a0)
 label_0x124f00:
     return;                                                     // 0x00124f00: jr $ra
-    /* nop */                                                   // 0x00124f04: nop 
 }

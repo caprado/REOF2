@@ -35,7 +35,7 @@ label_0x1d1104:
     g_0032e0e0 = v0;  // Global at 0x0032e0e0                   // 0x001d1108: sh $v0, -0x1f20($at)
 label_0x1d110c:
     at = 0x33 << 16;                                            // 0x001d110c: lui $at, 0x33
-    v1 = *(uint8_t*)((gp) + -0x6290);                           // 0x001d1110: lbu $v1, -0x6290($gp)
+    v1 = g_0024ae60;  // Global at 0x0024ae60 (gp-0x6290)       // 0x001d1110: lbu $v1, -0x6290($gp)
     v0 = g_0032e0e0;  // Global at 0x0032e0e0                   // 0x001d1114: lh $v0, -0x1f20($at)
     v0 = v1 ^ v0;                                               // 0x001d1118: xor $v0, $v1, $v0
     v0 = ((unsigned)v0 < (unsigned)1) ? 1 : 0;                  // 0x001d111c: sltiu $v0, $v0, 1

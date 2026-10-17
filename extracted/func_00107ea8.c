@@ -17,5 +17,4 @@ void func_00107ea8() {
     *(uint32_t*)(v0) = a1;                                      // 0x00107ec8: sw $a1, 0($v0)
 label_0x107ecc:
     return;                                                     // 0x00107ecc: jr $ra
-    /* nop */                                                   // 0x00107ed0: nop 
 }

@@ -15,5 +15,4 @@ void func_0015b470() {
     if (v1 == 0) v0 = 0;                                        // 0x0015b488: movz $v0, $zero, $v1
 label_0x15b48c:
     return;                                                     // 0x0015b48c: jr $ra
-    /* nop */                                                   // 0x0015b490: nop 
 }

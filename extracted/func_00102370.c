@@ -6,7 +6,8 @@ void func_00102370() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v0 = VPU_VI28;                                              // 0x00102370: cfc2 $v0, $vi28
     v0 = v0 | 0x200;                                            // 0x00102374: ori $v0, $v0, 0x200
+    VPU_VI28 = v0;                                              // 0x00102378: ctc2 $v0, $vi28
     return;                                                     // 0x0010237c: jr $ra
-    /* nop */                                                   // 0x00102380: nop 
 }

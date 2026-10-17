@@ -22,15 +22,16 @@ label_0x1b2588:
     a2 = a3 & v1;                                               // 0x001b2588: and $a2, $a3, $v1
     FPU_F0 = *(float*)((a0) + 0x10);  // Load float             // 0x001b258c: lwc1 $f0, 0x10($a0)
     FPU_F1 = *(float*)((a2) + 0x10);  // Load float             // 0x001b2590: lwc1 $f1, 0x10($a2)
-    /* FPU: c.ole.s $f1, $f0 */                                 // 0x001b2594: c.ole.s $f1, $f0
-    /* bc1f 0x1b25b0 */                                         // 0x001b2598: bc1f 0x1b25b0
+    FPU_cond = (FPU_F1 <= FPU_F0);                              // 0x001b2594: c.le.s $f1, $f0
+    if (!FPU_cond) goto label_0x1b25b0;                         // 0x001b2598: bc1f 0x1b25b0
     /* nop */                                                   // 0x001b259c: nop 
     v1 = a0 | 1;                                                // 0x001b25a0: ori $v1, $a0, 1
     *(uint32_t*)(a1) = v1;                                      // 0x001b25a4: sw $v1, 0($a1)
     goto label_0x1b25b8;                                        // 0x001b25a8: b 0x1b25b8
     *(uint32_t*)(a0) = a3;                                      // 0x001b25ac: sw $a3, 0($a0)
+label_0x1b25b0:
     goto label_0x1b2564;                                        // 0x001b25b0: b 0x1b2564
+    a1 = a2;                                                    // 0x001b25b4: move $a1, $a2
 label_0x1b25b8:
     return;                                                     // 0x001b25b8: jr $ra
-    /* nop */                                                   // 0x001b25bc: nop 
 }

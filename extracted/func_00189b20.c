@@ -6,10 +6,9 @@ void func_00189b20() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-label_0x189b20:
     a1 = a1 + -1;                                               // 0x00189b20: addiu $a1, $a1, -1
+    *(vec128_t*)(a0) = 0;                                       // 0x00189b24: sq $zero, 0($a0)
     if (a1 != 0) goto label_0x189b20;                           // 0x00189b28: bnez $a1, 0x189b20
     a0 = a0 + 0x10;                                             // 0x00189b2c: addiu $a0, $a0, 0x10
     return;                                                     // 0x00189b30: jr $ra
-    /* nop */                                                   // 0x00189b34: nop 
 }

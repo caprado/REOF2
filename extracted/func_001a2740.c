@@ -7,7 +7,8 @@ void func_001a2740() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001a2740: addiu $sp, $sp, -0x10
-    func_001a28c0();  // 1a28c0                                // 0x001a2748: jal 0x1a28c0
+    *(uint64_t*)(sp) = ra;                                      // 0x001a2744: sd $ra, 0($sp)
+    func_001a28c0();  // 1a28c0                                 // 0x001a2748: jal 0x1a28c0
     /* nop */                                                   // 0x001a274c: nop 
     a0 = *(int32_t*)((v0) + 4);                                 // 0x001a2750: lw $a0, 4($v0)
     v1 = 0x8000 << 16;                                          // 0x001a2754: lui $v1, 0x8000
@@ -17,6 +18,8 @@ void func_001a2740() {
     /* nop */                                                   // 0x001a2764: nop 
     a0 = a0 + -1;                                               // 0x001a2768: addiu $a0, $a0, -1
 label_0x1a276c:
+    ra = *(int64_t*)(sp);                                       // 0x001a276c: ld $ra, 0($sp)
+    v0 = a0;                                                    // 0x001a2770: move $v0, $a0
     return;                                                     // 0x001a2774: jr $ra
     sp = sp + 0x10;                                             // 0x001a2778: addiu $sp, $sp, 0x10
 }

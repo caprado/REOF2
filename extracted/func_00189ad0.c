@@ -6,16 +6,17 @@ void func_00189ad0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-label_0x189ad0:
-    /* FPU: andi.b $w0, $w0, 0x82 */                            // 0x00189ad0: andi.b $w0, $w0, 0x82
-    /* FPU: adds_a.b $w0, $w0, $w3 */                           // 0x00189ad4: adds_a.b $w0, $w0, $w3
-    /* FPU: ld.b $w0, 0x88($zero) */                            // 0x00189ad8: ld.b $w0, 0x88($zero)
-    /* FPU: addu.qb $zero, $a1, $v1 */                          // 0x00189ae4: addu.qb $zero, $a1, $v1
-    /* FPU: dpa.w.ph $ac0, $a1, $t1 */                          // 0x00189aec: dpa.w.ph $ac0, $a1, $t1
+    v0 = *(vec128_t*)(a0);                                      // 0x00189ad0: lq $v0, 0($a0)
+    v1 = *(vec128_t*)((a0) + 0x10);                             // 0x00189ad4: lq $v1, 0x10($a0)
+    t0 = *(vec128_t*)((a0) + 0x20);                             // 0x00189ad8: lq $t0, 0x20($a0)
+    t1 = *(vec128_t*)((a0) + 0x30);                             // 0x00189adc: lq $t1, 0x30($a0)
+    *(vec128_t*)(a1) = v0;                                      // 0x00189ae0: sq $v0, 0($a1)
+    *(vec128_t*)((a1) + 0x10) = v1;                             // 0x00189ae4: sq $v1, 0x10($a1)
+    *(vec128_t*)((a1) + 0x20) = t0;                             // 0x00189ae8: sq $t0, 0x20($a1)
+    *(vec128_t*)((a1) + 0x30) = t1;                             // 0x00189aec: sq $t1, 0x30($a1)
     a2 = a2 + -1;                                               // 0x00189af0: addiu $a2, $a2, -1
     a0 = a0 + 0x40;                                             // 0x00189af4: addiu $a0, $a0, 0x40
     if (a2 != 0) goto label_0x189ad0;                           // 0x00189af8: bnez $a2, 0x189ad0
     a1 = a1 + 0x40;                                             // 0x00189afc: addiu $a1, $a1, 0x40
     return;                                                     // 0x00189b00: jr $ra
-    /* nop */                                                   // 0x00189b04: nop 
 }

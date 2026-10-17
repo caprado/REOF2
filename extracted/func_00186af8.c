@@ -8,11 +8,11 @@ void func_00186af8() {
     
     v0 = 0x28 << 16;                                            // 0x00186af8: lui $v0, 0x28
     a1 = -1;                                                    // 0x00186afc: addiu $a1, $zero, -1
-    v1 = v0 + -0x7800;                                          // 0x00186b00: addiu $v1, $v0, -0x7800
-    a0 = v1 + 0x4020;                                           // 0x00186b04: addiu $a0, $v1, 0x4020
+    v1 = 0x00278800;  // v0 + -0x7800                           // 0x00186b00: addiu $v1, $v0, -0x7800
+    a0 = 0x0027c820;  // v1 + 0x4020                            // 0x00186b04: addiu $a0, $v1, 0x4020
 label_0x186b08:
-    g_00278800 = a1;  // Global at 0x00278800                   // 0x00186b08: sw $a1, 0($v1)
-    g_0027880c = 0;  // Global at 0x0027880c                    // 0x00186b0c: sw $zero, 0xc($v1)
+    *(uint32_t*)(v1) = a1;                                      // 0x00186b08: sw $a1, 0($v1)
+    *(uint32_t*)((v1) + 0xc) = 0;                               // 0x00186b0c: sw $zero, 0xc($v1)
     v1 = v1 + 0x2010;                                           // 0x00186b10: addiu $v1, $v1, 0x2010
     v0 = (v1 < a0) ? 1 : 0;                                     // 0x00186b14: slt $v0, $v1, $a0
     /* nop */                                                   // 0x00186b18: nop 

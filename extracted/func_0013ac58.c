@@ -14,8 +14,7 @@ label_0x13ac60:
     /* nop */                                                   // 0x0013ac68: nop 
     /* nop */                                                   // 0x0013ac6c: nop 
     /* nop */                                                   // 0x0013ac70: nop 
-    if (v0 >= 0) goto label_0x13ac60;                           // 0x0013ac74: bgezl $v0, 0x13ac60
-    v0 = v0 + -0x20;                                            // 0x0013ac78: addiu $v0, $v0, -0x20
+    if (v0 >= 0) { v0 = v0 + -0x20; goto label_0x13ac60; }      // 0x0013ac74: bgezl $v0, 0x13ac60
+    /* (delay slot executed only when the branch above is taken) */  // 0x0013ac78: addiu $v0, $v0, -0x20
     return;                                                     // 0x0013ac7c: jr $ra
-    /* nop */                                                   // 0x0013ac80: nop 
 }

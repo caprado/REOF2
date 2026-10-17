@@ -7,10 +7,17 @@ void func_001c90c0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x001c90c0: addiu $sp, $sp, -0x20
+    a0 = (int64_t)a0 << 0x30;                                   // 0x001c90c4: dsll32 $a0, $a0, 0x10
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001c90c8: sd $ra, 0x10($sp)
+    a0 = (int64_t)a0 >> 0x30;                                   // 0x001c90cc: dsra32 $a0, $a0, 0x10
+    *(vec128_t*)(sp) = s0;                                      // 0x001c90d0: sq $s0, 0($sp)
+    s0 = a1;                                                    // 0x001c90d4: move $s0, $a1
     a2 = s0 + 4;                                                // 0x001c90d8: addiu $a2, $s0, 4
-    func_001c7b50();  // 1c7b50                                // 0x001c90dc: jal 0x1c7b50
+    func_001c7b50();  // 1c7b50                                 // 0x001c90dc: jal 0x1c7b50
     a3 = s0 + 6;                                                // 0x001c90e0: addiu $a3, $s0, 6
-    func_001c8c80();  // 1c8c80                                // 0x001c90e8: jal 0x1c8c80
+    a0 = (int64_t)v0 << 0x30;                                   // 0x001c90e4: dsll32 $a0, $v0, 0x10
+    func_001c8c80();  // 1c8c80                                 // 0x001c90e8: jal 0x1c8c80
+    a0 = (int64_t)a0 >> 0x30;                                   // 0x001c90ec: dsra32 $a0, $a0, 0x10
     if (v0 >= 0) goto label_0x1c9100;                           // 0x001c90f0: bgez $v0, 0x1c9100
     /* nop */                                                   // 0x001c90f4: nop 
     goto label_0x1c91e0;                                        // 0x001c90f8: b 0x1c91e0
@@ -22,10 +29,10 @@ label_0x1c9100:
     if (at == 0) goto label_0x1c9198;                           // 0x001c910c: beqz $at, 0x1c9198
     a0 = 0x24 << 16;                                            // 0x001c9110: lui $a0, 0x24
     v1 = v1 << 2;                                               // 0x001c9114: sll $v1, $v1, 2
-    a0 = a0 + 0x3860;                                           // 0x001c9118: addiu $a0, $a0, 0x3860
+    a0 = 0x00243860;  // a0 + 0x3860                            // 0x001c9118: addiu $a0, $a0, 0x3860
     v1 = v1 + a0;                                               // 0x001c911c: addu $v1, $v1, $a0
     v1 = *(int32_t*)(v1);                                       // 0x001c9120: lw $v1, 0($v1)
-    /* jump to address in v1 */                                 // 0x001c9124: jr $v1
+    /* indirect jump via v1 (switch / jump table) */            // 0x001c9124: jr $v1
     /* nop */                                                   // 0x001c9128: nop 
     /* nop */                                                   // 0x001c912c: nop 
     goto label_0x1c91e0;                                        // 0x001c9130: b 0x1c91e0
@@ -74,7 +81,8 @@ label_0x1c9198:
     v1 = 0xb;                                                   // 0x001c91d8: addiu $v1, $zero, 0xb
     *(uint16_t*)(s0) = v1;                                      // 0x001c91dc: sh $v1, 0($s0)
 label_0x1c91e0:
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001c91e4: xori.b $w0, $w0, 0xb0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001c91e0: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001c91e4: lq $s0, 0($sp)
     return;                                                     // 0x001c91e8: jr $ra
     sp = sp + 0x20;                                             // 0x001c91ec: addiu $sp, $sp, 0x20
 }

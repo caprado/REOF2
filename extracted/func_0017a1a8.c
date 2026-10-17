@@ -8,14 +8,31 @@ void func_0017a1a8() {
     
     a0 = a0 + -1;                                               // 0x0017a1a8: addiu $a0, $a0, -1
     v0 = ((unsigned)a0 < (unsigned)8) ? 1 : 0;                  // 0x0017a1ac: sltiu $v0, $a0, 8
-    if (v0 == 0) return;  // Branch to 0x17a210                 // 0x0017a1b0: beqz $v0, 0x17a210
+    if (v0 == 0) goto label_0x17a210;                           // 0x0017a1b0: beqz $v0, 0x17a210
     /* nop */                                                   // 0x0017a1b4: nop 
     v0 = a0 << 2;                                               // 0x0017a1b8: sll $v0, $a0, 2
     v1 = 0x23 << 16;                                            // 0x0017a1bc: lui $v1, 0x23
     v1 = v1 + v0;                                               // 0x0017a1c0: addu $v1, $v1, $v0
-    v1 = g_00229690;  // Global at 0x00229690                   // 0x0017a1c4: lw $v1, -0x6970($v1)
-    /* jump to address in v1 */                                 // 0x0017a1c8: jr $v1
+    v1 = *(int32_t*)((v1) + -0x6970);                           // 0x0017a1c4: lw $v1, -0x6970($v1)
+    /* indirect jump via v1 (switch / jump table) */            // 0x0017a1c8: jr $v1
     /* nop */                                                   // 0x0017a1cc: nop 
     return;                                                     // 0x0017a1d0: jr $ra
     v0 = 0x5da8;                                                // 0x0017a1d4: addiu $v0, $zero, 0x5da8
+    return;                                                     // 0x0017a1d8: jr $ra
+    v0 = 0x5dc0;                                                // 0x0017a1dc: addiu $v0, $zero, 0x5dc0
+    return;                                                     // 0x0017a1e0: jr $ra
+    v0 = 0x61a8;                                                // 0x0017a1e4: addiu $v0, $zero, 0x61a8
+    return;                                                     // 0x0017a1e8: jr $ra
+    v0 = 0x7512;                                                // 0x0017a1ec: addiu $v0, $zero, 0x7512
+    return;                                                     // 0x0017a1f0: jr $ra
+    v0 = 0x7530;                                                // 0x0017a1f4: addiu $v0, $zero, 0x7530
+    return;                                                     // 0x0017a1f8: jr $ra
+    v0 = 0 | 0xc350;                                            // 0x0017a1fc: ori $v0, $zero, 0xc350
+    return;                                                     // 0x0017a200: jr $ra
+    v0 = 0 | 0xea24;                                            // 0x0017a204: ori $v0, $zero, 0xea24
+    return;                                                     // 0x0017a208: jr $ra
+    v0 = 0 | 0xea60;                                            // 0x0017a20c: ori $v0, $zero, 0xea60
+label_0x17a210:
+    return;                                                     // 0x0017a210: jr $ra
+    v0 = 0;                                                     // 0x0017a214: move $v0, $zero
 }

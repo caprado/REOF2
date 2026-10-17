@@ -5,6 +5,7 @@ void func_0016baf8() {
     uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
+    int64_t hi1, lo1;                                           // MMI pipeline 1 multiply/divide registers
     
     v0 = a1 + 0xf;                                              // 0x0016baf8: addiu $v0, $a1, 0xf
     a1 = a1 + 0x1e;                                             // 0x0016bafc: addiu $a1, $a1, 0x1e
@@ -28,7 +29,8 @@ void func_0016baf8() {
     t0 = t0 >> 6;                                               // 0x0016bb44: sra $t0, $t0, 6
     t2 = t2 >> 4;                                               // 0x0016bb48: sra $t2, $t2, 4
     t1 = t1 >> 6;                                               // 0x0016bb4c: sra $t1, $t1, 6
-    /* multiply: t0 * t2 -> hi:lo */                            // 0x0016bb50: mult $ac2, $t0, $t2
+    v0 = lo = (uint64_t)t0 * t2; hi = high32;                   // 0x0016bb50: mult $v0, $t0, $t2
+    t2 = lo1 = (uint64_t)t1 * t2; hi1 = high32;                 // 0x0016bb54: mult1 $t2, $t1, $t2
     t0 = t0 << 6;                                               // 0x0016bb58: sll $t0, $t0, 6
     t1 = t1 << 6;                                               // 0x0016bb5c: sll $t1, $t1, 6
     *(uint16_t*)((a3) + 0xe) = t0;                              // 0x0016bb60: sh $t0, 0xe($a3)

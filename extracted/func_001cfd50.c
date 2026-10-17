@@ -7,12 +7,6 @@ void func_001cfd50() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     *(uint32_t*)((a0) + 8) = a1;                                // 0x001cfd50: sw $a1, 8($a0)
-    goto label_0x1cfd60;                                        // 0x001cfd54: j 0x1cfd60
+    return func_001cfd60();  // Tail call                       // 0x001cfd54: j 0x1cfd60
     *(uint32_t*)((a0) + 0x10) = a2;                             // 0x001cfd58: sw $a2, 0x10($a0)
-    /* nop */                                                   // 0x001cfd5c: nop 
-label_0x1cfd60:
-    *(uint32_t*)((a0) + 0xc) = 0;                               // 0x001cfd60: sw $zero, 0xc($a0)
-    *(uint32_t*)((a0) + 4) = 0;                                 // 0x001cfd64: sw $zero, 4($a0)
-    return;                                                     // 0x001cfd68: jr $ra
-    *(uint8_t*)(a0) = 0;                                        // 0x001cfd6c: sb $zero, 0($a0)
 }

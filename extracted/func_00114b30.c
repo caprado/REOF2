@@ -7,13 +7,14 @@ void func_00114b30() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     a3 = 0xffff << 16;                                          // 0x00114b30: lui $a3, 0xffff
-    a3 = a3 | 0xf000;                                           // 0x00114b38: ori $a3, $a3, 0xf000
+    a2 = 0;                                                     // 0x00114b34: move $a2, $zero
+    a3 = 0xfffff000;  // a3 | 0xf000                            // 0x00114b38: ori $a3, $a3, 0xf000
     /* nop */                                                   // 0x00114b3c: nop 
 label_0x114b40:
     /* memory sync */                                           // 0x00114b40: sync 
     /* cache 0x10, 0($a2) */                                    // 0x00114b44: cache 0x10, 0($a2)
     /* memory sync */                                           // 0x00114b48: sync 
-    v0 = COP0_REG28;  // Read system control register           // 0x00114b4c: mfc0 $v0, $28, 0
+    v0 = COP0_REG28;  // Read system control register           // 0x00114b4c: mfc0 $v0, $28
     v0 = v0 & a3;                                               // 0x00114b50: and $v0, $v0, $a3
     v0 = v0 + a2;                                               // 0x00114b54: addu $v0, $v0, $a2
     v1 = ((unsigned)a1 < (unsigned)v0) ? 1 : 0;                 // 0x00114b58: sltu $v1, $a1, $v0
@@ -29,7 +30,7 @@ label_0x114b7c:
     /* memory sync */                                           // 0x00114b7c: sync 
     /* cache 0x10, 1($a2) */                                    // 0x00114b80: cache 0x10, 1($a2)
     /* memory sync */                                           // 0x00114b84: sync 
-    v0 = COP0_REG28;  // Read system control register           // 0x00114b88: mfc0 $v0, $28, 0
+    v0 = COP0_REG28;  // Read system control register           // 0x00114b88: mfc0 $v0, $28
     v0 = v0 & a3;                                               // 0x00114b8c: and $v0, $v0, $a3
     v0 = v0 + a2;                                               // 0x00114b90: addu $v0, $v0, $a2
     v1 = ((unsigned)a1 < (unsigned)v0) ? 1 : 0;                 // 0x00114b94: sltu $v1, $a1, $v0
@@ -48,5 +49,4 @@ label_0x114bb8:
     if (v0 != 0) goto label_0x114b40;                           // 0x00114bc4: bnez $v0, 0x114b40
     /* nop */                                                   // 0x00114bc8: nop 
     return;                                                     // 0x00114bcc: jr $ra
-    /* nop */                                                   // 0x00114bd0: nop 
 }

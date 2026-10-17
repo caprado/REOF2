@@ -7,18 +7,24 @@ void func_0013d748() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x0013d748: addiu $sp, $sp, -0x10
+    t2 = a0;                                                    // 0x0013d74c: move $t2, $a0
+    *(uint64_t*)(sp) = ra;                                      // 0x0013d750: sd $ra, 0($sp)
     if (t2 >= 0) goto label_0x13d778;                           // 0x0013d754: bgez $t2, 0x13d778
+    t3 = a1;                                                    // 0x0013d758: move $t3, $a1
     a0 = 0x22 << 16;                                            // 0x0013d75c: lui $a0, 0x22
-    a0 = &str_00225d60;  // "PS2RNA_SetupVoice:Illigal parameter(nmono=%d)." // 0x0013d768: addiu $a0, $a0, 0x5d60
-    return func_00116598();  // Tail call                        // 0x0013d76c: j 0x116508
+    ra = *(int64_t*)(sp);                                       // 0x0013d760: ld $ra, 0($sp)
+    a1 = t2;                                                    // 0x0013d764: move $a1, $t2
+    a0 = 0x00225d60;  // a0 + 0x5d60                            // 0x0013d768: addiu $a0, $a0, 0x5d60
+    return func_00116508();  // Tail call                       // 0x0013d76c: j 0x116508
     sp = sp + 0x10;                                             // 0x0013d770: addiu $sp, $sp, 0x10
     /* nop */                                                   // 0x0013d774: nop 
 label_0x13d778:
     if (t3 >= 0) goto label_0x13d798;                           // 0x0013d778: bgez $t3, 0x13d798
     v0 = t2 << 1;                                               // 0x0013d77c: sll $v0, $t2, 1
     a0 = 0x22 << 16;                                            // 0x0013d780: lui $a0, 0x22
-    a0 = &str_00225d90;  // "PS2RNA_SetupVoice:The set-up value exceeded maximum(MAX=%d)." // 0x0013d788: addiu $a0, $a0, 0x5d90
-    return func_00116598();  // Tail call                        // 0x0013d78c: j 0x116508
+    ra = *(int64_t*)(sp);                                       // 0x0013d784: ld $ra, 0($sp)
+    a0 = 0x00225d90;  // a0 + 0x5d90                            // 0x0013d788: addiu $a0, $a0, 0x5d90
+    return func_00116508();  // Tail call                       // 0x0013d78c: j 0x116508
     sp = sp + 0x10;                                             // 0x0013d790: addiu $sp, $sp, 0x10
     /* nop */                                                   // 0x0013d794: nop 
 label_0x13d798:
@@ -28,12 +34,14 @@ label_0x13d798:
     if (v0 != 0) goto label_0x13d7c8;                           // 0x0013d7a4: bnez $v0, 0x13d7c8
     v1 = v1 + t1;                                               // 0x0013d7a8: addu $v1, $v1, $t1
     a0 = 0x22 << 16;                                            // 0x0013d7ac: lui $a0, 0x22
+    ra = *(int64_t*)(sp);                                       // 0x0013d7b0: ld $ra, 0($sp)
     a1 = 0x20;                                                  // 0x0013d7b4: addiu $a1, $zero, 0x20
-    a0 = &str_00225dc0;  // "PS2RNA: E01112903: Failed, sceSifAllocIopHeap(%d) in ps2rna_init_psj\n" // 0x0013d7b8: addiu $a0, $a0, 0x5dc0
-    return func_00116598();  // Tail call                        // 0x0013d7bc: j 0x116508
+    a0 = 0x00225dc0;  // a0 + 0x5dc0                            // 0x0013d7b8: addiu $a0, $a0, 0x5dc0
+    return func_00116508();  // Tail call                       // 0x0013d7bc: j 0x116508
     sp = sp + 0x10;                                             // 0x0013d7c0: addiu $sp, $sp, 0x10
     /* nop */                                                   // 0x0013d7c4: nop 
 label_0x13d7c8:
+    ra = *(int64_t*)(sp);                                       // 0x0013d7c8: ld $ra, 0($sp)
     a3 = v1 << 8;                                               // 0x0013d7cc: sll $a3, $v1, 8
     t0 = 0x20 << 16;                                            // 0x0013d7d0: lui $t0, 0x20
     a0 = 0x20 << 16;                                            // 0x0013d7d4: lui $a0, 0x20

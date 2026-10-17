@@ -10,13 +10,12 @@ void func_001b5060() {
     if (a0 != 0) goto label_0x1b5078;                           // 0x001b5060: bnez $a0, 0x1b5078
     v1 = 0x2b << 16;                                            // 0x001b5064: lui $v1, 0x2b
     v1 = 0x2b << 16;                                            // 0x001b5068: lui $v1, 0x2b
-    v1 = v1 + -0x3ac0;                                          // 0x001b506c: addiu $v1, $v1, -0x3ac0
+    v1 = 0x002ac540;  // v1 + -0x3ac0                           // 0x001b506c: addiu $v1, $v1, -0x3ac0
     goto label_0x1b5080;                                        // 0x001b5070: b 0x1b5080
-    *(uint32_t*)((gp) + -0x7cd8) = v1;                          // 0x001b5074: sw $v1, -0x7cd8($gp)
+    g_00249418 = v1;  // Global at 0x00249418 (gp-0x7cd8)       // 0x001b5074: sw $v1, -0x7cd8($gp)
 label_0x1b5078:
-    v1 = v1 + -0x3b70;                                          // 0x001b5078: addiu $v1, $v1, -0x3b70
-    *(uint32_t*)((gp) + -0x7cd8) = v1;                          // 0x001b507c: sw $v1, -0x7cd8($gp)
+    v1 = 0x002ac490;  // v1 + -0x3b70                           // 0x001b5078: addiu $v1, $v1, -0x3b70
+    g_00249418 = v1;  // Global at 0x00249418 (gp-0x7cd8)       // 0x001b507c: sw $v1, -0x7cd8($gp)
 label_0x1b5080:
     return;                                                     // 0x001b5080: jr $ra
-    /* nop */                                                   // 0x001b5084: nop 
 }

@@ -29,5 +29,4 @@ label_0x1b5f90:
     v0 = v0 + 0x4ff;                                            // 0x001b5f94: addiu $v0, $v0, 0x4ff
 label_0x1b5f98:
     return;                                                     // 0x001b5f98: jr $ra
-    /* nop */                                                   // 0x001b5f9c: nop 
 }

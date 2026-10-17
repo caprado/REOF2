@@ -6,7 +6,9 @@ void func_001d2ff0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v0 = 0;                                                     // 0x001d2ff0: move $v0, $zero
     goto label_0x1d302c;                                        // 0x001d2ff4: b 0x1d302c
+    a3 = 0;                                                     // 0x001d2ff8: move $a3, $zero
 label_0x1d2ffc:
     a2 = *(int8_t*)(a0);                                        // 0x001d2ffc: lb $a2, 0($a0)
     v1 = (a2 < 0x30) ? 1 : 0;                                   // 0x001d3000: slti $v1, $a2, 0x30
@@ -26,5 +28,4 @@ label_0x1d302c:
     if (v1 != 0) goto label_0x1d2ffc;                           // 0x001d3030: bnez $v1, 0x1d2ffc
     /* nop */                                                   // 0x001d3034: nop 
     return;                                                     // 0x001d3038: jr $ra
-    /* nop */                                                   // 0x001d303c: nop 
 }

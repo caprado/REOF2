@@ -17,6 +17,9 @@
  */
 int32_t initGameFont(void);
 
+/* func_001b45a0: load a font by index into the text system (bit 31 = do not load the file). */
+void loadFontIndex(int32_t fontIndex);
+
 /**
  * @description Render text using Light font (d20le04.bin). No shadow.
  */

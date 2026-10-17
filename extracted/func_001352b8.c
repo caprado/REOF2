@@ -7,9 +7,14 @@ void func_001352b8() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001352b8: addiu $sp, $sp, -0x10
-    func_0010ae00();  // 10ae00                                // 0x001352c4: jal 0x10ae00
+    *(uint64_t*)(sp) = s0;                                      // 0x001352bc: sd $s0, 0($sp)
+    *(uint64_t*)((sp) + 8) = ra;                                // 0x001352c0: sd $ra, 8($sp)
+    func_0010ae00();  // 10ae00                                 // 0x001352c4: jal 0x10ae00
+    s0 = a0;                                                    // 0x001352c8: move $s0, $a0
     v0 = v0 + 1;                                                // 0x001352cc: addiu $v0, $v0, 1
     if (v0 == 0) goto label_0x135308;                           // 0x001352d0: beqz $v0, 0x135308
+    a2 = 0;                                                     // 0x001352d4: move $a2, $zero
+    a3 = v0;                                                    // 0x001352d8: move $a3, $v0
     a0 = s0 + a2;                                               // 0x001352dc: addu $a0, $s0, $a2
 label_0x1352e0:
     a2 = a2 + 1;                                                // 0x001352e0: addiu $a2, $a2, 1
@@ -24,6 +29,8 @@ label_0x135300:
     if (a1 != 0) goto label_0x1352e0;                           // 0x00135300: bnez $a1, 0x1352e0
     a0 = s0 + a2;                                               // 0x00135304: addu $a0, $s0, $a2
 label_0x135308:
+    s0 = *(int64_t*)(sp);                                       // 0x00135308: ld $s0, 0($sp)
+    ra = *(int64_t*)((sp) + 8);                                 // 0x0013530c: ld $ra, 8($sp)
     return;                                                     // 0x00135310: jr $ra
     sp = sp + 0x10;                                             // 0x00135314: addiu $sp, $sp, 0x10
 }

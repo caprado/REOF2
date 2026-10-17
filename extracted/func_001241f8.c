@@ -7,7 +7,8 @@ void func_001241f8() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     a0 = 0x1f << 16;                                            // 0x001241f8: lui $a0, 0x1f
-    a0 = a0 + 0x1f3c;                                           // 0x00124200: addiu $a0, $a0, 0x1f3c
+    v0 = 0;                                                     // 0x001241fc: move $v0, $zero
+    a0 = 0x001f1f3c;  // a0 + 0x1f3c                            // 0x00124200: addiu $a0, $a0, 0x1f3c
     v1 = g_001f1f3c;  // Global at 0x001f1f3c                   // 0x00124204: lw $v1, 0($a0)
     v1 = v1 + -1;                                               // 0x00124208: addiu $v1, $v1, -1
     return;                                                     // 0x0012420c: jr $ra

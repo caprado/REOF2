@@ -8,10 +8,9 @@ void func_0013edf0() {
     
     sp = sp + -0x10;                                            // 0x0013edf0: addiu $sp, $sp, -0x10
     a0 = 0x22 << 16;                                            // 0x0013edf4: lui $a0, 0x22
-    a0 = &str_002261e0;  // "PS2RNA_DiscardData: not implemented\n" // 0x0013edfc: addiu $a0, $a0, 0x61e0
-    return func_00116598();  // Tail call                        // 0x0013ee04: j 0x116508
+    *(uint64_t*)(sp) = ra;                                      // 0x0013edf8: sd $ra, 0($sp)
+    a0 = 0x002261e0;  // a0 + 0x61e0                            // 0x0013edfc: addiu $a0, $a0, 0x61e0
+    ra = *(int64_t*)(sp);                                       // 0x0013ee00: ld $ra, 0($sp)
+    return func_00116508();  // Tail call                       // 0x0013ee04: j 0x116508
     sp = sp + 0x10;                                             // 0x0013ee08: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x0013ee0c: nop 
-    return;                                                     // 0x0013ee10: jr $ra
-    /* nop */                                                   // 0x0013ee14: nop 
 }

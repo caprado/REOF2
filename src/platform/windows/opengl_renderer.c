@@ -277,6 +277,19 @@ void opengl_swap_buffers(void) {
 }
 
 /**
+ * @description Enables/disables vertical sync (WGL_EXT_swap_control). Returns false if unsupported.
+ */
+bool opengl_set_vsync(bool enabled) {
+    typedef BOOL (WINAPI *PFNWGLSWAPINTERVALEXTPROC)(int interval);
+    PFNWGLSWAPINTERVALEXTPROC wglSwapIntervalEXT =
+        (PFNWGLSWAPINTERVALEXTPROC)(void*)wglGetProcAddress("wglSwapIntervalEXT");
+    if (!wglSwapIntervalEXT) {
+        return false;
+    }
+    return wglSwapIntervalEXT(enabled ? 1 : 0) != FALSE;
+}
+
+/**
  * @description Clears the screen with specified color
  */
 void opengl_clear(float r, float g, float b, float a) {

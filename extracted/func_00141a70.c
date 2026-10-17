@@ -7,16 +7,19 @@ void func_00141a70() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x00141a70: addiu $sp, $sp, -0x20
-    func_00141390();  // 141390                                // 0x00141a84: jal 0x141390
+    *(uint64_t*)(sp) = s0;                                      // 0x00141a74: sd $s0, 0($sp)
+    s0 = a1;                                                    // 0x00141a78: move $s0, $a1
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x00141a7c: sd $s1, 8($sp)
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00141a80: sd $ra, 0x10($sp)
+    func_00141390();  // 141390                                 // 0x00141a84: jal 0x141390
+    s1 = a0;                                                    // 0x00141a88: move $s1, $a0
     v0 = 0x25 << 16;                                            // 0x00141a8c: lui $v0, 0x25
-    v0 = v0 + 0x6170;                                           // 0x00141a94: addiu $v0, $v0, 0x6170
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00141a90: ld $ra, 0x10($sp)
+    v0 = 0x00256170;  // v0 + 0x6170                            // 0x00141a94: addiu $v0, $v0, 0x6170
     g_00256174 = s0;  // Global at 0x00256174                   // 0x00141a98: sw $s0, 4($v0)
     g_00256170 = s1;  // Global at 0x00256170                   // 0x00141a9c: sw $s1, 0($v0)
-    return func_001413c0();  // Tail call                        // 0x00141aa8: j 0x1413a8
+    s0 = *(int64_t*)(sp);                                       // 0x00141aa0: ld $s0, 0($sp)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x00141aa4: ld $s1, 8($sp)
+    return func_001413a8();  // Tail call                       // 0x00141aa8: j 0x1413a8
     sp = sp + 0x20;                                             // 0x00141aac: addiu $sp, $sp, 0x20
-    v0 = 0x25 << 16;                                            // 0x00141ab0: lui $v0, 0x25
-    v0 = v0 + 0x6160;                                           // 0x00141ab4: addiu $v0, $v0, 0x6160
-    g_00256164 = a1;  // Global at 0x00256164                   // 0x00141ab8: sw $a1, 4($v0)
-    return;                                                     // 0x00141abc: jr $ra
-    g_00256160 = a0;  // Global at 0x00256160                   // 0x00141ac0: sw $a0, 0($v0)
 }

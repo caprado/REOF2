@@ -6,6 +6,7 @@ void func_0016a2f8() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v0 = a0;                                                    // 0x0016a2f8: move $v0, $a0
     a0 = *(int32_t*)((v0) + 0x1af4);                            // 0x0016a2fc: lw $a0, 0x1af4($v0)
     v1 = a0 << 3;                                               // 0x0016a300: sll $v1, $a0, 3
     v1 = v1 - a0;                                               // 0x0016a304: subu $v1, $v1, $a0

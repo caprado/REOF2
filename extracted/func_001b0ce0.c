@@ -7,7 +7,7 @@ void func_001b0ce0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    a0 = *(int32_t*)((gp) + -0x6430);                           // 0x001b0ce0: lw $a0, -0x6430($gp)
+    a0 = g_0024acc0;  // Global at 0x0024acc0 (gp-0x6430)       // 0x001b0ce0: lw $a0, -0x6430($gp)
     v0 = 1;                                                     // 0x001b0ce4: addiu $v0, $zero, 1
     v1 = *(uint16_t*)((a0) + 2);                                // 0x001b0ce8: lhu $v1, 2($a0)
     if (v1 != v0) goto label_0x1b0d0c;                          // 0x001b0cec: bne $v1, $v0, 0x1b0d0c
@@ -19,7 +19,7 @@ void func_001b0ce0() {
     goto label_0x1b0d10;                                        // 0x001b0d04: b 0x1b0d10
     /* nop */                                                   // 0x001b0d08: nop 
 label_0x1b0d0c:
+    v0 = 0;                                                     // 0x001b0d0c: move $v0, $zero
 label_0x1b0d10:
     return;                                                     // 0x001b0d10: jr $ra
-    /* nop */                                                   // 0x001b0d14: nop 
 }

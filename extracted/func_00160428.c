@@ -7,28 +7,31 @@ void func_00160428() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x00160428: addiu $sp, $sp, -0x20
-    func_0015fc80();  // 15fc80                                // 0x0016043c: jal 0x15fc80
+    *(uint64_t*)(sp) = s0;                                      // 0x0016042c: sd $s0, 0($sp)
+    s0 = a0;                                                    // 0x00160430: move $s0, $a0
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x00160434: sd $s1, 8($sp)
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00160438: sd $ra, 0x10($sp)
+    func_0015fc80();  // 15fc80                                 // 0x0016043c: jal 0x15fc80
+    s1 = a1;                                                    // 0x00160440: move $s1, $a1
     if (v0 != 0) goto label_0x160468;                           // 0x00160444: bnez $v0, 0x160468
+    a0 = s0;                                                    // 0x00160448: move $a0, $s0
     a0 = 0x23 << 16;                                            // 0x0016044c: lui $a0, 0x23
-    a0 = &str_00228030;  // "E1122624: mwPlyGetInputSj: handle is invalid." // 0x00160458: addiu $a0, $a0, -0x7fd0
-    return func_001634a8();  // Tail call                        // 0x00160460: j 0x163410
+    s0 = *(int64_t*)(sp);                                       // 0x00160450: ld $s0, 0($sp)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x00160454: ld $s1, 8($sp)
+    a0 = 0x00228030;  // a0 + -0x7fd0                           // 0x00160458: addiu $a0, $a0, -0x7fd0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x0016045c: ld $ra, 0x10($sp)
+    return func_00163410();  // Tail call                       // 0x00160460: j 0x163410
     sp = sp + 0x20;                                             // 0x00160464: addiu $sp, $sp, 0x20
 label_0x160468:
-    func_0015f7e0();  // 15f7e0                                // 0x00160468: jal 0x15f7e0
+    func_0015f7e0();  // 15f7e0                                 // 0x00160468: jal 0x15f7e0
     /* nop */                                                   // 0x0016046c: nop 
     a2 = s1 ^ 1;                                                // 0x00160470: xori $a2, $s1, 1
+    s0 = *(int64_t*)(sp);                                       // 0x00160474: ld $s0, 0($sp)
     a1 = 7;                                                     // 0x00160478: addiu $a1, $zero, 7
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x0016047c: ld $s1, 8($sp)
+    a0 = v0;                                                    // 0x00160480: move $a0, $v0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00160484: ld $ra, 0x10($sp)
     a2 = ((unsigned)0 < (unsigned)a2) ? 1 : 0;                  // 0x00160488: sltu $a2, $zero, $a2
-    return func_001750b0();  // Tail call                        // 0x0016048c: j 0x174ff8
+    return func_00174ff8();  // Tail call                       // 0x0016048c: j 0x174ff8
     sp = sp + 0x20;                                             // 0x00160490: addiu $sp, $sp, 0x20
-    /* nop */                                                   // 0x00160494: nop 
-    sp = sp + -0x10;                                            // 0x00160498: addiu $sp, $sp, -0x10
-    func_0015fc80();  // 15fc80                                // 0x001604a4: jal 0x15fc80
-    /* bnezl $v0, 0x1604c4 */                                   // 0x001604ac: bnezl $v0, 0x1604c4
-    v0 = *(int32_t*)((s0) + 0x12c);                             // 0x001604b0: lw $v0, 0x12c($s0)
-    a0 = 0x23 << 16;                                            // 0x001604b4: lui $a0, 0x23
-    func_00163410();  // 163410                                // 0x001604b8: jal 0x163410
-    a0 = &str_00228068;  // "E202191: mwPlyGetPlyInf: handle is invalid." // 0x001604bc: addiu $a0, $a0, -0x7f98
-    return;                                                     // 0x001604cc: jr $ra
-    sp = sp + 0x10;                                             // 0x001604d0: addiu $sp, $sp, 0x10
 }

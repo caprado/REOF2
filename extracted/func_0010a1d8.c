@@ -6,10 +6,13 @@ void func_0010a1d8() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v1 = (int64_t)a0 << 0x20;                                   // 0x0010a1d8: dsll32 $v1, $a0, 0
+    v1 = (int64_t)v1 >> 0x20;                                   // 0x0010a1dc: dsra32 $v1, $v1, 0
+    a0 = (int64_t)a0 >> 0x20;                                   // 0x0010a1e0: dsra32 $a0, $a0, 0
     v0 = 0x7fff << 16;                                          // 0x0010a1e4: lui $v0, 0x7fff
     a2 = 0x7ff0 << 16;                                          // 0x0010a1e8: lui $a2, 0x7ff0
     a1 = -v1;                                                   // 0x0010a1ec: negu $a1, $v1
-    v0 = v0 | 0xffff;                                           // 0x0010a1f0: ori $v0, $v0, 0xffff
+    v0 = 0x7fffffff;  // v0 | 0xffff                            // 0x0010a1f0: ori $v0, $v0, 0xffff
     v1 = v1 | a1;                                               // 0x0010a1f4: or $v1, $v1, $a1
     a0 = a0 & v0;                                               // 0x0010a1f8: and $a0, $a0, $v0
     v1 = (unsigned)v1 >> 0x1f;                                  // 0x0010a1fc: srl $v1, $v1, 0x1f

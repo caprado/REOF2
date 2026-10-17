@@ -59,5 +59,4 @@ label_0x155fc8:
     *(uint32_t*)(a0) = a1;                                      // 0x0015604c: sw $a1, 0($a0)
 label_0x156050:
     return;                                                     // 0x00156050: jr $ra
-    /* nop */                                                   // 0x00156054: nop 
 }

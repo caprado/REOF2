@@ -6,5 +6,9 @@ void func_00177ac8() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v0 = *(int64_t*)(a1);                                       // 0x00177ac8: ld $v0, 0($a1)
+    *(uint64_t*)((a0) + 0x158) = v0;                            // 0x00177acc: sd $v0, 0x158($a0)
+    v1 = *(int64_t*)((a1) + 8);                                 // 0x00177ad0: ld $v1, 8($a1)
     return;                                                     // 0x00177ad4: jr $ra
+    *(uint64_t*)((a0) + 0x160) = v1;                            // 0x00177ad8: sd $v1, 0x160($a0)
 }

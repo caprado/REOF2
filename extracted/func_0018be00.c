@@ -8,8 +8,9 @@ void func_0018be00() {
     
     t0 = 0x28 << 16;                                            // 0x0018be00: lui $t0, 0x28
     *(uint32_t*)((a0) + 0x38) = 0;                              // 0x0018be04: sw $zero, 0x38($a0)
+    v1 = 0;                                                     // 0x0018be08: move $v1, $zero
     goto label_0x18bea0;                                        // 0x0018be0c: b 0x18bea0
-    t0 = t0 + 0x4960;                                           // 0x0018be10: addiu $t0, $t0, 0x4960
+    t0 = 0x00284960;  // t0 + 0x4960                            // 0x0018be10: addiu $t0, $t0, 0x4960
 label_0x18be14:
     a1 = v1 << 2;                                               // 0x0018be14: sll $a1, $v1, 2
     a2 = *(uint8_t*)((a2) + 0x60);                              // 0x0018be18: lbu $a2, 0x60($a2)
@@ -28,6 +29,7 @@ label_0x18be14:
     *(uint32_t*)(a3) = a1;                                      // 0x0018be4c: sw $a1, 0($a3)
     a3 = *(int32_t*)((a0) + 0x38);                              // 0x0018be50: lw $a3, 0x38($a0)
     goto label_0x18be74;                                        // 0x0018be54: b 0x18be74
+    t2 = 0;                                                     // 0x0018be58: move $t2, $zero
 label_0x18be5c:
     a1 = *(int32_t*)((t1) + 0x44);                              // 0x0018be5c: lw $a1, 0x44($t1)
     a2 = a0 + a2;                                               // 0x0018be60: addu $a2, $a0, $a2
@@ -54,5 +56,4 @@ label_0x18bea0:
     if (a1 != 0) goto label_0x18be14;                           // 0x0018bea8: bnez $a1, 0x18be14
     a2 = a0 + v1;                                               // 0x0018beac: addu $a2, $a0, $v1
     return;                                                     // 0x0018beb0: jr $ra
-    /* nop */                                                   // 0x0018beb4: nop 
 }

@@ -7,5 +7,7 @@ void func_00139df0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v0 = *(int32_t*)((a0) + 0x14);                              // 0x00139df0: lw $v0, 0x14($a0)
+    v0 = v0 << 0xb;  // 64-bit                                  // 0x00139df4: dsll $v0, $v0, 0xb
     return;                                                     // 0x00139df8: jr $ra
+    v0 = (int64_t)v0 >> 0x20;                                   // 0x00139dfc: dsra32 $v0, $v0, 0
 }

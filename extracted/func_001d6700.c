@@ -8,14 +8,16 @@ void func_001d6700() {
     
     a3 = 0x33 << 16;                                            // 0x001d6700: lui $a3, 0x33
     v1 = a0 & 0xffff;                                           // 0x001d6704: andi $v1, $a0, 0xffff
-    a3 = a3 + -0x1570;                                          // 0x001d6708: addiu $a3, $a3, -0x1570
+    a3 = 0x0032ea90;  // a3 + -0x1570                           // 0x001d6708: addiu $a3, $a3, -0x1570
     goto label_0x1d676c;                                        // 0x001d670c: b 0x1d676c
+    a1 = 0;                                                     // 0x001d6710: move $a1, $zero
 label_0x1d6714:
-    v0 = g_0032ea90;  // Global at 0x0032ea90                   // 0x001d6714: lbu $v0, 0($a3)
+    v0 = *(uint8_t*)(a3);                                       // 0x001d6714: lbu $v0, 0($a3)
     if (v0 == 0) goto label_0x1d6764;                           // 0x001d6718: beqz $v0, 0x1d6764
     /* nop */                                                   // 0x001d671c: nop 
-    a2 = g_0032ea94;  // Global at 0x0032ea94                   // 0x001d6720: lw $a2, 4($a3)
+    a2 = *(int32_t*)((a3) + 4);                                 // 0x001d6720: lw $a2, 4($a3)
     if (a2 == 0) goto label_0x1d6764;                           // 0x001d6724: beqz $a2, 0x1d6764
+    a0 = 0;                                                     // 0x001d6728: move $a0, $zero
     goto label_0x1d675c;                                        // 0x001d672c: b 0x1d675c
     v0 = (a0 < 0x640) ? 1 : 0;                                  // 0x001d6730: slti $v0, $a0, 0x640
 label_0x1d6734:
@@ -39,7 +41,7 @@ label_0x1d6764:
 label_0x1d676c:
     v0 = (a1 < 4) ? 1 : 0;                                      // 0x001d676c: slti $v0, $a1, 4
     if (v0 != 0) goto label_0x1d6714;                           // 0x001d6770: bnez $v0, 0x1d6714
+    v0 = 0;                                                     // 0x001d6774: move $v0, $zero
 label_0x1d6778:
     return;                                                     // 0x001d6778: jr $ra
-    /* nop */                                                   // 0x001d677c: nop 
 }

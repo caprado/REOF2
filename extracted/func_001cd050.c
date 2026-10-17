@@ -9,8 +9,9 @@ void func_001cd050() {
     at = 0x32 << 16;                                            // 0x001cd050: lui $at, 0x32
     a0 = 0x32 << 16;                                            // 0x001cd054: lui $a0, 0x32
     a1 = g_003257d5;  // Global at 0x003257d5                   // 0x001cd058: lbu $a1, 0x57d5($at)
+    v0 = 0;                                                     // 0x001cd05c: move $v0, $zero
     goto label_0x1cd08c;                                        // 0x001cd060: b 0x1cd08c
-    a0 = a0 + 0x57d0;                                           // 0x001cd064: addiu $a0, $a0, 0x57d0
+    a0 = 0x003257d0;  // a0 + 0x57d0                            // 0x001cd064: addiu $a0, $a0, 0x57d0
 label_0x1cd068:
     v1 = v1 - v0;                                               // 0x001cd068: subu $v1, $v1, $v0
     v1 = v1 << 2;                                               // 0x001cd06c: sll $v1, $v1, 2
@@ -29,5 +30,4 @@ label_0x1cd08c:
     v0 = -1;                                                    // 0x001cd098: addiu $v0, $zero, -1
 label_0x1cd09c:
     return;                                                     // 0x001cd09c: jr $ra
-    /* nop */                                                   // 0x001cd0a0: nop 
 }

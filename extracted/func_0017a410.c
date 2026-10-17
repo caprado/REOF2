@@ -10,11 +10,10 @@ void func_0017a410() {
     /* nop */                                                   // 0x0017a414: nop 
     *(uint32_t*)(a0) = 0;                                       // 0x0017a418: sw $zero, 0($a0)
     v1 = 0x21 << 16;                                            // 0x0017a41c: lui $v1, 0x21
-    v1 = v1 + 0x57f0;                                           // 0x0017a420: addiu $v1, $v1, 0x57f0
+    v1 = 0x002157f0;  // v1 + 0x57f0                            // 0x0017a420: addiu $v1, $v1, 0x57f0
     v0 = g_002157f0;  // Global at 0x002157f0                   // 0x0017a424: lw $v0, 0($v1)
     v0 = v0 + -1;                                               // 0x0017a428: addiu $v0, $v0, -1
     g_002157f0 = v0;  // Global at 0x002157f0                   // 0x0017a42c: sw $v0, 0($v1)
 label_0x17a430:
     return;                                                     // 0x0017a430: jr $ra
-    /* nop */                                                   // 0x0017a434: nop 
 }

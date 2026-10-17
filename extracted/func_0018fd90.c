@@ -7,11 +7,16 @@ void func_0018fd90() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x60;                                            // 0x0018fd90: addiu $sp, $sp, -0x60
-    func_0018fc60();  // 18fc60                                // 0x0018fda0: jal 0x18fc60
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x0018fd94: sd $ra, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x0018fd98: sq $s0, 0($sp)
+    s0 = a0;                                                    // 0x0018fd9c: move $s0, $a0
+    func_0018fc60();  // 18fc60                                 // 0x0018fda0: jal 0x18fc60
     a0 = sp + 0x20;                                             // 0x0018fda4: addiu $a0, $sp, 0x20
-    func_00191190();  // 191190                                // 0x0018fdac: jal 0x191190
+    a0 = s0;                                                    // 0x0018fda8: move $a0, $s0
+    func_00191190();  // 191190                                 // 0x0018fdac: jal 0x191190
     a1 = sp + 0x20;                                             // 0x0018fdb0: addiu $a1, $sp, 0x20
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x0018fdb8: xori.b $w0, $w0, 0xb0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x0018fdb4: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x0018fdb8: lq $s0, 0($sp)
     return;                                                     // 0x0018fdbc: jr $ra
     sp = sp + 0x60;                                             // 0x0018fdc0: addiu $sp, $sp, 0x60
 }

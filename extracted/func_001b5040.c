@@ -7,7 +7,7 @@ void func_001b5040() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    v1 = *(int32_t*)((gp) + -0x7cd8);                           // 0x001b5040: lw $v1, -0x7cd8($gp)
+    v1 = g_00249418;  // Global at 0x00249418 (gp-0x7cd8)       // 0x001b5040: lw $v1, -0x7cd8($gp)
     return;                                                     // 0x001b5044: jr $ra
     *(uint32_t*)((v1) + 0x7c) = a0;                             // 0x001b5048: sw $a0, 0x7c($v1)
 }

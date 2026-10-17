@@ -6,15 +6,15 @@ void func_001155c4() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0, local_4;
-    
     sp = sp + -0x20;                                            // 0x001155c4: addiu $sp, $sp, -0x20
     a1 = a1 >> 0x18;                                            // 0x001155c8: sra $a1, $a1, 0x18
-    local_0 = a0;                                               // 0x001155cc: sw $a0, 0($sp)
-    local_4 = a1;                                               // 0x001155d0: sw $a1, 4($sp)
+    *(uint32_t*)(sp) = a0;                                      // 0x001155cc: sw $a0, 0($sp)
+    *(uint32_t*)((sp) + 4) = a1;                                // 0x001155d0: sw $a1, 4($sp)
     a0 = -7;                                                    // 0x001155d4: addiu $a0, $zero, -7
-    GetMemorySize();  // 0x114710                               // 0x001155dc: jal 0x114710
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001155d8: sd $ra, 0x10($sp)
+    func_00114710();  // 114710                                 // 0x001155dc: jal 0x114710
+    a1 = sp;                                                    // 0x001155e0: move $a1, $sp
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001155e4: ld $ra, 0x10($sp)
     return;                                                     // 0x001155e8: jr $ra
     sp = sp + 0x20;                                             // 0x001155ec: addiu $sp, $sp, 0x20
 }

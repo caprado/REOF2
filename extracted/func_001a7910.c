@@ -8,19 +8,22 @@ void func_001a7910() {
     
     sp = sp + -0x10;                                            // 0x001a7910: addiu $sp, $sp, -0x10
     if (a0 == 0) goto label_0x1a7934;                           // 0x001a7914: beqz $a0, 0x1a7934
-    SetOsdConfigParam();  // 0x114330                           // 0x001a791c: jal 0x114330
-    a0 = *(int32_t*)((gp) + -0x7d58);                           // 0x001a7920: lw $a0, -0x7d58($gp)
+    *(uint64_t*)(sp) = ra;                                      // 0x001a7918: sd $ra, 0($sp)
+    func_00114330();  // 114330                                 // 0x001a791c: jal 0x114330
+    a0 = g_00249398;  // Global at 0x00249398 (gp-0x7d58)       // 0x001a7920: lw $a0, -0x7d58($gp)
     if (v0 >= 0) goto label_0x1a793c;                           // 0x001a7924: bgez $v0, 0x1a793c
     /* nop */                                                   // 0x001a7928: nop 
     goto label_0x1a7948;                                        // 0x001a792c: b 0x1a7948
     v0 = 1;                                                     // 0x001a7930: addiu $v0, $zero, 1
 label_0x1a7934:
-    PollSema();  // 0x114320                                    // 0x001a7934: jal 0x114320
-    a0 = *(int32_t*)((gp) + -0x7d58);                           // 0x001a7938: lw $a0, -0x7d58($gp)
+    func_00114320();  // 114320                                 // 0x001a7934: jal 0x114320
+    a0 = g_00249398;  // Global at 0x00249398 (gp-0x7d58)       // 0x001a7938: lw $a0, -0x7d58($gp)
 label_0x1a793c:
-    iSignalSema();  // 0x114300                                 // 0x001a793c: jal 0x114300
-    a0 = *(int32_t*)((gp) + -0x7d58);                           // 0x001a7940: lw $a0, -0x7d58($gp)
+    func_00114300();  // 114300                                 // 0x001a793c: jal 0x114300
+    a0 = g_00249398;  // Global at 0x00249398 (gp-0x7d58)       // 0x001a7940: lw $a0, -0x7d58($gp)
+    v0 = 0;                                                     // 0x001a7944: move $v0, $zero
 label_0x1a7948:
+    ra = *(int64_t*)(sp);                                       // 0x001a7948: ld $ra, 0($sp)
     return;                                                     // 0x001a794c: jr $ra
     sp = sp + 0x10;                                             // 0x001a7950: addiu $sp, $sp, 0x10
 }

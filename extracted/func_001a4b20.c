@@ -13,7 +13,7 @@ void func_001a4b20() {
 label_0x1a4b30:
     a2 = *(int32_t*)((a0) + 4);                                 // 0x001a4b30: lw $a2, 4($a0)
     v1 = 0x13;                                                  // 0x001a4b34: addiu $v1, $zero, 0x13
-    v0 = *(int32_t*)((gp) + -0x641c);                           // 0x001a4b38: lw $v0, -0x641c($gp)
+    v0 = g_0024acd4;  // Global at 0x0024acd4 (gp-0x641c)       // 0x001a4b38: lw $v0, -0x641c($gp)
     a1 = *(uint8_t*)(a0);                                       // 0x001a4b3c: lbu $a1, 0($a0)
     if (a1 == v1) goto label_0x1a4c2c;                          // 0x001a4b40: beq $a1, $v1, 0x1a4c2c
     v0 = a2 + v0;                                               // 0x001a4b44: addu $v0, $a2, $v0
@@ -38,7 +38,7 @@ label_0x1a4b30:
     goto label_0x1a4c50;                                        // 0x001a4b90: b 0x1a4c50
     /* nop */                                                   // 0x001a4b94: nop 
 label_0x1a4b98:
-    /* move to FPU: $zero, $f0 */                               // 0x001a4b98: mtc1 $zero, $f0
+    FPU_F0 = 0;  // move to FPU (bit copy)                      // 0x001a4b98: mtc1 $zero, $f0
     goto label_0x1a4c50;                                        // 0x001a4b9c: b 0x1a4c50
     /* nop */                                                   // 0x001a4ba0: nop 
 label_0x1a4ba4:
@@ -62,7 +62,7 @@ label_0x1a4bcc:
     goto label_0x1a4c50;                                        // 0x001a4be0: b 0x1a4c50
     FPU_F0 = *(float*)((v0) + -0xc);  // Load float             // 0x001a4be4: lwc1 $f0, -0xc($v0)
 label_0x1a4be8:
-    /* move to FPU: $zero, $f0 */                               // 0x001a4be8: mtc1 $zero, $f0
+    FPU_F0 = 0;  // move to FPU (bit copy)                      // 0x001a4be8: mtc1 $zero, $f0
     goto label_0x1a4c50;                                        // 0x001a4bec: b 0x1a4c50
     /* nop */                                                   // 0x001a4bf0: nop 
 label_0x1a4bf4:
@@ -70,17 +70,17 @@ label_0x1a4bf4:
     v1 = v1 << 2;                                               // 0x001a4bf8: sll $v1, $v1, 2
     v0 = v0 + v1;                                               // 0x001a4bfc: addu $v0, $v0, $v1
     v0 = *(int16_t*)((v0) + -2);                                // 0x001a4c00: lh $v0, -2($v0)
-    /* move to FPU: $v0, $f0 */                                 // 0x001a4c04: mtc1 $v0, $f0
+    FPU_F0 = v0;  // move to FPU (bit copy)                     // 0x001a4c04: mtc1 $v0, $f0
     goto label_0x1a4c50;                                        // 0x001a4c08: b 0x1a4c50
-    /* FPU: cvt.s.w $f0, $f0 */                                 // 0x001a4c0c: cvt.s.w $f0, $f0
+    FPU_F0 = (float)(int32_t)FPU_F0;  // int -> float           // 0x001a4c0c: cvt.s.w $f0, $f0
 label_0x1a4c10:
     v1 = *(uint16_t*)((a0) + 2);                                // 0x001a4c10: lhu $v1, 2($a0)
     v1 = v1 << 3;                                               // 0x001a4c14: sll $v1, $v1, 3
     v0 = v0 + v1;                                               // 0x001a4c18: addu $v0, $v0, $v1
     v0 = *(int16_t*)((v0) + -6);                                // 0x001a4c1c: lh $v0, -6($v0)
-    /* move to FPU: $v0, $f0 */                                 // 0x001a4c20: mtc1 $v0, $f0
+    FPU_F0 = v0;  // move to FPU (bit copy)                     // 0x001a4c20: mtc1 $v0, $f0
     goto label_0x1a4c50;                                        // 0x001a4c24: b 0x1a4c50
-    /* FPU: cvt.s.w $f0, $f0 */                                 // 0x001a4c28: cvt.s.w $f0, $f0
+    FPU_F0 = (float)(int32_t)FPU_F0;  // int -> float           // 0x001a4c28: cvt.s.w $f0, $f0
 label_0x1a4c2c:
     a0 = *(uint16_t*)((a0) + 2);                                // 0x001a4c2c: lhu $a0, 2($a0)
     v1 = a0 << 1;                                               // 0x001a4c30: sll $v1, $a0, 1
@@ -88,10 +88,9 @@ label_0x1a4c2c:
     v1 = v1 << 2;                                               // 0x001a4c38: sll $v1, $v1, 2
     v0 = v0 + v1;                                               // 0x001a4c3c: addu $v0, $v0, $v1
     v0 = *(int16_t*)((v0) + -6);                                // 0x001a4c40: lh $v0, -6($v0)
-    /* move to FPU: $v0, $f0 */                                 // 0x001a4c44: mtc1 $v0, $f0
+    FPU_F0 = v0;  // move to FPU (bit copy)                     // 0x001a4c44: mtc1 $v0, $f0
     /* nop */                                                   // 0x001a4c48: nop 
-    /* FPU: cvt.s.w $f0, $f0 */                                 // 0x001a4c4c: cvt.s.w $f0, $f0
+    FPU_F0 = (float)(int32_t)FPU_F0;  // int -> float           // 0x001a4c4c: cvt.s.w $f0, $f0
 label_0x1a4c50:
     return;                                                     // 0x001a4c50: jr $ra
-    /* nop */                                                   // 0x001a4c54: nop 
 }

@@ -7,9 +7,9 @@ void func_001ae5a0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    v1 = *(uint8_t*)((gp) + -0x6357);                           // 0x001ae5a0: lbu $v1, -0x6357($gp)
-    *(uint8_t*)((gp) + -0x63c0) = 0;                            // 0x001ae5a4: sb $zero, -0x63c0($gp)
-    *(uint16_t*)((gp) + -0x6340) = v1;                          // 0x001ae5a8: sh $v1, -0x6340($gp)
+    v1 = g_0024ad99;  // Global at 0x0024ad99 (gp-0x6357)       // 0x001ae5a0: lbu $v1, -0x6357($gp)
+    g_0024ad30 = 0;  // Global at 0x0024ad30 (gp-0x63c0)        // 0x001ae5a4: sb $zero, -0x63c0($gp)
+    g_0024adb0 = v1;  // Global at 0x0024adb0 (gp-0x6340)       // 0x001ae5a8: sh $v1, -0x6340($gp)
     return;                                                     // 0x001ae5ac: jr $ra
-    *(uint16_t*)((gp) + -0x6344) = v1;                          // 0x001ae5b0: sh $v1, -0x6344($gp)
+    g_0024adac = v1;  // Global at 0x0024adac (gp-0x6344)       // 0x001ae5b0: sh $v1, -0x6344($gp)
 }

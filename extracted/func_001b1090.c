@@ -7,8 +7,9 @@ void func_001b1090() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     a0 = 0x4c << 16;                                            // 0x001b1090: lui $a0, 0x4c
+    v0 = 0;                                                     // 0x001b1094: move $v0, $zero
     goto label_0x1b10c0;                                        // 0x001b1098: b 0x1b10c0
-    a0 = a0 + 0x2e30;                                           // 0x001b109c: addiu $a0, $a0, 0x2e30
+    a0 = 0x004c2e30;  // a0 + 0x2e30                            // 0x001b109c: addiu $a0, $a0, 0x2e30
 label_0x1b10a0:
     a1 = a0 + v1;                                               // 0x001b10a0: addu $a1, $a0, $v1
     v1 = *(uint8_t*)(a1);                                       // 0x001b10a4: lbu $v1, 0($a1)
@@ -24,7 +25,7 @@ label_0x1b10c0:
     v1 = (v1 < 0x258) ? 1 : 0;                                  // 0x001b10c4: slti $v1, $v1, 0x258
     if (v1 != 0) goto label_0x1b10a0;                           // 0x001b10c8: bnez $v1, 0x1b10a0
     v1 = v0 & 0xffff;                                           // 0x001b10cc: andi $v1, $v0, 0xffff
+    v0 = 0;                                                     // 0x001b10d0: move $v0, $zero
 label_0x1b10d4:
     return;                                                     // 0x001b10d4: jr $ra
-    /* nop */                                                   // 0x001b10d8: nop 
 }

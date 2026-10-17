@@ -11,12 +11,6 @@ void func_001ce6a0() {
     /* nop */                                                   // 0x001ce6a8: nop 
     /* nop */                                                   // 0x001ce6ac: nop 
 label_0x1ce6b0:
-    return func_00107b68();  // Tail call                        // 0x001ce6b0: j 0x107ab8
+    return func_00107ab8();  // Tail call                       // 0x001ce6b0: j 0x107ab8
     a2 = 0x14;                                                  // 0x001ce6b4: addiu $a2, $zero, 0x14
-    /* nop */                                                   // 0x001ce6b8: nop 
-    /* nop */                                                   // 0x001ce6bc: nop 
-    v1 = *(int32_t*)((a0) + 0xc);                               // 0x001ce6c0: lw $v1, 0xc($a0)
-    v0 = *(int32_t*)((a0) + 4);                                 // 0x001ce6c4: lw $v0, 4($a0)
-    return;                                                     // 0x001ce6c8: jr $ra
-    v0 = v1 - v0;                                               // 0x001ce6cc: subu $v0, $v1, $v0
 }

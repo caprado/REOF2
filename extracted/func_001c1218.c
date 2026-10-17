@@ -9,8 +9,8 @@ void func_001c1218() {
     v0 = a0 & 0xff;                                             // 0x001c1218: andi $v0, $a0, 0xff
     v1 = (unsigned)v0 >> 4;                                     // 0x001c121c: srl $v1, $v0, 4
     a0 = 6;                                                     // 0x001c1220: addiu $a0, $zero, 6
-    /* multiply: a0 *  -> hi:lo */                              // 0x001c1224: mult $v1, $a0
-    /* mflo $v1 */                                              // 0x001c1228
+    lo = (uint64_t)v1 * a0; hi = high32;                        // 0x001c1224: mult $v1, $a0
+    v1 = lo;                                                    // 0x001c1228: mflo $v1
     v0 = v0 - v1;                                               // 0x001c122c: subu $v0, $v0, $v1
     return;                                                     // 0x001c1230: jr $ra
     v0 = v0 & 0xff;                                             // 0x001c1234: andi $v0, $v0, 0xff

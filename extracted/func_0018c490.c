@@ -7,6 +7,7 @@ void func_0018c490() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v1 = 0x1000 << 16;                                          // 0x0018c490: lui $v1, 0x1000
+    *(vec128_t*)(a0) = 0;                                       // 0x0018c494: sq $zero, 0($a0)
     v1 = a1 + v1;                                               // 0x0018c498: addu $v1, $a1, $v1
     v0 = 1;                                                     // 0x0018c49c: addiu $v0, $zero, 1
     if (a2 != v0) goto label_0x18c4b8;                          // 0x0018c4a0: bne $a2, $v0, 0x18c4b8

@@ -6,11 +6,9 @@ void func_00126458() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0, local_8;
-    
     a1 = (a1 < 0x10) ? 1 : 0;                                   // 0x00126458: slti $a1, $a1, 0x10
-    t5 = local_8;                                               // 0x00126460: lw $t5, 8($sp)
+    t4 = a0;                                                    // 0x0012645c: move $t4, $a0
+    t5 = *(int32_t*)((sp) + 8);                                 // 0x00126460: lw $t5, 8($sp)
     if (a1 != 0) goto label_0x126550;                           // 0x00126464: bnez $a1, 0x126550
     v0 = -1;                                                    // 0x00126468: addiu $v0, $zero, -1
     v1 = *(uint8_t*)(t4);                                       // 0x0012646c: lbu $v1, 0($t4)
@@ -53,24 +51,26 @@ void func_00126458() {
     v0 = v0 << 0x18;                                            // 0x00126500: sll $v0, $v0, 0x18
     a0 = a0 << 8;                                               // 0x00126504: sll $a0, $a0, 8
     a0 = a0 | v1;                                               // 0x00126508: or $a0, $a0, $v1
-    v1 = local_0;                                               // 0x0012650c: lw $v1, 0($sp)
+    v1 = *(int32_t*)(sp);                                       // 0x0012650c: lw $v1, 0($sp)
     v0 = v0 | a1;                                               // 0x00126510: or $v0, $v0, $a1
     v0 = v0 | a0;                                               // 0x00126514: or $v0, $v0, $a0
     *(uint32_t*)(v1) = v0;                                      // 0x00126518: sw $v0, 0($v1)
     t0 = *(int8_t*)(t0);                                        // 0x0012651c: lb $t0, 0($t0)
-    /* bnezl $t0, 0x126530 */                                   // 0x00126520: bnezl $t0, 0x126530
-    v0 = *(int8_t*)(t1);                                        // 0x00126524: lb $v0, 0($t1)
+    if (t0 != 0) { v0 = *(int8_t*)(t1); goto label_0x126530; }  // 0x00126520: bnezl $t0, 0x126530
+    /* (delay slot executed only when the branch above is taken) */  // 0x00126524: lb $v0, 0($t1)
     goto label_0x12654c;                                        // 0x00126528: b 0x12654c
     *(uint32_t*)(t5) = 0;                                       // 0x0012652c: sw $zero, 0($t5)
-    /* beqzl $t0, 0x126538 */                                   // 0x00126530: beqzl $t0, 0x126538
-    /* break (trap) */                                          // 0x00126534: break 0, 7
+label_0x126530:
+    if (t0 == 0) { /* break (trap) */ goto label_0x126538; }    // 0x00126530: beqzl $t0, 0x126538
+    /* (delay slot executed only when the branch above is taken) */  // 0x00126534: break 0, 7
+label_0x126538:
     v0 = v0 << 3;                                               // 0x00126538: sll $v0, $v0, 3
     v0 = v0 + -0x10;                                            // 0x0012653c: addiu $v0, $v0, -0x10
-    /* divide: v0 / t0 -> hi:lo */                              // 0x00126540: div $zero, $v0, $t0
-    /* mflo $v0 */                                              // 0x00126544
+    lo = v0 / t0; hi = v0 % t0;                                 // 0x00126540: div $zero, $v0, $t0
+    v0 = lo;                                                    // 0x00126544: mflo $v0
     *(uint32_t*)(t5) = v0;                                      // 0x00126548: sw $v0, 0($t5)
 label_0x12654c:
+    v0 = 0;                                                     // 0x0012654c: move $v0, $zero
 label_0x126550:
     return;                                                     // 0x00126550: jr $ra
-    /* nop */                                                   // 0x00126554: nop 
 }

@@ -6,6 +6,7 @@
 #include "game_frame_callback.h"
 #include "../graphics/graphics_init.h"
 #include <string.h>
+#include "../graphics/sort_table.h"
 
 // Frame entry table at 0x00307d90 - 32-byte entries, indexed by slot number
 // Used to track active frame callbacks/handlers
@@ -22,7 +23,7 @@ typedef struct {
     uintptr_t callback;     // +0x18: main callback pointer (was at +0x04 on PS2, 4 bytes)
 } FrameEntry;
 
-static FrameEntry s_frameEntryTable[32];  // Original: 0x00307d90 - supports up to 32 entries
+FrameEntry s_frameEntryTable[32];  // Original: 0x00307d90 - supports up to 32 entries (non-static: read by platform/windows/trace.c)
 
 // Per-frame processing state
 static uint8_t s_frameProcessingFlag = 0;   // Original: 0x003137a0 - controls clearing of gp-0x64d4
@@ -62,6 +63,40 @@ void initializeFrameEntry(uintptr_t callback, int32_t index) {
     memset(&s_frameEntryTable[index], 0, sizeof(FrameEntry));
     s_frameEntryTable[index].type = 0xc;
     s_frameEntryTable[index].callback = callback;
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001b7890
+ * @address 0x001b7890
+ * @description Stores the destructor (sub-callback, PS2 entry +0x14) of a frame entry.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void setFrameEntryDestructor(int32_t index, uintptr_t destructor) {
+    if (index < 0 || index >= 32) return;
+    s_frameEntryTable[index].subCallback = destructor;
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001b7790
+ * @address 0x001b7790
+ * @description Destroys a frame entry: type = 0, calls its destructor (entry +0x14) if set,
+ *              then clears the entry. Boot state 10 destroys entry 0 (the boot callback).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void destroyFrameEntry(int32_t index) {
+    if (index < 0 || index >= 32) return;
+    FrameEntry* e = &s_frameEntryTable[index];
+    e->type = 0;
+    if (e->subCallback != 0) {
+        ((void (*)(void))e->subCallback)();
+    }
+    memset(e, 0, sizeof(FrameEntry));
 }
 
 /**
@@ -473,7 +508,7 @@ static void updateFadeBuffers(void) {
                 break;
             }
             newAlpha = currentAlpha + alphaStep;
-            if (newAlpha >= targetAlpha) {
+            if (newAlpha < targetAlpha) {          // ASM 0x1bb804: slt $at, $a2, $a0 -> clamp from below
                 newAlpha = targetAlpha;
             }
             color = (color & 0x00FFFFFF) | ((uint32_t)newAlpha << 24);
@@ -487,7 +522,7 @@ static void updateFadeBuffers(void) {
                 break;
             }
             newAlpha = currentAlpha + alphaStep;
-            if (newAlpha >= targetAlpha) {
+            if (newAlpha > targetAlpha) {          // ASM 0x1bb858: slt $at, $a0, $a1 -> clamp from above
                 newAlpha = targetAlpha;
             }
             color = (color & 0x00FFFFFF) | ((uint32_t)newAlpha << 24);
@@ -525,10 +560,8 @@ static void updateFadeBuffers(void) {
 static void dispatchCallbackArray(void) {
     int32_t i;
 
-    // Original: jal 0x1b2010 - sort table init
-    // Initializes a 256-entry priority sort table used by rendering
-    // On Windows: rendering uses OpenGL state, sort table not needed yet
-    // TODO: Port func_001b2010 when rendering pipeline is active
+    // Original: jal 0x1b2010 - sort table init (rebuilt every frame before the callbacks run)
+    initSortTable();
 
     // Iterate and call all registered callbacks
     for (i = 0; i < g_game.callbackCount; i++) {

@@ -7,9 +7,11 @@ void func_001f1680() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001f1680: addiu $sp, $sp, -0x10
-    func_00076160();  // BIOS/System - 0x76160                  // 0x001f1688: jal 0x76160
+    *(uint64_t*)(sp) = ra;                                      // 0x001f1684: sd $ra, 0($sp)
+    func_00076160();  // 76160                                  // 0x001f1688: jal 0x76160
     a0 = a0 & 0xffff;                                           // 0x001f168c: andi $a0, $a0, 0xffff
     /* memory sync */                                           // 0x001f1690: sync 
+    ra = *(int64_t*)(sp);                                       // 0x001f1694: ld $ra, 0($sp)
     return;                                                     // 0x001f1698: jr $ra
     sp = sp + 0x10;                                             // 0x001f169c: addiu $sp, $sp, 0x10
 }

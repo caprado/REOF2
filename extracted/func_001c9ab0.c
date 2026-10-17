@@ -13,6 +13,7 @@ void func_001c9ab0() {
     at = 0x31 << 16;                                            // 0x001c9ac0: lui $at, 0x31
     g_00316a90 = v0;  // Global at 0x00316a90                   // 0x001c9ac4: sw $v0, 0x6a90($at)
     at = 0x31 << 16;                                            // 0x001c9ac8: lui $at, 0x31
+    v0 = 0;                                                     // 0x001c9acc: move $v0, $zero
     return;                                                     // 0x001c9ad0: jr $ra
     g_00316aab = v1;  // Global at 0x00316aab                   // 0x001c9ad4: sb $v1, 0x6aab($at)
 }

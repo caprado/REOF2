@@ -15,5 +15,4 @@ void func_00172160() {
     v0 = ((unsigned)v0 < (unsigned)1) ? 1 : 0;                  // 0x00172178: sltiu $v0, $v0, 1
 label_0x17217c:
     return;                                                     // 0x0017217c: jr $ra
-    /* nop */                                                   // 0x00172180: nop 
 }

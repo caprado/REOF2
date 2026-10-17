@@ -9,7 +9,7 @@ void func_001b06a0() {
     *(uint32_t*)((a0) + 0x18) = 0;                              // 0x001b06a0: sw $zero, 0x18($a0)
     v1 = 0xf << 16;                                             // 0x001b06a4: lui $v1, 0xf
     a2 = *(int32_t*)(a0);                                       // 0x001b06a8: lw $a2, 0($a0)
-    a1 = v1 | 0xf;                                              // 0x001b06ac: ori $a1, $v1, 0xf
+    a1 = 0x000f000f;  // v1 | 0xf                               // 0x001b06ac: ori $a1, $v1, 0xf
     v1 = a2 & a1;                                               // 0x001b06b0: and $v1, $a2, $a1
     if (v1 == 0) goto label_0x1b06cc;                           // 0x001b06b4: beqz $v1, 0x1b06cc
     v1 = 0xc;                                                   // 0x001b06b8: addiu $v1, $zero, 0xc
@@ -41,5 +41,4 @@ label_0x1b0704:
     *(uint32_t*)((a0) + 0x18) = v1;                             // 0x001b0714: sw $v1, 0x18($a0)
 label_0x1b0718:
     return;                                                     // 0x001b0718: jr $ra
-    /* nop */                                                   // 0x001b071c: nop 
 }

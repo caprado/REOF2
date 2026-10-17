@@ -9,5 +9,8 @@ void func_001988b0() {
     at = 0x29 << 16;                                            // 0x001988b0: lui $at, 0x29
     v0 = g_0029031c;  // Global at 0x0029031c                   // 0x001988b4: lh $v0, 0x31c($at)
     v0 = a0 - v0;                                               // 0x001988b8: subu $v0, $a0, $v0
+    a0 = (int64_t)v0 << 0x30;                                   // 0x001988bc: dsll32 $a0, $v0, 0x10
+    a0 = (int64_t)a0 >> 0x30;                                   // 0x001988c0: dsra32 $a0, $a0, 0x10
     return;                                                     // 0x001988c4: jr $ra
+    v0 = a0;                                                    // 0x001988c8: move $v0, $a0
 }

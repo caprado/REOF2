@@ -8,7 +8,9 @@ void func_00150208() {
     
     sp = sp + -0x10;                                            // 0x00150208: addiu $sp, $sp, -0x10
     a0 = 0x21 << 16;                                            // 0x0015020c: lui $a0, 0x21
-    a0 = a0 + 0x3e58;                                           // 0x00150214: addiu $a0, $a0, 0x3e58
+    *(uint64_t*)(sp) = ra;                                      // 0x00150210: sd $ra, 0($sp)
+    a0 = 0x00213e58;  // a0 + 0x3e58                            // 0x00150214: addiu $a0, $a0, 0x3e58
+    ra = *(int64_t*)(sp);                                       // 0x00150218: ld $ra, 0($sp)
     goto label_0x150228;                                        // 0x0015021c: j 0x150228
     sp = sp + 0x10;                                             // 0x00150220: addiu $sp, $sp, 0x10
     /* nop */                                                   // 0x00150224: nop 

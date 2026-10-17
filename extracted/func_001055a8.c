@@ -25,18 +25,40 @@ label_0x1055d8:
     v1 = 0x16;                                                  // 0x001055e4: addiu $v1, $zero, 0x16
 label_0x1055e8:
     t0 = 4;                                                     // 0x001055e8: addiu $t0, $zero, 4
-    return;  // Branch to 0x105628                              // 0x001055f0: b 0x105628
+    v1 = 0;                                                     // 0x001055ec: move $v1, $zero
+    goto label_0x105628;                                        // 0x001055f0: b 0x105628
+    a3 = 0;                                                     // 0x001055f4: move $a3, $zero
 label_0x1055f8:
     v1 = 1;                                                     // 0x001055f8: addiu $v1, $zero, 1
-    return;  // Branch to 0x105628                              // 0x001055fc: b 0x105628
+    goto label_0x105628;                                        // 0x001055fc: b 0x105628
     a3 = 0x600;                                                 // 0x00105600: addiu $a3, $zero, 0x600
     /* nop */                                                   // 0x00105604: nop 
 label_0x105608:
     v1 = 1;                                                     // 0x00105608: addiu $v1, $zero, 1
-    return;  // Branch to 0x105628                              // 0x0010560c: b 0x105628
+    goto label_0x105628;                                        // 0x0010560c: b 0x105628
     a3 = 0x208;                                                 // 0x00105610: addiu $a3, $zero, 0x208
     /* nop */                                                   // 0x00105614: nop 
 label_0x105618:
+    v0 = 0;                                                     // 0x00105618: move $v0, $zero
     return;                                                     // 0x0010561c: jr $ra
     *(uint32_t*)(a0) = v1;                                      // 0x00105620: sw $v1, 0($a0)
+    /* nop */                                                   // 0x00105624: nop 
+label_0x105628:
+    v0 = *(int8_t*)((a1) + 1);                                  // 0x00105628: lb $v0, 1($a1)
+    if (v0 == 0) goto label_0x105650;                           // 0x0010562c: beqz $v0, 0x105650
+    a0 = 0x2b;                                                  // 0x00105630: addiu $a0, $zero, 0x2b
+    if (v0 == a0) { t0 = 0x10; goto label_0x10564c; }           // 0x00105634: beql $v0, $a0, 0x10564c
+    /* (delay slot executed only when the branch above is taken) */  // 0x00105638: addiu $t0, $zero, 0x10
+    v0 = *(int8_t*)((a1) + 2);                                  // 0x0010563c: lb $v0, 2($a1)
+    if (v0 != a0) goto label_0x105654;                          // 0x00105640: bne $v0, $a0, 0x105654
+    v1 = v1 | a3;                                               // 0x00105644: or $v1, $v1, $a3
+    t0 = 0x10;                                                  // 0x00105648: addiu $t0, $zero, 0x10
+label_0x10564c:
+    v1 = 2;                                                     // 0x0010564c: addiu $v1, $zero, 2
+label_0x105650:
+    v1 = v1 | a3;                                               // 0x00105650: or $v1, $v1, $a3
+label_0x105654:
+    v0 = t0;                                                    // 0x00105654: move $v0, $t0
+    return;                                                     // 0x00105658: jr $ra
+    *(uint32_t*)(a2) = v1;                                      // 0x0010565c: sw $v1, 0($a2)
 }

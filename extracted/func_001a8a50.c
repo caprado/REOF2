@@ -8,4 +8,5 @@ void func_001a8a50() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     return;                                                     // 0x001a8a50: jr $ra
+    v0 = 0;                                                     // 0x001a8a54: move $v0, $zero
 }

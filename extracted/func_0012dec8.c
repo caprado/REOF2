@@ -7,15 +7,16 @@ void func_0012dec8() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     a1 = a1 << 0x10;                                            // 0x0012dec8: sll $a1, $a1, 0x10
-    if (a2 == 0) return;  // Branch to 0x12df38                 // 0x0012ded0: beqz $a2, 0x12df38
+    a2 = a0;                                                    // 0x0012decc: move $a2, $a0
+    if (a2 == 0) goto label_0x12df38;                           // 0x0012ded0: beqz $a2, 0x12df38
     a3 = a1 >> 0x10;                                            // 0x0012ded4: sra $a3, $a1, 0x10
     a0 = *(int16_t*)((a2) + 8);                                 // 0x0012ded8: lh $a0, 8($a2)
     a1 = *(int16_t*)((a2) + 0xa);                               // 0x0012dedc: lh $a1, 0xa($a2)
     v0 = *(int16_t*)((a2) + 4);                                 // 0x0012dee0: lh $v0, 4($a2)
     v1 = *(int16_t*)((a2) + 6);                                 // 0x0012dee4: lh $v1, 6($a2)
-    /* multiply: v0 * a0 -> hi:lo */                            // 0x0012dee8: mult $ac2, $v0, $a0
+    v0 = lo = (uint64_t)v0 * a0; hi = high32;                   // 0x0012dee8: mult $v0, $v0, $a0
     a0 = *(uint16_t*)((a2) + 8);                                // 0x0012deec: lhu $a0, 8($a2)
-    /* multiply: v1 * a1 -> hi:lo */                            // 0x0012def0: mult $ac3, $v1, $a1
+    v1 = lo = (uint64_t)v1 * a1; hi = high32;                   // 0x0012def0: mult $v1, $v1, $a1
     v0 = v0 + v1;                                               // 0x0012def4: addu $v0, $v0, $v1
     v0 = v0 >> 0xc;                                             // 0x0012def8: sra $v0, $v0, 0xc
     a1 = v0 + a3;                                               // 0x0012defc: addu $a1, $v0, $a3
@@ -31,6 +32,11 @@ label_0x12df20:
     v1 = 0x7fff;                                                // 0x0012df20: addiu $v1, $zero, 0x7fff
 label_0x12df24:
     *(uint16_t*)((a2) + 0xa) = a0;                              // 0x0012df24: sh $a0, 0xa($a2)
+    v0 = v1;                                                    // 0x0012df28: move $v0, $v1
     return;                                                     // 0x0012df2c: jr $ra
     *(uint16_t*)((a2) + 8) = v1;                                // 0x0012df30: sh $v1, 8($a2)
+    /* nop */                                                   // 0x0012df34: nop 
+label_0x12df38:
+    return;                                                     // 0x0012df38: jr $ra
+    v0 = a3;                                                    // 0x0012df3c: move $v0, $a3
 }

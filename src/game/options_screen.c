@@ -58,13 +58,13 @@ void updateOptionsScreen(void) {
     }
 
     if (s_subScreen == -1) {
-        if (pressed & 0x0010) {
+        if (pressed & 0x0001) {          // up
             if (s_selection > 0) {
                 s_selection--;
                 playSoundEffect(12, 4);
             }
         }
-        if (pressed & 0x0040) {
+        if (pressed & 0x0002) {          // down
             if (s_selection < OPTIONS_ITEM_COUNT - 1) {
                 s_selection++;
                 playSoundEffect(12, 4);
@@ -72,7 +72,7 @@ void updateOptionsScreen(void) {
         }
 
         // Confirm
-        if (pressed & 0x8000) {
+        if (pressed & 0x0020) {          // confirm
             if (s_selection == OPTIONS_ITEM_COUNT - 1) {
                 // EXIT
                 s_active = 0;
@@ -83,8 +83,8 @@ void updateOptionsScreen(void) {
             fflush(stdout);
         }
 
-        // Circle / back = EXIT
-        if (pressed & 0x2000) {
+        // cancel = EXIT
+        if (pressed & 0x0010) {
             s_active = 0;
             return;
         }

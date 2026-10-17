@@ -20,7 +20,7 @@ label_0x1cb304:
     goto label_0x1cb324;                                        // 0x001cb318: b 0x1cb324
     v0 = 1;                                                     // 0x001cb31c: addiu $v0, $zero, 1
 label_0x1cb320:
+    v0 = 0;                                                     // 0x001cb320: move $v0, $zero
 label_0x1cb324:
     return;                                                     // 0x001cb324: jr $ra
-    /* nop */                                                   // 0x001cb328: nop 
 }

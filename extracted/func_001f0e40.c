@@ -8,13 +8,14 @@ void func_001f0e40() {
     
     sp = sp + -0x10;                                            // 0x001f0e40: addiu $sp, $sp, -0x10
     v0 = 0x1000 << 16;                                          // 0x001f0e44: lui $v0, 0x1000
+    *(uint64_t*)(sp) = ra;                                      // 0x001f0e48: sd $ra, 0($sp)
     v1 = 4;                                                     // 0x001f0e4c: addiu $v1, $zero, 4
-    v0 = v0 | 0xf000;                                           // 0x001f0e50: ori $v0, $v0, 0xf000
+    v0 = 0x1000f000;  // v0 | 0xf000                            // 0x001f0e50: ori $v0, $v0, 0xf000
     a0 = 0x1000 << 16;                                          // 0x001f0e54: lui $a0, 0x1000
-    g_10000000 = v1;  // Global at 0x10000000                   // 0x001f0e58: sw $v1, 0($v0)
-    a0 = a0 | 0xf000;                                           // 0x001f0e5c: ori $a0, $a0, 0xf000
+    g_1000f000 = v1;  // Global at 0x1000f000                   // 0x001f0e58: sw $v1, 0($v0)
+    a0 = 0x1000f000;  // a0 | 0xf000                            // 0x001f0e5c: ori $a0, $a0, 0xf000
 label_0x1f0e60:
-    v0 = g_10000000;  // Global at 0x10000000                   // 0x001f0e60: lw $v0, 0($a0)
+    v0 = *(int32_t*)(a0);                                       // 0x001f0e60: lw $v0, 0($a0)
     v0 = v0 & 4;                                                // 0x001f0e64: andi $v0, $v0, 4
     /* nop */                                                   // 0x001f0e68: nop 
     /* nop */                                                   // 0x001f0e6c: nop 
@@ -23,9 +24,9 @@ label_0x1f0e60:
     /* nop */                                                   // 0x001f0e78: nop 
     v0 = 0x1000 << 16;                                          // 0x001f0e7c: lui $v0, 0x1000
     a0 = 4;                                                     // 0x001f0e80: addiu $a0, $zero, 4
-    v0 = v0 | 0xf000;                                           // 0x001f0e84: ori $v0, $v0, 0xf000
+    v0 = 0x1000f000;  // v0 | 0xf000                            // 0x001f0e84: ori $v0, $v0, 0xf000
     v1 = 0x8007 << 16;                                          // 0x001f0e88: lui $v1, 0x8007
-    g_10000000 = a0;  // Global at 0x10000000                   // 0x001f0e8c: sw $a0, 0($v0)
+    g_1000f000 = a0;  // Global at 0x1000f000                   // 0x001f0e8c: sw $a0, 0($v0)
     v0 = g_80074760;  // Global at 0x80074760                   // 0x001f0e90: lw $v0, 0x4760($v1)
     /* call function at address in v0 */                        // 0x001f0e94: jalr $v0
     /* nop */                                                   // 0x001f0e98: nop 
@@ -55,6 +56,7 @@ label_0x1f0e60:
     v1 = g_80074758;  // Global at 0x80074758                   // 0x001f0ef8: lw $v1, 0x4758($v0)
     /* call function at address in v1 */                        // 0x001f0efc: jalr $v1
     /* nop */                                                   // 0x001f0f00: nop 
+    ra = *(int64_t*)(sp);                                       // 0x001f0f04: ld $ra, 0($sp)
     return;                                                     // 0x001f0f08: jr $ra
     sp = sp + 0x10;                                             // 0x001f0f0c: addiu $sp, $sp, 0x10
 }

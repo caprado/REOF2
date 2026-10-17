@@ -6,15 +6,14 @@ void func_001d0050() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_1e;
-    
     sp = sp + -0x20;                                            // 0x001d0050: addiu $sp, $sp, -0x20
     a1 = 2;                                                     // 0x001d0054: addiu $a1, $zero, 2
-    local_1e = a0;                                              // 0x001d005c: sh $a0, 0x1e($sp)
-    func_001d0000();  // 1d0000                                // 0x001d0060: jal 0x1d0000
+    *(uint64_t*)(sp) = ra;                                      // 0x001d0058: sd $ra, 0($sp)
+    *(uint16_t*)((sp) + 0x1e) = a0;                             // 0x001d005c: sh $a0, 0x1e($sp)
+    func_001d0000();  // 1d0000                                 // 0x001d0060: jal 0x1d0000
     a0 = sp + 0x1e;                                             // 0x001d0064: addiu $a0, $sp, 0x1e
-    v0 = local_1e;                                              // 0x001d0068: lhu $v0, 0x1e($sp)
+    v0 = *(uint16_t*)((sp) + 0x1e);                             // 0x001d0068: lhu $v0, 0x1e($sp)
+    ra = *(int64_t*)(sp);                                       // 0x001d006c: ld $ra, 0($sp)
     return;                                                     // 0x001d0070: jr $ra
     sp = sp + 0x20;                                             // 0x001d0074: addiu $sp, $sp, 0x20
 }

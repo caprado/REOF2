@@ -11,9 +11,10 @@ void func_00103020() {
     if (v0 != v1) goto label_0x103040;                          // 0x00103028: bne $v0, $v1, 0x103040
     v0 = 0xfff << 16;                                           // 0x0010302c: lui $v0, 0xfff
     v1 = 0x8000 << 16;                                          // 0x00103030: lui $v1, 0x8000
-    v0 = v0 | 0xffff;                                           // 0x00103034: ori $v0, $v0, 0xffff
+    v0 = 0x0fffffff;  // v0 | 0xffff                            // 0x00103034: ori $v0, $v0, 0xffff
     a0 = a0 & v0;                                               // 0x00103038: and $a0, $a0, $v0
     a0 = a0 | v1;                                               // 0x0010303c: or $a0, $a0, $v1
 label_0x103040:
     return;                                                     // 0x00103040: jr $ra
+    v0 = a0;                                                    // 0x00103044: move $v0, $a0
 }

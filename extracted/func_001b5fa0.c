@@ -90,5 +90,4 @@ label_0x1b60b8:
     v0 = -1;                                                    // 0x001b60b8: addiu $v0, $zero, -1
 label_0x1b60bc:
     return;                                                     // 0x001b60bc: jr $ra
-    /* nop */                                                   // 0x001b60c0: nop 
 }

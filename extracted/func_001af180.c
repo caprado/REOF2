@@ -8,5 +8,4 @@ void func_001af180() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     return;                                                     // 0x001af180: jr $ra
-    /* nop */                                                   // 0x001af184: nop 
 }

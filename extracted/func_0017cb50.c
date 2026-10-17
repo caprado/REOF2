@@ -8,5 +8,5 @@ void func_0017cb50() {
     
     v0 = 0x23 << 16;                                            // 0x0017cb50: lui $v0, 0x23
     return;                                                     // 0x0017cb54: jr $ra
-    v0 = &str_00229c10;  // "E201194: sfx_InitHn: work size is short." // 0x0017cb58: addiu $v0, $v0, -0x63f0
+    v0 = 0x00229c10;  // v0 + -0x63f0                           // 0x0017cb58: addiu $v0, $v0, -0x63f0
 }

@@ -6,10 +6,12 @@ void func_00106b60() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_4;
-    
     sp = sp + -0x90;                                            // 0x00106b60: addiu $sp, $sp, -0x90
+    *(uint64_t*)((sp) + 0x70) = s0;                             // 0x00106b64: sd $s0, 0x70($sp)
+    s0 = a0;                                                    // 0x00106b68: move $s0, $a0
+    *(uint64_t*)((sp) + 0x78) = s1;                             // 0x00106b6c: sd $s1, 0x78($sp)
+    *(uint64_t*)((sp) + 0x80) = s2;                             // 0x00106b70: sd $s2, 0x80($sp)
+    *(uint64_t*)((sp) + 0x88) = ra;                             // 0x00106b74: sd $ra, 0x88($sp)
     v1 = *(uint16_t*)((s0) + 0xc);                              // 0x00106b78: lhu $v1, 0xc($s0)
     v0 = v1 & 2;                                                // 0x00106b7c: andi $v0, $v1, 2
     if (v0 == 0) goto label_0x106ba0;                           // 0x00106b80: beqz $v0, 0x106ba0
@@ -25,12 +27,14 @@ label_0x106ba0:
     if (a1 < 0) goto label_0x106bc8;                            // 0x00106ba4: bltz $a1, 0x106bc8
     v0 = v1 | 0x800;                                            // 0x00106ba8: ori $v0, $v1, 0x800
     a0 = *(int32_t*)((s0) + 0x54);                              // 0x00106bac: lw $a0, 0x54($s0)
-    func_001061f8();  // 1061f8                                // 0x00106bb0: jal 0x1061f8
+    func_001061f8();  // 1061f8                                 // 0x00106bb0: jal 0x1061f8
+    a2 = sp;                                                    // 0x00106bb4: move $a2, $sp
     if (v0 >= 0) goto label_0x106bd8;                           // 0x00106bb8: bgez $v0, 0x106bd8
-    v0 = local_4;                                               // 0x00106bbc: lw $v0, 4($sp)
+    v0 = *(int32_t*)((sp) + 4);                                 // 0x00106bbc: lw $v0, 4($sp)
     v1 = *(uint16_t*)((s0) + 0xc);                              // 0x00106bc0: lhu $v1, 0xc($s0)
     v0 = v1 | 0x800;                                            // 0x00106bc4: ori $v0, $v1, 0x800
 label_0x106bc8:
+    s2 = 0;                                                     // 0x00106bc8: move $s2, $zero
     *(uint16_t*)((s0) + 0xc) = v0;                              // 0x00106bcc: sh $v0, 0xc($s0)
     goto label_0x106c1c;                                        // 0x00106bd0: b 0x106c1c
     s1 = 0x400;                                                 // 0x00106bd4: addiu $s1, $zero, 0x400
@@ -43,7 +47,7 @@ label_0x106bd8:
     s2 = ((unsigned)v1 < (unsigned)1) ? 1 : 0;                  // 0x00106bec: sltiu $s2, $v1, 1
     v0 = 0x11 << 16;                                            // 0x00106bf0: lui $v0, 0x11
     v1 = *(int32_t*)((s0) + 0x28);                              // 0x00106bf4: lw $v1, 0x28($s0)
-    v0 = v0 + -0x5900;                                          // 0x00106bf8: addiu $v0, $v0, -0x5900
+    v0 = 0x0010a700;  // v0 + -0x5900                           // 0x00106bf8: addiu $v0, $v0, -0x5900
     if (v1 != v0) goto label_0x106c14;                          // 0x00106bfc: bne $v1, $v0, 0x106c14
     v0 = *(uint16_t*)((s0) + 0xc);                              // 0x00106c00: lhu $v0, 0xc($s0)
     *(uint32_t*)((s0) + 0x4c) = s1;                             // 0x00106c04: sw $s1, 0x4c($s0)
@@ -57,8 +61,9 @@ label_0x106c18:
     *(uint16_t*)((s0) + 0xc) = v0;                              // 0x00106c18: sh $v0, 0xc($s0)
 label_0x106c1c:
     a0 = *(int32_t*)((s0) + 0x54);                              // 0x00106c1c: lw $a0, 0x54($s0)
-    func_001071e0();  // 1071e0                                // 0x00106c20: jal 0x1071e0
+    func_001071e0();  // 1071e0                                 // 0x00106c20: jal 0x1071e0
     a1 = 0x400;                                                 // 0x00106c24: addiu $a1, $zero, 0x400
+    a1 = v0;                                                    // 0x00106c28: move $a1, $v0
     if (a1 != 0) goto label_0x106c58;                           // 0x00106c2c: bnez $a1, 0x106c58
     v0 = *(uint16_t*)((s0) + 0xc);                              // 0x00106c30: lhu $v0, 0xc($s0)
     a0 = s0 + 0x43;                                             // 0x00106c34: addiu $a0, $s0, 0x43
@@ -73,7 +78,7 @@ label_0x106c1c:
 label_0x106c58:
     v1 = 0x10 << 16;                                            // 0x00106c58: lui $v1, 0x10
     a0 = *(int32_t*)((s0) + 0x54);                              // 0x00106c5c: lw $a0, 0x54($s0)
-    v1 = v1 + 0x54d8;                                           // 0x00106c60: addiu $v1, $v1, 0x54d8
+    v1 = 0x001054d8;  // v1 + 0x54d8                            // 0x00106c60: addiu $v1, $v1, 0x54d8
     v0 = v0 | 0x80;                                             // 0x00106c64: ori $v0, $v0, 0x80
     *(uint32_t*)((s0) + 0x10) = a1;                             // 0x00106c68: sw $a1, 0x10($s0)
     *(uint32_t*)((a0) + 0x3c) = v1;                             // 0x00106c6c: sw $v1, 0x3c($a0)
@@ -81,13 +86,19 @@ label_0x106c58:
     *(uint32_t*)((s0) + 0x14) = s1;                             // 0x00106c74: sw $s1, 0x14($s0)
     if (s2 == 0) goto label_0x106c9c;                           // 0x00106c78: beqz $s2, 0x106c9c
     *(uint32_t*)(s0) = a1;                                      // 0x00106c7c: sw $a1, 0($s0)
-    func_00114a90();  // 114a90                                // 0x00106c80: jal 0x114a90
+    func_00114a90();  // 114a90                                 // 0x00106c80: jal 0x114a90
     a0 = *(int16_t*)((s0) + 0xe);                               // 0x00106c84: lh $a0, 0xe($s0)
-    /* beqzl $v0, 0x106ca0 */                                   // 0x00106c88: beqzl $v0, 0x106ca0
+    if (v0 == 0) { s0 = *(int64_t*)((sp) + 0x70); goto label_0x106ca0; }  // 0x00106c88: beqzl $v0, 0x106ca0
+    /* (delay slot executed only when the branch above is taken) */  // 0x00106c8c: ld $s0, 0x70($sp)
     v0 = *(uint16_t*)((s0) + 0xc);                              // 0x00106c90: lhu $v0, 0xc($s0)
     v0 = v0 | 1;                                                // 0x00106c94: ori $v0, $v0, 1
     *(uint16_t*)((s0) + 0xc) = v0;                              // 0x00106c98: sh $v0, 0xc($s0)
 label_0x106c9c:
+    s0 = *(int64_t*)((sp) + 0x70);                              // 0x00106c9c: ld $s0, 0x70($sp)
+label_0x106ca0:
+    s1 = *(int64_t*)((sp) + 0x78);                              // 0x00106ca0: ld $s1, 0x78($sp)
+    s2 = *(int64_t*)((sp) + 0x80);                              // 0x00106ca4: ld $s2, 0x80($sp)
+    ra = *(int64_t*)((sp) + 0x88);                              // 0x00106ca8: ld $ra, 0x88($sp)
     return;                                                     // 0x00106cac: jr $ra
     sp = sp + 0x90;                                             // 0x00106cb0: addiu $sp, $sp, 0x90
 }

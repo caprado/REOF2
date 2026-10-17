@@ -7,7 +7,7 @@ void func_0015b420() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v0 = 0x25 << 16;                                            // 0x0015b420: lui $v0, 0x25
-    v0 = v0 + 0x63f0;                                           // 0x0015b424: addiu $v0, $v0, 0x63f0
+    v0 = 0x002563f0;  // v0 + 0x63f0                            // 0x0015b424: addiu $v0, $v0, 0x63f0
     a2 = g_00256444;  // Global at 0x00256444                   // 0x0015b428: lw $a2, 0x54($v0)
     if (a2 <= 0) goto label_0x15b464;                           // 0x0015b42c: blez $a2, 0x15b464
     v1 = g_00256448;  // Global at 0x00256448                   // 0x0015b430: lw $v1, 0x58($v0)
@@ -19,7 +19,7 @@ label_0x15b440:
     if (v0 != a3) goto label_0x15b454;                          // 0x0015b444: bne $v0, $a3, 0x15b454
     a2 = a2 + -1;                                               // 0x0015b448: addiu $a2, $a2, -1
     v0 = v1 + a0;                                               // 0x0015b44c: addu $v0, $v1, $a0
-    g_002563f0 = a1;  // Global at 0x002563f0                   // 0x0015b450: sw $a1, 0($v0)
+    *(uint32_t*)(v0) = a1;                                      // 0x0015b450: sw $a1, 0($v0)
 label_0x15b454:
     /* nop */                                                   // 0x0015b454: nop 
     /* nop */                                                   // 0x0015b458: nop 
@@ -27,5 +27,4 @@ label_0x15b454:
     v1 = v1 + 0x3e0;                                            // 0x0015b460: addiu $v1, $v1, 0x3e0
 label_0x15b464:
     return;                                                     // 0x0015b464: jr $ra
-    /* nop */                                                   // 0x0015b468: nop 
 }

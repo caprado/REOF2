@@ -7,5 +7,5 @@ void func_001a1990() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     return;                                                     // 0x001a1990: jr $ra
-    v0 = *(uint8_t*)((gp) + -0x643c);                           // 0x001a1994: lbu $v0, -0x643c($gp)
+    v0 = g_0024acb4;  // Global at 0x0024acb4 (gp-0x643c)       // 0x001a1994: lbu $v0, -0x643c($gp)
 }

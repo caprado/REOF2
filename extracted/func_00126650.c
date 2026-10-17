@@ -6,18 +6,25 @@ void func_00126650() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0;
-    
     sp = sp + -0x40;                                            // 0x00126650: addiu $sp, $sp, -0x40
+    *(uint64_t*)((sp) + 0x20) = s2;                             // 0x00126654: sd $s2, 0x20($sp)
+    s2 = a2;                                                    // 0x00126658: move $s2, $a2
+    *(uint64_t*)((sp) + 0x28) = s3;                             // 0x0012665c: sd $s3, 0x28($sp)
+    s3 = a3;                                                    // 0x00126660: move $s3, $a3
+    a2 = sp;                                                    // 0x00126664: move $a2, $sp
     a3 = sp + 1;                                                // 0x00126668: addiu $a3, $sp, 1
-    func_001265d8();  // 1265d8                                // 0x0012667c: jal 0x1265d8
+    *(uint64_t*)((sp) + 0x10) = s0;                             // 0x0012666c: sd $s0, 0x10($sp)
+    s0 = a0;                                                    // 0x00126670: move $s0, $a0
+    *(uint64_t*)((sp) + 0x18) = s1;                             // 0x00126674: sd $s1, 0x18($sp)
+    *(uint64_t*)((sp) + 0x30) = ra;                             // 0x00126678: sd $ra, 0x30($sp)
+    func_001265d8();  // 1265d8                                 // 0x0012667c: jal 0x1265d8
+    s1 = a1;                                                    // 0x00126680: move $s1, $a1
     if (v0 != 0) goto label_0x126768;                           // 0x00126684: bnez $v0, 0x126768
     v0 = -1;                                                    // 0x00126688: addiu $v0, $zero, -1
-    v0 = local_0;                                               // 0x0012668c: lbu $v0, 0($sp)
+    v0 = *(uint8_t*)(sp);                                       // 0x0012668c: lbu $v0, 0($sp)
     v0 = ((unsigned)v0 < (unsigned)4) ? 1 : 0;                  // 0x00126690: sltiu $v0, $v0, 4
-    /* bnezl $v0, 0x126758 */                                   // 0x00126694: bnezl $v0, 0x126758
-    *(uint16_t*)((s3) + 2) = 0;                                 // 0x00126698: sh $zero, 2($s3)
+    if (v0 != 0) { *(uint16_t*)((s3) + 2) = 0; goto label_0x126758; }  // 0x00126694: bnezl $v0, 0x126758
+    /* (delay slot executed only when the branch above is taken) */  // 0x00126698: sh $zero, 2($s3)
     v1 = (s1 < 0x20) ? 1 : 0;                                   // 0x0012669c: slti $v1, $s1, 0x20
     if (v1 != 0) goto label_0x126768;                           // 0x001266a0: bnez $v1, 0x126768
     v0 = -1;                                                    // 0x001266a4: addiu $v0, $zero, -1
@@ -65,11 +72,18 @@ void func_00126650() {
     v1 = v1 | v0;                                               // 0x0012674c: or $v1, $v1, $v0
     goto label_0x126764;                                        // 0x00126750: b 0x126764
     *(uint16_t*)((s3) + 2) = v1;                                // 0x00126754: sh $v1, 2($s3)
+label_0x126758:
     *(uint16_t*)((s2) + 2) = 0;                                 // 0x00126758: sh $zero, 2($s2)
     *(uint16_t*)(s3) = 0;                                       // 0x0012675c: sh $zero, 0($s3)
     *(uint16_t*)(s2) = 0;                                       // 0x00126760: sh $zero, 0($s2)
 label_0x126764:
+    v0 = 0;                                                     // 0x00126764: move $v0, $zero
 label_0x126768:
+    s0 = *(int64_t*)((sp) + 0x10);                              // 0x00126768: ld $s0, 0x10($sp)
+    s1 = *(int64_t*)((sp) + 0x18);                              // 0x0012676c: ld $s1, 0x18($sp)
+    s2 = *(int64_t*)((sp) + 0x20);                              // 0x00126770: ld $s2, 0x20($sp)
+    s3 = *(int64_t*)((sp) + 0x28);                              // 0x00126774: ld $s3, 0x28($sp)
+    ra = *(int64_t*)((sp) + 0x30);                              // 0x00126778: ld $ra, 0x30($sp)
     return;                                                     // 0x0012677c: jr $ra
     sp = sp + 0x40;                                             // 0x00126780: addiu $sp, $sp, 0x40
 }

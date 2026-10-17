@@ -7,15 +7,26 @@ void func_0015d488() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x0015d488: addiu $sp, $sp, -0x20
-    func_0015fc80();  // 15fc80                                // 0x0015d49c: jal 0x15fc80
+    *(uint64_t*)(sp) = s0;                                      // 0x0015d48c: sd $s0, 0($sp)
+    s0 = a0;                                                    // 0x0015d490: move $s0, $a0
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x0015d494: sd $s1, 8($sp)
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x0015d498: sd $ra, 0x10($sp)
+    func_0015fc80();  // 15fc80                                 // 0x0015d49c: jal 0x15fc80
+    s1 = a1;                                                    // 0x0015d4a0: move $s1, $a1
     a0 = 0x22 << 16;                                            // 0x0015d4a4: lui $a0, 0x22
     if (v0 != 0) goto label_0x15d4c8;                           // 0x0015d4a8: bnez $v0, 0x15d4c8
-    a0 = &str_00227470;  // "E2010801: mwPlyGetFrmSync: handle is invalid." // 0x0015d4ac: addiu $a0, $a0, 0x7470
-    return func_001634a8();  // Tail call                        // 0x0015d4bc: j 0x163410
+    a0 = 0x00227470;  // a0 + 0x7470                            // 0x0015d4ac: addiu $a0, $a0, 0x7470
+    s0 = *(int64_t*)(sp);                                       // 0x0015d4b0: ld $s0, 0($sp)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x0015d4b4: ld $s1, 8($sp)
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x0015d4b8: ld $ra, 0x10($sp)
+    return func_00163410();  // Tail call                       // 0x0015d4bc: j 0x163410
     sp = sp + 0x20;                                             // 0x0015d4c0: addiu $sp, $sp, 0x20
     /* nop */                                                   // 0x0015d4c4: nop 
 label_0x15d4c8:
     *(uint32_t*)((s0) + 0x54) = s1;                             // 0x0015d4c8: sw $s1, 0x54($s0)
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x0015d4cc: ld $ra, 0x10($sp)
+    s0 = *(int64_t*)(sp);                                       // 0x0015d4d0: ld $s0, 0($sp)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x0015d4d4: ld $s1, 8($sp)
     return;                                                     // 0x0015d4d8: jr $ra
     sp = sp + 0x20;                                             // 0x0015d4dc: addiu $sp, $sp, 0x20
 }

@@ -22,24 +22,29 @@ label_0x10e6dc:
     a3 = sp + 0x134;                                            // 0x0010e6e4: addiu $a3, $sp, 0x134
     v0 = (a1 < 0xa) ? 1 : 0;                                    // 0x0010e6e8: slti $v0, $a1, 0xa
     if (v0 != 0) goto label_0x10e770;                           // 0x0010e6ec: bnez $v0, 0x10e770
+    t1 = a3;                                                    // 0x0010e6f0: move $t1, $a3
     t0 = 0xa;                                                   // 0x0010e6f4: addiu $t0, $zero, 0xa
-    /* divide: a1 / t0 -> hi:lo */                              // 0x0010e6f8: div $zero, $a1, $t0
+    lo = a1 / t0; hi = a1 % t0;                                 // 0x0010e6f8: div $zero, $a1, $t0
     /* nop */                                                   // 0x0010e6fc: nop 
+label_0x10e700:
     a3 = a3 + -1;                                               // 0x0010e700: addiu $a3, $a3, -1
-    /* beqzl $t0, 0x10e70c */                                   // 0x0010e704: beqzl $t0, 0x10e70c
-    /* break (trap) */                                          // 0x0010e708: break 0, 7
-    /* mflo $v1 */                                              // 0x0010e70c
-    /* mfhi $v0 */                                              // 0x0010e710
+    if (t0 == 0) { /* break (trap) */ goto label_0x10e70c; }    // 0x0010e704: beqzl $t0, 0x10e70c
+    /* (delay slot executed only when the branch above is taken) */  // 0x0010e708: break 0, 7
+label_0x10e70c:
+    v1 = lo;                                                    // 0x0010e70c: mflo $v1
+    v0 = hi;                                                    // 0x0010e710: mfhi $v0
+    a1 = v1;                                                    // 0x0010e714: move $a1, $v1
     v0 = v0 + 0x30;                                             // 0x0010e718: addiu $v0, $v0, 0x30
     v1 = (a1 < 0xa) ? 1 : 0;                                    // 0x0010e71c: slti $v1, $a1, 0xa
     *(uint8_t*)(a3) = v0;                                       // 0x0010e720: sb $v0, 0($a3)
-    /* beqzl $v1, 0x10e700 */                                   // 0x0010e724: beqzl $v1, 0x10e700
-    /* divide: a1 / t0 -> hi:lo */                              // 0x0010e728: div $zero, $a1, $t0
+    if (v1 == 0) { lo = a1 / t0; hi = a1 % t0; goto label_0x10e700; }  // 0x0010e724: beqzl $v1, 0x10e700
+    /* (delay slot executed only when the branch above is taken) */  // 0x0010e728: div $zero, $a1, $t0
     a3 = a3 + -1;                                               // 0x0010e72c: addiu $a3, $a3, -1
     v0 = a1 + 0x30;                                             // 0x0010e730: addiu $v0, $a1, 0x30
     v1 = ((unsigned)a3 < (unsigned)t1) ? 1 : 0;                 // 0x0010e734: sltu $v1, $a3, $t1
     if (v1 == 0) goto label_0x10e788;                           // 0x0010e738: beqz $v1, 0x10e788
     *(uint8_t*)(a3) = v0;                                       // 0x0010e73c: sb $v0, 0($a3)
+    a1 = t1;                                                    // 0x0010e740: move $a1, $t1
     /* nop */                                                   // 0x0010e744: nop 
 label_0x10e748:
     v0 = *(uint8_t*)(a3);                                       // 0x0010e748: lbu $v0, 0($a3)

@@ -6,6 +6,8 @@ void func_00148f98() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    t1 = a1;                                                    // 0x00148f98: move $t1, $a1
+    t0 = a2;                                                    // 0x00148f9c: move $t0, $a2
     v1 = *(int32_t*)((t1) + 0x10);                              // 0x00148fa0: lw $v1, 0x10($t1)
     a1 = *(int32_t*)((t1) + 0x14);                              // 0x00148fa4: lw $a1, 0x14($t1)
     v0 = (v1 < 0) ? 1 : 0;                                      // 0x00148fa8: slti $v0, $v1, 0
@@ -19,11 +21,14 @@ void func_00148f98() {
     a1 = a1 >> 4;                                               // 0x00148fc8: sra $a1, $a1, 4
     if (v1 <= 0) goto label_0x14a504;                           // 0x00148fcc: blez $v1, 0x14a504
     t3 = *(int32_t*)((t1) + 4);                                 // 0x00148fd0: lw $t3, 4($t1)
+    t4 = v1;                                                    // 0x00148fd4: move $t4, $v1
     t5 = a1 << 0xa;                                             // 0x00148fd8: sll $t5, $a1, 0xa
     /* nop */                                                   // 0x00148fdc: nop 
 label_0x148fe0:
+    a2 = t3;                                                    // 0x00148fe0: move $a2, $t3
     if (a1 <= 0) goto label_0x14a4f8;                           // 0x00148fe4: blez $a1, 0x14a4f8
     a3 = a3 + t5;                                               // 0x00148fe8: addu $a3, $a3, $t5
+    t2 = a1;                                                    // 0x00148fec: move $t2, $a1
 label_0x148ff0:
     v0 = *(uint8_t*)(a3);                                       // 0x00148ff0: lbu $v0, 0($a3)
     t2 = t2 + -1;                                               // 0x00148ff4: addiu $t2, $t2, -1
@@ -1377,5 +1382,4 @@ label_0x14a4f8:
     t3 = t3 + 0x40;                                             // 0x0014a500: addiu $t3, $t3, 0x40
 label_0x14a504:
     return;                                                     // 0x0014a504: jr $ra
-    /* nop */                                                   // 0x0014a508: nop 
 }

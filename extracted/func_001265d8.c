@@ -7,6 +7,7 @@ void func_001265d8() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     a1 = (a1 < 0x14) ? 1 : 0;                                   // 0x001265d8: slti $a1, $a1, 0x14
+    t0 = a0;                                                    // 0x001265dc: move $t0, $a0
     if (a1 != 0) goto label_0x126648;                           // 0x001265e0: bnez $a1, 0x126648
     v0 = -1;                                                    // 0x001265e4: addiu $v0, $zero, -1
     v1 = *(uint16_t*)(t0);                                      // 0x001265e8: lhu $v1, 0($t0)
@@ -29,10 +30,10 @@ void func_001265d8() {
     if (a0 != 0) goto label_0x126648;                           // 0x0012662c: bnez $a0, 0x126648
     v0 = -1;                                                    // 0x00126630: addiu $v0, $zero, -1
     a0 = *(uint8_t*)((t0) + 0x12);                              // 0x00126634: lbu $a0, 0x12($t0)
+    v0 = 0;                                                     // 0x00126638: move $v0, $zero
     *(uint8_t*)(a2) = a0;                                       // 0x0012663c: sb $a0, 0($a2)
     v1 = *(uint8_t*)((t0) + 0x13);                              // 0x00126640: lbu $v1, 0x13($t0)
     *(uint8_t*)(a3) = v1;                                       // 0x00126644: sb $v1, 0($a3)
 label_0x126648:
     return;                                                     // 0x00126648: jr $ra
-    /* nop */                                                   // 0x0012664c: nop 
 }

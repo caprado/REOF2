@@ -7,20 +7,26 @@ void func_001d3540() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x001d3540: addiu $sp, $sp, -0x20
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001d3544: sd $ra, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x001d3548: sq $s0, 0($sp)
     v1 = *(int32_t*)(a0);                                       // 0x001d354c: lw $v1, 0($a0)
     if (v1 == 0) goto label_0x1d3588;                           // 0x001d3550: beqz $v1, 0x1d3588
+    s0 = a0;                                                    // 0x001d3554: move $s0, $a0
     v1 = *(int16_t*)((s0) + 0xe);                               // 0x001d3558: lh $v1, 0xe($s0)
     v1 = v1 + -1;                                               // 0x001d355c: addiu $v1, $v1, -1
     *(uint16_t*)((s0) + 0xe) = v1;                              // 0x001d3560: sh $v1, 0xe($s0)
     v1 = *(int16_t*)((s0) + 0xe);                               // 0x001d3564: lh $v1, 0xe($s0)
     if (v1 > 0) goto label_0x1d3588;                            // 0x001d3568: bgtz $v1, 0x1d3588
     /* nop */                                                   // 0x001d356c: nop 
-    func_001d34a0();  // 1d34a0                                // 0x001d3570: jal 0x1d34a0
+    func_001d34a0();  // 1d34a0                                 // 0x001d3570: jal 0x1d34a0
     a0 = *(int32_t*)(s0);                                       // 0x001d3574: lw $a0, 0($s0)
-    func_00107c70();  // 107c70                                // 0x001d3580: jal 0x107c70
+    a0 = s0;                                                    // 0x001d3578: move $a0, $s0
+    a1 = 0;                                                     // 0x001d357c: move $a1, $zero
+    func_00107c70();  // 107c70                                 // 0x001d3580: jal 0x107c70
     a2 = 0x10;                                                  // 0x001d3584: addiu $a2, $zero, 0x10
 label_0x1d3588:
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001d358c: xori.b $w0, $w0, 0xb0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001d3588: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001d358c: lq $s0, 0($sp)
     return;                                                     // 0x001d3590: jr $ra
     sp = sp + 0x20;                                             // 0x001d3594: addiu $sp, $sp, 0x20
 }

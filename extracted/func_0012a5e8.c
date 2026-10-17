@@ -8,15 +8,18 @@ void func_0012a5e8() {
     
     sp = sp + -0x10;                                            // 0x0012a5e8: addiu $sp, $sp, -0x10
     if (a0 != 0) goto label_0x12a608;                           // 0x0012a5ec: bnez $a0, 0x12a608
+    *(uint64_t*)(sp) = ra;                                      // 0x0012a5f0: sd $ra, 0($sp)
     a0 = 0x22 << 16;                                            // 0x0012a5f4: lui $a0, 0x22
-    a0 = &str_00222cd8;  // "\nADXPS2 Ver.2.45 Build:Jul 28 2003 17:50:00\n" // 0x0012a5fc: addiu $a0, $a0, 0x2cd8
-    return func_00127de8();  // Tail call                        // 0x0012a600: j 0x127d90
+    ra = *(int64_t*)(sp);                                       // 0x0012a5f8: ld $ra, 0($sp)
+    a0 = 0x00222cd8;  // a0 + 0x2cd8                            // 0x0012a5fc: addiu $a0, $a0, 0x2cd8
+    return func_00127d90();  // Tail call                       // 0x0012a600: j 0x127d90
     sp = sp + 0x10;                                             // 0x0012a604: addiu $sp, $sp, 0x10
 label_0x12a608:
-    v0 = g_00222cd9;  // Global at 0x00222cd9                   // 0x0012a608: lb $v0, 1($a0)
+    v0 = *(int8_t*)((a0) + 1);                                  // 0x0012a608: lb $v0, 1($a0)
     if (v0 != 0) goto label_0x12a620;                           // 0x0012a60c: bnez $v0, 0x12a620
-    a0 = g_00222d6c;  // Global at 0x00222d6c                   // 0x0012a614: lw $a0, 0x94($a0)
-    return func_0013cbd0();  // Tail call                        // 0x0012a618: j 0x13cb90
+    ra = *(int64_t*)(sp);                                       // 0x0012a610: ld $ra, 0($sp)
+    a0 = *(int32_t*)((a0) + 0x94);                              // 0x0012a614: lw $a0, 0x94($a0)
+    return func_0013cb90();  // Tail call                       // 0x0012a618: j 0x13cb90
     sp = sp + 0x10;                                             // 0x0012a61c: addiu $sp, $sp, 0x10
 label_0x12a620:
     return;                                                     // 0x0012a620: jr $ra

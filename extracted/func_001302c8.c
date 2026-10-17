@@ -8,8 +8,8 @@ void func_001302c8() {
     
     v1 = *(int32_t*)((a0) + 8);                                 // 0x001302c8: lw $v1, 8($a0)
     if (v1 == 0) goto label_0x1302d8;                           // 0x001302cc: beqz $v1, 0x1302d8
+    v0 = 0;                                                     // 0x001302d0: move $v0, $zero
     v0 = *(int32_t*)((a0) + 0x54);                              // 0x001302d4: lw $v0, 0x54($a0)
 label_0x1302d8:
     return;                                                     // 0x001302d8: jr $ra
-    /* nop */                                                   // 0x001302dc: nop 
 }

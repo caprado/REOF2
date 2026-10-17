@@ -6,17 +6,20 @@ void func_00182168() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0;
-    
     sp = sp + -0x20;                                            // 0x00182168: addiu $sp, $sp, -0x20
-    func_00181a30();  // 181a30                                // 0x00182170: jal 0x181a30
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x0018216c: sd $ra, 0x10($sp)
+    func_00181a30();  // 181a30                                 // 0x00182170: jal 0x181a30
     /* nop */                                                   // 0x00182174: nop 
+    v1 = v0;                                                    // 0x00182178: move $v1, $v0
     if (v1 != 0) goto label_0x182198;                           // 0x0018217c: bnez $v1, 0x182198
-    local_0 = v0;                                               // 0x00182180: sw $v0, 0($sp)
-    func_00181d30();  // 181d30                                // 0x0018218c: jal 0x181d30
-    v0 = local_0;                                               // 0x00182194: lw $v0, 0($sp)
+    *(uint32_t*)(sp) = v0;                                      // 0x00182180: sw $v0, 0($sp)
+    a0 = 0;                                                     // 0x00182184: move $a0, $zero
+    a1 = 0;                                                     // 0x00182188: move $a1, $zero
+    func_00181d30();  // 181d30                                 // 0x0018218c: jal 0x181d30
+    a2 = sp;                                                    // 0x00182190: move $a2, $sp
+    v0 = *(int32_t*)(sp);                                       // 0x00182194: lw $v0, 0($sp)
 label_0x182198:
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00182198: ld $ra, 0x10($sp)
     return;                                                     // 0x0018219c: jr $ra
     sp = sp + 0x20;                                             // 0x001821a0: addiu $sp, $sp, 0x20
 }

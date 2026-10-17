@@ -8,5 +8,5 @@ void func_001ac000() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     return;                                                     // 0x001ac000: jr $ra
-    v0 = *(int32_t*)((gp) + -0x64d8);                           // 0x001ac004: lw $v0, -0x64d8($gp)
+    v0 = g_0024ac18;  // Global at 0x0024ac18 (gp-0x64d8)       // 0x001ac004: lw $v0, -0x64d8($gp)
 }

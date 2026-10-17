@@ -7,13 +7,22 @@ void func_001b8250() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001b8250: addiu $sp, $sp, -0x10
+    a3 = a0;                                                    // 0x001b8254: move $a3, $a0
     if (a3 != 0) goto label_0x1b8274;                           // 0x001b8258: bnez $a3, 0x1b8274
+    *(uint64_t*)(sp) = ra;                                      // 0x001b825c: sd $ra, 0($sp)
     a0 = 1;                                                     // 0x001b8260: addiu $a0, $zero, 1
-    func_001b8b20();  // 1b8b20                                // 0x001b8264: jal 0x1b8b20
+    func_001b8b20();  // 1b8b20                                 // 0x001b8264: jal 0x1b8b20
+    a2 = 0;                                                     // 0x001b8268: move $a2, $zero
     goto label_0x1b8290;                                        // 0x001b826c: b 0x1b8290
+    ra = *(int64_t*)(sp);                                       // 0x001b8270: ld $ra, 0($sp)
 label_0x1b8274:
     a0 = 1;                                                     // 0x001b8274: addiu $a0, $zero, 1
-    func_001b8b40();  // 1b8b40                                // 0x001b8284: jal 0x1b8b40
+    a2 = 0;                                                     // 0x001b8278: move $a2, $zero
+    t0 = a0;                                                    // 0x001b827c: move $t0, $a0
+    t1 = 0;                                                     // 0x001b8280: move $t1, $zero
+    func_001b8b40();  // 1b8b40                                 // 0x001b8284: jal 0x1b8b40
+    t2 = 0;                                                     // 0x001b8288: move $t2, $zero
+    ra = *(int64_t*)(sp);                                       // 0x001b828c: ld $ra, 0($sp)
 label_0x1b8290:
     return;                                                     // 0x001b8290: jr $ra
     sp = sp + 0x10;                                             // 0x001b8294: addiu $sp, $sp, 0x10

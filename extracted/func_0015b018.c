@@ -7,5 +7,4 @@ void func_0015b018() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     return;                                                     // 0x0015b018: jr $ra
-    /* nop */                                                   // 0x0015b01c: nop 
 }

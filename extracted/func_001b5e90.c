@@ -27,9 +27,9 @@ label_0x1b5ecc:
     if (at == 0) goto label_0x1b5ef0;                           // 0x001b5ecc: beqz $at, 0x1b5ef0
     v0 = 0xb0;                                                  // 0x001b5ed0: addiu $v0, $zero, 0xb0
     v0 = 0x22 << 16;                                            // 0x001b5ed4: lui $v0, 0x22
-    v0 = v0 + -0x3b91;                                          // 0x001b5ed8: addiu $v0, $v0, -0x3b91
+    v0 = 0x0021c46f;  // v0 + -0x3b91                           // 0x001b5ed8: addiu $v0, $v0, -0x3b91
     v0 = v0 + v1;                                               // 0x001b5edc: addu $v0, $v0, $v1
-    v0 = g_0021c46f;  // Global at 0x0021c46f                   // 0x001b5ee0: lbu $v0, 0($v0)
+    v0 = *(uint8_t*)(v0);                                       // 0x001b5ee0: lbu $v0, 0($v0)
     v0 = v0 + 0x7fff;                                           // 0x001b5ee4: addiu $v0, $v0, 0x7fff
     goto label_0x1b5f3c;                                        // 0x001b5ee8: b 0x1b5f3c
     v0 = v0 + 0x6e01;                                           // 0x001b5eec: addiu $v0, $v0, 0x6e01
@@ -51,12 +51,11 @@ label_0x1b5f14:
     v0 = 0 | 0xeea9;                                            // 0x001b5f20: ori $v0, $zero, 0xeea9
 label_0x1b5f24:
     v0 = 0x22 << 16;                                            // 0x001b5f24: lui $v0, 0x22
-    v0 = v0 + -0x3b86;                                          // 0x001b5f28: addiu $v0, $v0, -0x3b86
+    v0 = 0x0021c47a;  // v0 + -0x3b86                           // 0x001b5f28: addiu $v0, $v0, -0x3b86
     v0 = v0 + v1;                                               // 0x001b5f2c: addu $v0, $v0, $v1
-    v0 = g_0021c47a;  // Global at 0x0021c47a                   // 0x001b5f30: lbu $v0, 0($v0)
+    v0 = *(uint8_t*)(v0);                                       // 0x001b5f30: lbu $v0, 0($v0)
     v0 = v0 + 0x7fff;                                           // 0x001b5f34: addiu $v0, $v0, 0x7fff
     v0 = v0 + 0x6f01;                                           // 0x001b5f38: addiu $v0, $v0, 0x6f01
 label_0x1b5f3c:
     return;                                                     // 0x001b5f3c: jr $ra
-    /* nop */                                                   // 0x001b5f40: nop 
 }

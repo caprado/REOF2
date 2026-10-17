@@ -7,8 +7,11 @@ void func_001a3320() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001a3320: addiu $sp, $sp, -0x10
+    t0 = a1;                                                    // 0x001a3324: move $t0, $a1
+    *(uint64_t*)(sp) = ra;                                      // 0x001a3328: sd $ra, 0($sp)
     a1 = 5;                                                     // 0x001a332c: addiu $a1, $zero, 5
-    func_001a3230();  // 1a3230                                // 0x001a3330: jal 0x1a3230
+    func_001a3230();  // 1a3230                                 // 0x001a3330: jal 0x1a3230
+    a2 = 0;                                                     // 0x001a3334: move $a2, $zero
     if (v0 != 0) goto label_0x1a3348;                           // 0x001a3338: bnez $v0, 0x1a3348
     /* nop */                                                   // 0x001a333c: nop 
     goto label_0x1a338c;                                        // 0x001a3340: b 0x1a338c
@@ -23,6 +26,7 @@ label_0x1a3348:
 label_0x1a3360:
     v0 = v0 + 0xc;                                              // 0x001a3360: addiu $v0, $v0, 0xc
     goto label_0x1a3378;                                        // 0x001a3364: b 0x1a3378
+    a0 = 0;                                                     // 0x001a3368: move $a0, $zero
 label_0x1a336c:
     v1 = *(int32_t*)((v0) + 8);                                 // 0x001a336c: lw $v1, 8($v0)
     a0 = a0 + 1;                                                // 0x001a3370: addiu $a0, $a0, 1
@@ -34,6 +38,7 @@ label_0x1a3378:
     /* nop */                                                   // 0x001a3384: nop 
     v0 = *(int32_t*)(v0);                                       // 0x001a3388: lw $v0, 0($v0)
 label_0x1a338c:
+    ra = *(int64_t*)(sp);                                       // 0x001a338c: ld $ra, 0($sp)
     return;                                                     // 0x001a3390: jr $ra
     sp = sp + 0x10;                                             // 0x001a3394: addiu $sp, $sp, 0x10
 }

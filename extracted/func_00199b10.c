@@ -7,13 +7,12 @@ void func_00199b10() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v1 = 0x7000 << 16;                                          // 0x00199b10: lui $v1, 0x7000
-    v1 = v1 | 0x3fc0;                                           // 0x00199b14: ori $v1, $v1, 0x3fc0
-    VPU_VF4 = *(vec128_t*)((v1) + 0);  // Load 128-bit vector   // 0x00199b18: ldc2 $4, 0($v1)
-    VPU_VF5 = *(vec128_t*)((v1) + 0x10);  // Load 128-bit vector // 0x00199b1c: ldc2 $5, 0x10($v1)
-    VPU_VF6 = *(vec128_t*)((v1) + 0x30);  // Load 128-bit vector // 0x00199b20: ldc2 $6, 0x30($v1)
-    *(vec128_t*)((a0) + 0) = VPU_VF4;  // Store 128-bit vector  // 0x00199b24: sdc2 $4, 0($a0)
-    *(vec128_t*)((a0) + 0x10) = VPU_VF5;  // Store 128-bit vector // 0x00199b28: sdc2 $5, 0x10($a0)
-    *(vec128_t*)((a0) + 0x20) = VPU_VF6;  // Store 128-bit vector // 0x00199b2c: sdc2 $6, 0x20($a0)
+    v1 = 0x70003fc0;  // v1 | 0x3fc0                            // 0x00199b14: ori $v1, $v1, 0x3fc0
+    VPU_VF4 = *(vec128_t*)(v1);  // Load 128-bit vector         // 0x00199b18: lqc2 $vf4, 0($v1)
+    VPU_VF5 = *(vec128_t*)((v1) + 0x10);  // Load 128-bit vector  // 0x00199b1c: lqc2 $vf5, 0x10($v1)
+    VPU_VF6 = *(vec128_t*)((v1) + 0x30);  // Load 128-bit vector  // 0x00199b20: lqc2 $vf6, 0x30($v1)
+    *(vec128_t*)(a0) = VPU_VF4;  // Store 128-bit vector        // 0x00199b24: sqc2 $vf4, 0($a0)
+    *(vec128_t*)((a0) + 0x10) = VPU_VF5;  // Store 128-bit vector  // 0x00199b28: sqc2 $vf5, 0x10($a0)
+    *(vec128_t*)((a0) + 0x20) = VPU_VF6;  // Store 128-bit vector  // 0x00199b2c: sqc2 $vf6, 0x20($a0)
     return;                                                     // 0x00199b30: jr $ra
-    /* nop */                                                   // 0x00199b34: nop 
 }

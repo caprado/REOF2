@@ -7,13 +7,14 @@ void func_001af280() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    a2 = *(int32_t*)((gp) + -0x63b4);                           // 0x001af280: lw $a2, -0x63b4($gp)
+    a2 = g_0024ad3c;  // Global at 0x0024ad3c (gp-0x63b4)       // 0x001af280: lw $a2, -0x63b4($gp)
     a1 = 0x2b << 16;                                            // 0x001af284: lui $a1, 0x2b
+    a3 = 0;                                                     // 0x001af288: move $a3, $zero
     goto label_0x1af2a8;                                        // 0x001af28c: b 0x1af2a8
-    a1 = a1 + -0x5770;                                          // 0x001af290: addiu $a1, $a1, -0x5770
+    a1 = 0x002aa890;  // a1 + -0x5770                           // 0x001af290: addiu $a1, $a1, -0x5770
 label_0x1af294:
     v1 = a1 + v1;                                               // 0x001af294: addu $v1, $a1, $v1
-    v1 = g_002aa891;  // Global at 0x002aa891                   // 0x001af298: lw $v1, 0($v1)
+    v1 = *(int32_t*)(v1);                                       // 0x001af298: lw $v1, 0($v1)
     if (v1 == a0) goto label_0x1af2dc;                          // 0x001af29c: beq $v1, $a0, 0x1af2dc
     /* nop */                                                   // 0x001af2a0: nop 
     a3 = a3 + 1;                                                // 0x001af2a4: addiu $a3, $a3, 1
@@ -25,13 +26,12 @@ label_0x1af2a8:
     if (a2 == v1) goto label_0x1af2dc;                          // 0x001af2b8: beq $a2, $v1, 0x1af2dc
     v1 = 0x2b << 16;                                            // 0x001af2bc: lui $v1, 0x2b
     a1 = a2 << 2;                                               // 0x001af2c0: sll $a1, $a2, 2
-    v1 = v1 + -0x5770;                                          // 0x001af2c4: addiu $v1, $v1, -0x5770
+    v1 = 0x002aa890;  // v1 + -0x5770                           // 0x001af2c4: addiu $v1, $v1, -0x5770
     v1 = v1 + a1;                                               // 0x001af2c8: addu $v1, $v1, $a1
-    g_002aa890 = a0;  // Global at 0x002aa890                   // 0x001af2cc: sw $a0, 0($v1)
-    v1 = *(int32_t*)((gp) + -0x63b4);                           // 0x001af2d0: lw $v1, -0x63b4($gp)
+    *(uint32_t*)(v1) = a0;                                      // 0x001af2cc: sw $a0, 0($v1)
+    v1 = g_0024ad3c;  // Global at 0x0024ad3c (gp-0x63b4)       // 0x001af2d0: lw $v1, -0x63b4($gp)
     v1 = v1 + 1;                                                // 0x001af2d4: addiu $v1, $v1, 1
-    *(uint32_t*)((gp) + -0x63b4) = v1;                          // 0x001af2d8: sw $v1, -0x63b4($gp)
+    g_0024ad3c = v1;  // Global at 0x0024ad3c (gp-0x63b4)       // 0x001af2d8: sw $v1, -0x63b4($gp)
 label_0x1af2dc:
     return;                                                     // 0x001af2dc: jr $ra
-    /* nop */                                                   // 0x001af2e0: nop 
 }

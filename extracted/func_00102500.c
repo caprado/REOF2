@@ -7,6 +7,6 @@ void func_00102500() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     a0 = a0 & 0xffff;                                           // 0x00102500: andi $a0, $a0, 0xffff
+    VPU_VI31 = a0;                                              // 0x00102504: ctc2 $a0, $vi31
     return;                                                     // 0x00102508: jr $ra
-    /* nop */                                                   // 0x0010250c: nop 
 }

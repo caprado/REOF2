@@ -9,12 +9,18 @@ void func_001270b0() {
     sp = sp + -0x20;                                            // 0x001270b0: addiu $sp, $sp, -0x20
     t2 = t2 << 0x10;                                            // 0x001270b4: sll $t2, $t2, 0x10
     t3 = t3 << 0x10;                                            // 0x001270b8: sll $t3, $t3, 0x10
+    *(uint64_t*)(sp) = s0;                                      // 0x001270bc: sd $s0, 0($sp)
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x001270c0: sd $s1, 8($sp)
     t2 = t2 >> 0xc;                                             // 0x001270c4: sra $t2, $t2, 0xc
+    *(uint64_t*)((sp) + 0x10) = s2;                             // 0x001270c8: sd $s2, 0x10($sp)
     t3 = t3 >> 0xc;                                             // 0x001270cc: sra $t3, $t3, 0xc
-    /* move to FPU: $t2, $f2 */                                 // 0x001270dc: mtc1 $t2, $f2
-    /* FPU: cvt.s.w $f2, $f2 */                                 // 0x001270e0: cvt.s.w $f2, $f2
-    /* move to FPU: $t3, $f1 */                                 // 0x001270e4: mtc1 $t3, $f1
-    /* FPU: cvt.s.w $f1, $f1 */                                 // 0x001270e8: cvt.s.w $f1, $f1
+    t8 = a1;                                                    // 0x001270d0: move $t8, $a1
+    t6 = a3;                                                    // 0x001270d4: move $t6, $a3
+    t7 = t1;                                                    // 0x001270d8: move $t7, $t1
+    FPU_F2 = t2;  // move to FPU (bit copy)                     // 0x001270dc: mtc1 $t2, $f2
+    FPU_F2 = (float)(int32_t)FPU_F2;  // int -> float           // 0x001270e0: cvt.s.w $f2, $f2
+    FPU_F1 = t3;  // move to FPU (bit copy)                     // 0x001270e4: mtc1 $t3, $f1
+    FPU_F1 = (float)(int32_t)FPU_F1;  // int -> float           // 0x001270e8: cvt.s.w $f1, $f1
     v1 = *(int16_t*)(t6);                                       // 0x001270ec: lh $v1, 0($t6)
     a3 = *(int16_t*)((t6) + 2);                                 // 0x001270f0: lh $a3, 2($t6)
     v0 = (unsigned)t8 >> 0x1f;                                  // 0x001270f4: srl $v0, $t8, 0x1f
@@ -23,25 +29,29 @@ void func_001270b0() {
     a1 = *(int16_t*)((t7) + 2);                                 // 0x00127100: lh $a1, 2($t7)
     v1 = v1 << 0x10;                                            // 0x00127104: sll $v1, $v1, 0x10
     at = 0x3780 << 16;                                          // 0x00127108: lui $at, 0x3780
-    /* move to FPU: $at, $f0 */                                 // 0x0012710c: mtc1 $at, $f0
+    FPU_F0 = at;  // move to FPU (bit copy)                     // 0x0012710c: mtc1 $at, $f0
     a3 = a3 << 0x10;                                            // 0x00127110: sll $a3, $a3, 0x10
     t1 = t1 << 0x10;                                            // 0x00127114: sll $t1, $t1, 0x10
     a1 = a1 << 0x10;                                            // 0x00127118: sll $a1, $a1, 0x10
     v0 = v0 >> 1;                                               // 0x0012711c: sra $v0, $v0, 1
-    /* FPU: mul.s $f14, $f1, $f0 */                             // 0x00127120: mul.s $f14, $f1, $f0
-    /* move to FPU: $v1, $f9 */                                 // 0x00127124: mtc1 $v1, $f9
-    /* FPU: cvt.s.w $f9, $f9 */                                 // 0x00127128: cvt.s.w $f9, $f9
-    /* move to FPU: $a3, $f11 */                                // 0x00127130: mtc1 $a3, $f11
-    /* FPU: cvt.s.w $f11, $f11 */                               // 0x00127134: cvt.s.w $f11, $f11
-    /* move to FPU: $t1, $f8 */                                 // 0x0012713c: mtc1 $t1, $f8
-    /* FPU: cvt.s.w $f8, $f8 */                                 // 0x00127140: cvt.s.w $f8, $f8
-    /* move to FPU: $a1, $f10 */                                // 0x00127144: mtc1 $a1, $f10
-    /* FPU: cvt.s.w $f10, $f10 */                               // 0x00127148: cvt.s.w $f10, $f10
+    FPU_F14 = FPU_F1 * FPU_F0;                                  // 0x00127120: mul.s $f14, $f1, $f0
+    FPU_F9 = v1;  // move to FPU (bit copy)                     // 0x00127124: mtc1 $v1, $f9
+    FPU_F9 = (float)(int32_t)FPU_F9;  // int -> float           // 0x00127128: cvt.s.w $f9, $f9
+    t2 = a0;                                                    // 0x0012712c: move $t2, $a0
+    FPU_F11 = a3;  // move to FPU (bit copy)                    // 0x00127130: mtc1 $a3, $f11
+    FPU_F11 = (float)(int32_t)FPU_F11;  // int -> float         // 0x00127134: cvt.s.w $f11, $f11
+    t5 = 0;                                                     // 0x00127138: move $t5, $zero
+    FPU_F8 = t1;  // move to FPU (bit copy)                     // 0x0012713c: mtc1 $t1, $f8
+    FPU_F8 = (float)(int32_t)FPU_F8;  // int -> float           // 0x00127140: cvt.s.w $f8, $f8
+    FPU_F10 = a1;  // move to FPU (bit copy)                    // 0x00127144: mtc1 $a1, $f10
+    FPU_F10 = (float)(int32_t)FPU_F10;  // int -> float         // 0x00127148: cvt.s.w $f10, $f10
     if (v0 <= 0) goto label_0x1272f8;                           // 0x0012714c: blez $v0, 0x1272f8
-    /* FPU: mul.s $f12, $f2, $f0 */                             // 0x00127150: mul.s $f12, $f2, $f0
+    FPU_F12 = FPU_F2 * FPU_F0;                                  // 0x00127150: mul.s $f12, $f2, $f0
+    s0 = v0;                                                    // 0x00127154: move $s0, $v0
     t9 = -0x100;                                                // 0x00127158: addiu $t9, $zero, -0x100
     s2 = 0x22 << 16;                                            // 0x0012715c: lui $s2, 0x22
     s1 = 0x22 << 16;                                            // 0x00127160: lui $s1, 0x22
+    a3 = t2;                                                    // 0x00127164: move $a3, $t2
 label_0x127168:
     t2 = t2 + 0x12;                                             // 0x00127168: addiu $t2, $t2, 0x12
     v1 = *(uint16_t*)(a3);                                      // 0x0012716c: lhu $v1, 0($a3)
@@ -59,8 +69,8 @@ label_0x127168:
     a0 = *(uint8_t*)((t2) + 1);                                 // 0x0012719c: lbu $a0, 1($t2)
     v0 = v0 + 1;                                                // 0x001271a0: addiu $v0, $v0, 1
     v1 = v1 << 8;                                               // 0x001271a4: sll $v1, $v1, 8
-    /* move to FPU: $v0, $f15 */                                // 0x001271a8: mtc1 $v0, $f15
-    /* FPU: cvt.s.w $f15, $f15 */                               // 0x001271ac: cvt.s.w $f15, $f15
+    FPU_F15 = v0;  // move to FPU (bit copy)                    // 0x001271a8: mtc1 $v0, $f15
+    FPU_F15 = (float)(int32_t)FPU_F15;  // int -> float         // 0x001271ac: cvt.s.w $f15, $f15
     v1 = v1 & t9;                                               // 0x001271b0: and $v1, $v1, $t9
     a0 = a0 | v1;                                               // 0x001271b4: or $a0, $a0, $v1
     a0 = a0 << 0x10;                                            // 0x001271b8: sll $a0, $a0, 0x10
@@ -70,12 +80,12 @@ label_0x127168:
     v0 = t5 << 1;                                               // 0x001271c8: sll $v0, $t5, 1
     v0 = a0 & 0x1fff;                                           // 0x001271cc: andi $v0, $a0, 0x1fff
     at = 0x3f33 << 16;                                          // 0x001271d0: lui $at, 0x3f33
-    at = at | 0x3333;                                           // 0x001271d4: ori $at, $at, 0x3333
-    /* move to FPU: $at, $f16 */                                // 0x001271d8: mtc1 $at, $f16
+    at = 0x3f333333;  // at | 0x3333                            // 0x001271d4: ori $at, $at, 0x3333
+    FPU_F16 = at;  // move to FPU (bit copy)                    // 0x001271d8: mtc1 $at, $f16
     v0 = v0 + 1;                                                // 0x001271dc: addiu $v0, $v0, 1
     a3 = a3 + 2;                                                // 0x001271e0: addiu $a3, $a3, 2
-    /* move to FPU: $v0, $f13 */                                // 0x001271e4: mtc1 $v0, $f13
-    /* FPU: cvt.s.w $f13, $f13 */                               // 0x001271e8: cvt.s.w $f13, $f13
+    FPU_F13 = v0;  // move to FPU (bit copy)                    // 0x001271e4: mtc1 $v0, $f13
+    FPU_F13 = (float)(int32_t)FPU_F13;  // int -> float         // 0x001271e8: cvt.s.w $f13, $f13
     t2 = t2 + 2;                                                // 0x001271ec: addiu $t2, $t2, 2
     t4 = s2 + 0x2da8;                                           // 0x001271f0: addiu $t4, $s2, 0x2da8
     t3 = s1 + 0x31a8;                                           // 0x001271f4: addiu $t3, $s1, 0x31a8
@@ -86,54 +96,54 @@ label_0x127200:
     a3 = a3 + 1;                                                // 0x00127204: addiu $a3, $a3, 1
     v1 = *(uint8_t*)(t2);                                       // 0x00127208: lbu $v1, 0($t2)
     t2 = t2 + 1;                                                // 0x0012720c: addiu $t2, $t2, 1
-    /* FPU: mul.s $f1, $f14, $f11 */                            // 0x00127210: mul.s $f1, $f14, $f11
-    /* FPU: mov.s $f11, $f9 */                                  // 0x00127214: mov.s $f11, $f9
-    /* FPU: mul.s $f3, $f14, $f10 */                            // 0x00127218: mul.s $f3, $f14, $f10
-    /* FPU: mov.s $f10, $f8 */                                  // 0x0012721c: mov.s $f10, $f8
+    FPU_F1 = FPU_F14 * FPU_F11;                                 // 0x00127210: mul.s $f1, $f14, $f11
+    FPU_F11 = FPU_F9;                                           // 0x00127214: mov.s $f11, $f9
+    FPU_F3 = FPU_F14 * FPU_F10;                                 // 0x00127218: mul.s $f3, $f14, $f10
+    FPU_F10 = FPU_F8;                                           // 0x0012721c: mov.s $f10, $f8
     v0 = v0 << 2;                                               // 0x00127220: sll $v0, $v0, 2
     v1 = v1 << 2;                                               // 0x00127224: sll $v1, $v1, 2
-    /* FPU: mul.s $f2, $f12, $f9 */                             // 0x00127228: mul.s $f2, $f12, $f9
+    FPU_F2 = FPU_F12 * FPU_F9;                                  // 0x00127228: mul.s $f2, $f12, $f9
     a0 = v0 + t4;                                               // 0x0012722c: addu $a0, $v0, $t4
-    /* FPU: mul.s $f0, $f12, $f8 */                             // 0x00127230: mul.s $f0, $f12, $f8
+    FPU_F0 = FPU_F12 * FPU_F8;                                  // 0x00127230: mul.s $f0, $f12, $f8
     a1 = v1 + t4;                                               // 0x00127234: addu $a1, $v1, $t4
     FPU_F7 = *(float*)(a0);  // Load float                      // 0x00127238: lwc1 $f7, 0($a0)
-    /* FPU: mul.s $f6, $f14, $f11 */                            // 0x0012723c: mul.s $f6, $f14, $f11
+    FPU_F6 = FPU_F14 * FPU_F11;                                 // 0x0012723c: mul.s $f6, $f14, $f11
     FPU_F4 = *(float*)(a1);  // Load float                      // 0x00127240: lwc1 $f4, 0($a1)
-    /* FPU: mul.s $f5, $f14, $f10 */                            // 0x00127244: mul.s $f5, $f14, $f10
-    /* FPU: add.s $f2, $f2, $f1 */                              // 0x00127248: add.s $f2, $f2, $f1
+    FPU_F5 = FPU_F14 * FPU_F10;                                 // 0x00127244: mul.s $f5, $f14, $f10
+    FPU_F2 = FPU_F2 + FPU_F1;                                   // 0x00127248: add.s $f2, $f2, $f1
     v1 = v1 + t3;                                               // 0x0012724c: addu $v1, $v1, $t3
-    /* FPU: add.s $f0, $f0, $f3 */                              // 0x00127250: add.s $f0, $f0, $f3
+    FPU_F0 = FPU_F0 + FPU_F3;                                   // 0x00127250: add.s $f0, $f0, $f3
     v0 = v0 + t3;                                               // 0x00127254: addu $v0, $v0, $t3
-    /* FPU: mul.s $f3, $f7, $f15 */                             // 0x00127258: mul.s $f3, $f7, $f15
+    FPU_F3 = FPU_F7 * FPU_F15;                                  // 0x00127258: mul.s $f3, $f7, $f15
     FPU_F7 = *(float*)(v0);  // Load float                      // 0x0012725c: lwc1 $f7, 0($v0)
-    /* FPU: mul.s $f1, $f4, $f13 */                             // 0x00127260: mul.s $f1, $f4, $f13
+    FPU_F1 = FPU_F4 * FPU_F13;                                  // 0x00127260: mul.s $f1, $f4, $f13
     FPU_F4 = *(float*)(v1);  // Load float                      // 0x00127264: lwc1 $f4, 0($v1)
     t1 = t1 + -2;                                               // 0x00127268: addiu $t1, $t1, -2
-    /* FPU: mul.s $f4, $f4, $f13 */                             // 0x0012726c: mul.s $f4, $f4, $f13
-    /* FPU: add.s $f9, $f2, $f3 */                              // 0x00127270: add.s $f9, $f2, $f3
-    /* FPU: add.s $f8, $f0, $f1 */                              // 0x00127274: add.s $f8, $f0, $f1
-    /* FPU: mul.s $f3, $f7, $f15 */                             // 0x00127278: mul.s $f3, $f7, $f15
-    /* FPU: mul.s $f2, $f12, $f9 */                             // 0x0012727c: mul.s $f2, $f12, $f9
-    /* FPU: mov.s $f11, $f9 */                                  // 0x00127280: mov.s $f11, $f9
-    /* FPU: mul.s $f1, $f12, $f8 */                             // 0x00127284: mul.s $f1, $f12, $f8
-    /* FPU: mov.s $f10, $f8 */                                  // 0x00127288: mov.s $f10, $f8
-    /* FPU: add.s $f0, $f9, $f8 */                              // 0x0012728c: add.s $f0, $f9, $f8
-    /* FPU: add.s $f2, $f2, $f6 */                              // 0x00127290: add.s $f2, $f2, $f6
-    /* FPU: add.s $f1, $f1, $f5 */                              // 0x00127294: add.s $f1, $f1, $f5
-    /* FPU: mul.s $f0, $f0, $f16 */                             // 0x00127298: mul.s $f0, $f0, $f16
-    /* FPU: add.s $f9, $f2, $f3 */                              // 0x0012729c: add.s $f9, $f2, $f3
-    /* FPU: add.s $f8, $f1, $f4 */                              // 0x001272a0: add.s $f8, $f1, $f4
-    /* FPU: cvt.w.s $f1, $f0 */                                 // 0x001272a4: cvt.w.s $f1, $f0
-    /* move from FPU: $v0, $f1 */                               // 0x001272a8: mfc1 $v0, $f1
-    /* FPU: add.s $f1, $f9, $f8 */                              // 0x001272ac: add.s $f1, $f9, $f8
+    FPU_F4 = FPU_F4 * FPU_F13;                                  // 0x0012726c: mul.s $f4, $f4, $f13
+    FPU_F9 = FPU_F2 + FPU_F3;                                   // 0x00127270: add.s $f9, $f2, $f3
+    FPU_F8 = FPU_F0 + FPU_F1;                                   // 0x00127274: add.s $f8, $f0, $f1
+    FPU_F3 = FPU_F7 * FPU_F15;                                  // 0x00127278: mul.s $f3, $f7, $f15
+    FPU_F2 = FPU_F12 * FPU_F9;                                  // 0x0012727c: mul.s $f2, $f12, $f9
+    FPU_F11 = FPU_F9;                                           // 0x00127280: mov.s $f11, $f9
+    FPU_F1 = FPU_F12 * FPU_F8;                                  // 0x00127284: mul.s $f1, $f12, $f8
+    FPU_F10 = FPU_F8;                                           // 0x00127288: mov.s $f10, $f8
+    FPU_F0 = FPU_F9 + FPU_F8;                                   // 0x0012728c: add.s $f0, $f9, $f8
+    FPU_F2 = FPU_F2 + FPU_F6;                                   // 0x00127290: add.s $f2, $f2, $f6
+    FPU_F1 = FPU_F1 + FPU_F5;                                   // 0x00127294: add.s $f1, $f1, $f5
+    FPU_F0 = FPU_F0 * FPU_F16;                                  // 0x00127298: mul.s $f0, $f0, $f16
+    FPU_F9 = FPU_F2 + FPU_F3;                                   // 0x0012729c: add.s $f9, $f2, $f3
+    FPU_F8 = FPU_F1 + FPU_F4;                                   // 0x001272a0: add.s $f8, $f1, $f4
+    FPU_F1 = (int32_t)FPU_F0;  // float -> int                  // 0x001272a4: cvt.w.s $f1, $f0
+    v0 = FPU_F1;  // move from FPU (bit copy)                   // 0x001272a8: mfc1 $v0, $f1
+    FPU_F1 = FPU_F9 + FPU_F8;                                   // 0x001272ac: add.s $f1, $f9, $f8
     v0 = v0 >> 0x10;                                            // 0x001272b0: sra $v0, $v0, 0x10
     *(uint16_t*)(t0) = v0;                                      // 0x001272b4: sh $v0, 0($t0)
     t0 = t0 + 2;                                                // 0x001272b8: addiu $t0, $t0, 2
     *(uint16_t*)(a2) = v0;                                      // 0x001272bc: sh $v0, 0($a2)
     a2 = a2 + 2;                                                // 0x001272c0: addiu $a2, $a2, 2
-    /* FPU: mul.s $f1, $f1, $f16 */                             // 0x001272c4: mul.s $f1, $f1, $f16
-    /* FPU: cvt.w.s $f0, $f1 */                                 // 0x001272c8: cvt.w.s $f0, $f1
-    /* move from FPU: $v0, $f0 */                               // 0x001272cc: mfc1 $v0, $f0
+    FPU_F1 = FPU_F1 * FPU_F16;                                  // 0x001272c4: mul.s $f1, $f1, $f16
+    FPU_F0 = (int32_t)FPU_F1;  // float -> int                  // 0x001272c8: cvt.w.s $f0, $f1
+    v0 = FPU_F0;  // move from FPU (bit copy)                   // 0x001272cc: mfc1 $v0, $f0
     v0 = v0 >> 0x10;                                            // 0x001272d0: sra $v0, $v0, 0x10
     *(uint16_t*)(t0) = v0;                                      // 0x001272d4: sh $v0, 0($t0)
     t0 = t0 + 2;                                                // 0x001272d8: addiu $t0, $t0, 2
@@ -143,15 +153,17 @@ label_0x127200:
     t5 = t5 + 1;                                                // 0x001272e8: addiu $t5, $t5, 1
     v0 = (t5 < s0) ? 1 : 0;                                     // 0x001272ec: slt $v0, $t5, $s0
     if (v0 != 0) goto label_0x127168;                           // 0x001272f0: bnez $v0, 0x127168
+    a3 = t2;                                                    // 0x001272f4: move $a3, $t2
 label_0x1272f8:
-    /* FPU: cvt.w.s $f0, $f9 */                                 // 0x001272f8: cvt.w.s $f0, $f9
-    /* move from FPU: $v1, $f0 */                               // 0x001272fc: mfc1 $v1, $f0
-    /* FPU: cvt.w.s $f0, $f11 */                                // 0x00127304: cvt.w.s $f0, $f11
-    /* move from FPU: $a0, $f0 */                               // 0x00127308: mfc1 $a0, $f0
-    /* FPU: cvt.w.s $f0, $f8 */                                 // 0x0012730c: cvt.w.s $f0, $f8
-    /* move from FPU: $a1, $f0 */                               // 0x00127310: mfc1 $a1, $f0
-    /* FPU: cvt.w.s $f0, $f10 */                                // 0x00127314: cvt.w.s $f0, $f10
-    /* move from FPU: $a2, $f0 */                               // 0x00127318: mfc1 $a2, $f0
+    FPU_F0 = (int32_t)FPU_F9;  // float -> int                  // 0x001272f8: cvt.w.s $f0, $f9
+    v1 = FPU_F0;  // move from FPU (bit copy)                   // 0x001272fc: mfc1 $v1, $f0
+    v0 = t8;                                                    // 0x00127300: move $v0, $t8
+    FPU_F0 = (int32_t)FPU_F11;  // float -> int                 // 0x00127304: cvt.w.s $f0, $f11
+    a0 = FPU_F0;  // move from FPU (bit copy)                   // 0x00127308: mfc1 $a0, $f0
+    FPU_F0 = (int32_t)FPU_F8;  // float -> int                  // 0x0012730c: cvt.w.s $f0, $f8
+    a1 = FPU_F0;  // move from FPU (bit copy)                   // 0x00127310: mfc1 $a1, $f0
+    FPU_F0 = (int32_t)FPU_F10;  // float -> int                 // 0x00127314: cvt.w.s $f0, $f10
+    a2 = FPU_F0;  // move from FPU (bit copy)                   // 0x00127318: mfc1 $a2, $f0
     v1 = v1 >> 0x10;                                            // 0x0012731c: sra $v1, $v1, 0x10
     a0 = a0 >> 0x10;                                            // 0x00127320: sra $a0, $a0, 0x10
     *(uint16_t*)(t6) = v1;                                      // 0x00127324: sh $v1, 0($t6)
@@ -161,6 +173,9 @@ label_0x1272f8:
     *(uint16_t*)(t7) = a1;                                      // 0x00127334: sh $a1, 0($t7)
     *(uint16_t*)((t7) + 2) = a2;                                // 0x00127338: sh $a2, 2($t7)
 label_0x12733c:
+    s0 = *(int64_t*)(sp);                                       // 0x0012733c: ld $s0, 0($sp)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x00127340: ld $s1, 8($sp)
+    s2 = *(int64_t*)((sp) + 0x10);                              // 0x00127344: ld $s2, 0x10($sp)
     return;                                                     // 0x00127348: jr $ra
     sp = sp + 0x20;                                             // 0x0012734c: addiu $sp, $sp, 0x20
 }

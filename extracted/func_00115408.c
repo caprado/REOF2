@@ -8,8 +8,13 @@ void func_00115408() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00115408: addiu $sp, $sp, -0x10
-    WaitSema();  // 0x114310                                    // 0x00115410: jal 0x114310
+    *(uint64_t*)(sp) = ra;                                      // 0x0011540c: sd $ra, 0($sp)
+    func_00114310();  // 114310                                 // 0x00115410: jal 0x114310
+    a0 = a3;                                                    // 0x00115414: move $a0, $a3
     /* memory sync */                                           // 0x00115418: sync 
+    /* enable interrupts */                                     // 0x0011541c: ei 
+    ra = *(int64_t*)(sp);                                       // 0x00115420: ld $ra, 0($sp)
+    v0 = 0;                                                     // 0x00115424: move $v0, $zero
     return;                                                     // 0x00115428: jr $ra
     sp = sp + 0x10;                                             // 0x0011542c: addiu $sp, $sp, 0x10
 }

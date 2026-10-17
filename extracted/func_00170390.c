@@ -6,8 +6,8 @@ void func_00170390() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    /* bnezl $a0, 0x170398 */                                   // 0x00170390: bnezl $a0, 0x170398
-    *(uint32_t*)(a0) = 0;                                       // 0x00170394: sw $zero, 0($a0)
+    if (a0 != 0) { *(uint32_t*)(a0) = 0; goto label_0x170398; } // 0x00170390: bnezl $a0, 0x170398
+    /* (delay slot executed only when the branch above is taken) */  // 0x00170394: sw $zero, 0($a0)
+label_0x170398:
     return;                                                     // 0x00170398: jr $ra
-    /* nop */                                                   // 0x0017039c: nop 
 }

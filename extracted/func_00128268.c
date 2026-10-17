@@ -8,13 +8,13 @@ void func_00128268() {
     
     v0 = 0 | 0xc350;                                            // 0x00128268: ori $v0, $zero, 0xc350
     v0 = v0 + -1;                                               // 0x0012826c: addiu $v0, $v0, -1
+label_0x128270:
     /* nop */                                                   // 0x00128270: nop 
     /* nop */                                                   // 0x00128274: nop 
     /* nop */                                                   // 0x00128278: nop 
     /* nop */                                                   // 0x0012827c: nop 
     /* nop */                                                   // 0x00128280: nop 
-    /* bnezl $v0, 0x128270 */                                   // 0x00128284: bnezl $v0, 0x128270
-    v0 = v0 + -1;                                               // 0x00128288: addiu $v0, $v0, -1
+    if (v0 != 0) { v0 = v0 + -1; goto label_0x128270; }         // 0x00128284: bnezl $v0, 0x128270
+    /* (delay slot executed only when the branch above is taken) */  // 0x00128288: addiu $v0, $v0, -1
     return;                                                     // 0x0012828c: jr $ra
-    /* nop */                                                   // 0x00128290: nop 
 }

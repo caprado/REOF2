@@ -7,6 +7,7 @@ void func_001afe50() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    t2 = 0;                                                     // 0x001afe50: move $t2, $zero
     goto label_0x1afe88;                                        // 0x001afe54: b 0x1afe88
     t1 = 1;                                                     // 0x001afe58: addiu $t1, $zero, 1
 label_0x1afe5c:
@@ -26,5 +27,4 @@ label_0x1afe88:
     if (v1 != 0) goto label_0x1afe5c;                           // 0x001afe8c: bnez $v1, 0x1afe5c
     /* nop */                                                   // 0x001afe90: nop 
     return;                                                     // 0x001afe94: jr $ra
-    /* nop */                                                   // 0x001afe98: nop 
 }

@@ -8,8 +8,8 @@ void func_00137ec8() {
     
     v1 = 0x20 << 16;                                            // 0x00137ec8: lui $v1, 0x20
     v0 = 0x20 << 16;                                            // 0x00137ecc: lui $v0, 0x20
-    v1 = v1 + 0x21f4;                                           // 0x00137ed0: addiu $v1, $v1, 0x21f4
-    v0 = v0 + 0x21f0;                                           // 0x00137ed4: addiu $v0, $v0, 0x21f0
+    v1 = 0x002021f4;  // v1 + 0x21f4                            // 0x00137ed0: addiu $v1, $v1, 0x21f4
+    v0 = 0x002021f0;  // v0 + 0x21f0                            // 0x00137ed4: addiu $v0, $v0, 0x21f0
     a1 = g_002021f4;  // Global at 0x002021f4                   // 0x00137ed8: lw $a1, 0($v1)
     g_002021f0 = a1;  // Global at 0x002021f0                   // 0x00137edc: sw $a1, 0($v0)
     return;                                                     // 0x00137ee0: jr $ra

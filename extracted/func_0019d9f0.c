@@ -30,5 +30,4 @@ label_0x19da38:
     v0 = 4;                                                     // 0x0019da38: addiu $v0, $zero, 4
 label_0x19da3c:
     return;                                                     // 0x0019da3c: jr $ra
-    /* nop */                                                   // 0x0019da40: nop 
 }

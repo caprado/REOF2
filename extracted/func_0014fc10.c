@@ -22,9 +22,12 @@ void func_0014fc10() {
     t3 = a1 << 0xb;                                             // 0x0014fc44: sll $t3, $a1, 0xb
 label_0x14fc48:
     t0 = a0 + 3;                                                // 0x0014fc48: addiu $t0, $a0, 3
+    t2 = 0;                                                     // 0x0014fc4c: move $t2, $zero
     v0 = t0 + t4;                                               // 0x0014fc50: addu $v0, $t0, $t4
     if (a1 <= 0) goto label_0x14fca8;                           // 0x0014fc54: blez $a1, 0x14fca8
     a3 = v0 + -1;                                               // 0x0014fc58: addiu $a3, $v0, -1
+    t1 = 0;                                                     // 0x0014fc5c: move $t1, $zero
+label_0x14fc60:
     a2 = 0xf;                                                   // 0x0014fc60: addiu $a2, $zero, 0xf
     /* nop */                                                   // 0x0014fc64: nop 
 label_0x14fc68:
@@ -38,16 +41,16 @@ label_0x14fc68:
     t0 = t0 + 4;                                                // 0x0014fc84: addiu $t0, $t0, 4
     t1 = t1 + 1;                                                // 0x0014fc88: addiu $t1, $t1, 1
     v0 = (t1 < 0x10) ? 1 : 0;                                   // 0x0014fc8c: slti $v0, $t1, 0x10
-    /* bnezl $v0, 0x14fc68 */                                   // 0x0014fc90: bnezl $v0, 0x14fc68
-    a2 = 0xf;                                                   // 0x0014fc94: addiu $a2, $zero, 0xf
+    if (v0 != 0) { a2 = 0xf; goto label_0x14fc68; }             // 0x0014fc90: bnezl $v0, 0x14fc68
+    /* (delay slot executed only when the branch above is taken) */  // 0x0014fc94: addiu $a2, $zero, 0xf
     t2 = t2 + 1;                                                // 0x0014fc98: addiu $t2, $t2, 1
     v0 = (t2 < a1) ? 1 : 0;                                     // 0x0014fc9c: slt $v0, $t2, $a1
-    /* bnezl $v0, 0x14fc60 */                                   // 0x0014fca0: bnezl $v0, 0x14fc60
+    if (v0 != 0) { t1 = 0; goto label_0x14fc60; }               // 0x0014fca0: bnezl $v0, 0x14fc60
+    /* (delay slot executed only when the branch above is taken) */  // 0x0014fca4: move $t1, $zero
 label_0x14fca8:
     v1 = v1 + -1;                                               // 0x0014fca8: addiu $v1, $v1, -1
     if (v1 != 0) goto label_0x14fc48;                           // 0x0014fcac: bnez $v1, 0x14fc48
     a0 = a0 + t3;                                               // 0x0014fcb0: addu $a0, $a0, $t3
 label_0x14fcb4:
     return;                                                     // 0x0014fcb4: jr $ra
-    /* nop */                                                   // 0x0014fcb8: nop 
 }

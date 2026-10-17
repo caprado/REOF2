@@ -11,5 +11,4 @@ void func_001703b8() {
     *(uint32_t*)(a0) = v0;                                      // 0x001703c0: sw $v0, 0($a0)
 label_0x1703c4:
     return;                                                     // 0x001703c4: jr $ra
-    /* nop */                                                   // 0x001703c8: nop 
 }

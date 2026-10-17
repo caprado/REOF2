@@ -1,0 +1,31 @@
+void func_006ae560() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    v0 = *(int16_t*)((a0) + 0x540);                             // 0x006ae560: lh $v0, 0x540($a0)
+    if (v0 > 0) goto label_0x6ae570;                            // 0x006ae564: bgtz $v0, 0x6ae570
+    v0 = 0xff;                                                  // 0x006ae568: addiu $v0, $zero, 0xff
+    *(uint8_t*)((a0) + 0x32) = v0;                              // 0x006ae56c: sb $v0, 0x32($a0)
+label_0x6ae570:
+    a2 = *(uint8_t*)((a0) + 0xbb0);                             // 0x006ae570: lbu $a2, 0xbb0($a0)
+    v1 = 0x76 << 16;                                            // 0x006ae574: lui $v1, 0x76
+    v0 = 0x74 << 16;                                            // 0x006ae578: lui $v0, 0x74
+    v1 = 0x00760675;  // v1 + 0x675                             // 0x006ae57c: addiu $v1, $v1, 0x675
+    v0 = 0x0073e090;  // v0 + -0x1f70                           // 0x006ae580: addiu $v0, $v0, -0x1f70
+    a1 = a2 << 1;                                               // 0x006ae584: sll $a1, $a2, 1
+    a1 = a1 + a2;                                               // 0x006ae588: addu $a1, $a1, $a2
+    a1 = a1 << 5;                                               // 0x006ae58c: sll $a1, $a1, 5
+    a1 = v1 + a1;                                               // 0x006ae590: addu $a1, $v1, $a1
+    v1 = *(uint8_t*)(a1);                                       // 0x006ae594: lbu $v1, 0($a1)
+    v1 = v1 | 0x10;                                             // 0x006ae598: ori $v1, $v1, 0x10
+    *(uint8_t*)(a1) = v1;                                       // 0x006ae59c: sb $v1, 0($a1)
+    v1 = *(uint8_t*)((a0) + 9);                                 // 0x006ae5a0: lbu $v1, 9($a0)
+    v1 = v1 << 2;                                               // 0x006ae5a4: sll $v1, $v1, 2
+    v0 = v0 + v1;                                               // 0x006ae5a8: addu $v0, $v0, $v1
+    v0 = *(int32_t*)(v0);                                       // 0x006ae5ac: lw $v0, 0($v0)
+    /* indirect jump via v0 (switch / jump table) */            // 0x006ae5b0: jr $v0
+}

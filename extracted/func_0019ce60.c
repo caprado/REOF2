@@ -7,8 +7,9 @@ void func_0019ce60() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v1 = 0x29 << 16;                                            // 0x0019ce60: lui $v1, 0x29
+    a0 = 0;                                                     // 0x0019ce64: move $a0, $zero
     goto label_0x19ce8c;                                        // 0x0019ce68: b 0x19ce8c
-    v1 = v1 + -0x7380;                                          // 0x0019ce6c: addiu $v1, $v1, -0x7380
+    v1 = 0x00288c80;  // v1 + -0x7380                           // 0x0019ce6c: addiu $v1, $v1, -0x7380
 label_0x19ce70:
     v0 = v0 - a0;                                               // 0x0019ce70: subu $v0, $v0, $a0
     v0 = v0 << 3;                                               // 0x0019ce74: sll $v0, $v0, 3
@@ -24,5 +25,4 @@ label_0x19ce8c:
     v0 = a0 + 1;                                                // 0x0019ce98: addiu $v0, $a0, 1
 label_0x19ce9c:
     return;                                                     // 0x0019ce9c: jr $ra
-    /* nop */                                                   // 0x0019cea0: nop 
 }

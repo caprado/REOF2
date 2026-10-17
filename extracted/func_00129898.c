@@ -8,14 +8,16 @@ void func_00129898() {
     
     sp = sp + -0x10;                                            // 0x00129898: addiu $sp, $sp, -0x10
     if (a0 != 0) goto label_0x1298b8;                           // 0x0012989c: bnez $a0, 0x1298b8
+    *(uint64_t*)(sp) = ra;                                      // 0x001298a0: sd $ra, 0($sp)
     a0 = 0x22 << 16;                                            // 0x001298a4: lui $a0, 0x22
-    func_00127d90();  // 127d90                                // 0x001298a8: jal 0x127d90
-    a0 = &str_002229d8;  // "E9040828:'adxf' is NULL.(ADXF_GetFsizeSct)" // 0x001298ac: addiu $a0, $a0, 0x29d8
+    func_00127d90();  // 127d90                                 // 0x001298a8: jal 0x127d90
+    a0 = 0x002229d8;  // a0 + 0x29d8                            // 0x001298ac: addiu $a0, $a0, 0x29d8
     goto label_0x1298bc;                                        // 0x001298b0: b 0x1298bc
     v0 = -3;                                                    // 0x001298b4: addiu $v0, $zero, -3
 label_0x1298b8:
-    v0 = g_002229ec;  // Global at 0x002229ec                   // 0x001298b8: lw $v0, 0x14($a0)
+    v0 = *(int32_t*)((a0) + 0x14);                              // 0x001298b8: lw $v0, 0x14($a0)
 label_0x1298bc:
+    ra = *(int64_t*)(sp);                                       // 0x001298bc: ld $ra, 0($sp)
     return;                                                     // 0x001298c0: jr $ra
     sp = sp + 0x10;                                             // 0x001298c4: addiu $sp, $sp, 0x10
 }

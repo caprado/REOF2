@@ -8,6 +8,7 @@ void func_001b60d0() {
     
     sp = sp + -0x10;                                            // 0x001b60d0: addiu $sp, $sp, -0x10
     v0 = (unsigned)a1 >> 8;                                     // 0x001b60d4: srl $v0, $a1, 8
+    *(uint64_t*)(sp) = ra;                                      // 0x001b60d8: sd $ra, 0($sp)
     v0 = v0 & 0xff;                                             // 0x001b60dc: andi $v0, $v0, 0xff
     a2 = *(int32_t*)((a0) + 0x28);                              // 0x001b60e0: lw $a2, 0x28($a0)
     v0 = a2 + v0;                                               // 0x001b60e4: addu $v0, $a2, $v0
@@ -28,10 +29,12 @@ label_0x1b6118:
     if (v0 != 0) goto label_0x1b612c;                           // 0x001b611c: bnez $v0, 0x1b612c
     a1 = 0x3f;                                                  // 0x001b6120: addiu $a1, $zero, 0x3f
     goto label_0x1b6134;                                        // 0x001b6124: b 0x1b6134
+    v0 = 0;                                                     // 0x001b6128: move $v0, $zero
 label_0x1b612c:
-    func_001b60d0();  // 1b60d0                                // 0x001b612c: jal 0x1b60d0
+    func_001b60d0();  // 1b60d0                                 // 0x001b612c: jal 0x1b60d0
     /* nop */                                                   // 0x001b6130: nop 
 label_0x1b6134:
+    ra = *(int64_t*)(sp);                                       // 0x001b6134: ld $ra, 0($sp)
     return;                                                     // 0x001b6138: jr $ra
     sp = sp + 0x10;                                             // 0x001b613c: addiu $sp, $sp, 0x10
 }

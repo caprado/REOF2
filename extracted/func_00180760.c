@@ -6,6 +6,10 @@ void func_00180760() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    t0 = 0;                                                     // 0x00180760: move $t0, $zero
+    t1 = 0;                                                     // 0x00180764: move $t1, $zero
+    a3 = 0;                                                     // 0x00180768: move $a3, $zero
+    a2 = 0;                                                     // 0x0018076c: move $a2, $zero
     t2 = 8;                                                     // 0x00180770: addiu $t2, $zero, 8
     /* nop */                                                   // 0x00180774: nop 
 label_0x180778:
@@ -22,17 +26,19 @@ label_0x180778:
     *(uint32_t*)((a1) + 0xc) = a3;                              // 0x001807a0: sw $a3, 0xc($a1)
     v0 = a2 + -0x23;                                            // 0x001807a4: addiu $v0, $a2, -0x23
     v0 = ((unsigned)v0 < (unsigned)4) ? 1 : 0;                  // 0x001807a8: sltiu $v0, $v0, 4
-    /* beqzl $v0, 0x1807c0 */                                   // 0x001807ac: beqzl $v0, 0x1807c0
-    a3 = a3 + 1;                                                // 0x001807b0: addiu $a3, $a3, 1
+    if (v0 == 0) { a3 = a3 + 1; goto label_0x1807c0; }          // 0x001807ac: beqzl $v0, 0x1807c0
+    /* (delay slot executed only when the branch above is taken) */  // 0x001807b0: addiu $a3, $a3, 1
 label_0x1807b4:
     *(uint32_t*)((a1) + 4) = t2;                                // 0x001807b4: sw $t2, 4($a1)
     goto label_0x1807e4;                                        // 0x001807b8: b 0x1807e4
     t1 = t1 + 1;                                                // 0x001807bc: addiu $t1, $t1, 1
+label_0x1807c0:
     v0 = a3 & 7;                                                // 0x001807c0: andi $v0, $a3, 7
     if (v0 != 0) goto label_0x1807e4;                           // 0x001807c4: bnez $v0, 0x1807e4
     *(uint32_t*)((a1) + 4) = v1;                                // 0x001807c8: sw $v1, 4($a1)
     t1 = t1 + 1;                                                // 0x001807cc: addiu $t1, $t1, 1
     goto label_0x1807e4;                                        // 0x001807d0: b 0x1807e4
+    a3 = 0;                                                     // 0x001807d4: move $a3, $zero
 label_0x1807d8:
     *(uint32_t*)(a1) = 0;                                       // 0x001807d8: sw $zero, 0($a1)
     *(uint32_t*)((a1) + 8) = 0;                                 // 0x001807dc: sw $zero, 8($a1)
@@ -43,6 +49,7 @@ label_0x1807e4:
     if (v0 != 0) goto label_0x1807fc;                           // 0x001807ec: bnez $v0, 0x1807fc
     a2 = a2 + 1;                                                // 0x001807f0: addiu $a2, $a2, 1
     a0 = a0 + 1;                                                // 0x001807f4: addiu $a0, $a0, 1
+    t0 = 0;                                                     // 0x001807f8: move $t0, $zero
 label_0x1807fc:
     v0 = (a2 < 0x28) ? 1 : 0;                                   // 0x001807fc: slti $v0, $a2, 0x28
     if (v0 != 0) goto label_0x180778;                           // 0x00180800: bnez $v0, 0x180778

@@ -6,11 +6,11 @@ void func_001a5840() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-label_0x1a5840:
     v0 = *(int32_t*)(a0);                                       // 0x001a5840: lw $v0, 0($a0)
     if (v0 != 0) goto label_0x1a5854;                           // 0x001a5844: bnez $v0, 0x1a5854
     /* nop */                                                   // 0x001a5848: nop 
     goto label_0x1a587c;                                        // 0x001a584c: b 0x1a587c
+    v0 = 0;                                                     // 0x001a5850: move $v0, $zero
 label_0x1a5854:
     v1 = *(int32_t*)(v0);                                       // 0x001a5854: lw $v1, 0($v0)
     v0 = v1 & 1;                                                // 0x001a5858: andi $v0, $v1, 1
@@ -25,5 +25,4 @@ label_0x1a5874:
     *(uint32_t*)(a0) = v1;                                      // 0x001a5878: sw $v1, 0($a0)
 label_0x1a587c:
     return;                                                     // 0x001a587c: jr $ra
-    /* nop */                                                   // 0x001a5880: nop 
 }

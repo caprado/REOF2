@@ -9,11 +9,14 @@ void func_0019e3d0() {
     v1 = a2 << 8;                                               // 0x0019e3d0: sll $v1, $a2, 8
     t0 = 0x21 << 16;                                            // 0x0019e3d4: lui $t0, 0x21
     v1 = v1 + -0x20;                                            // 0x0019e3d8: addiu $v1, $v1, -0x20
-    t0 = t0 + 0x7380;                                           // 0x0019e3dc: addiu $t0, $t0, 0x7380
+    t0 = 0x00217380;  // t0 + 0x7380                            // 0x0019e3dc: addiu $t0, $t0, 0x7380
+    t1 = 0;                                                     // 0x0019e3e0: move $t1, $zero
 label_0x19e3e4:
-    a3 = g_00217380;  // Global at 0x00217380                   // 0x0019e3e4: lw $a3, 0($t0)
+    a3 = *(int32_t*)(t0);                                       // 0x0019e3e4: lw $a3, 0($t0)
+    t3 = 0;                                                     // 0x0019e3e8: move $t3, $zero
     t0 = t0 + 4;                                                // 0x0019e3ec: addiu $t0, $t0, 4
 label_0x19e3f0:
+    t2 = 0;                                                     // 0x0019e3f0: move $t2, $zero
 label_0x19e3f4:
     t4 = *(int32_t*)(a3);                                       // 0x0019e3f4: lw $t4, 0($a3)
     a2 = t4 & 1;                                                // 0x0019e3f8: andi $a2, $t4, 1
@@ -84,5 +87,4 @@ label_0x19e4a4:
     if (a2 != 0) goto label_0x19e3e4;                           // 0x0019e4dc: bnez $a2, 0x19e3e4
     a0 = a0 + 0x100;                                            // 0x0019e4e0: addiu $a0, $a0, 0x100
     return;                                                     // 0x0019e4e4: jr $ra
-    /* nop */                                                   // 0x0019e4e8: nop 
 }

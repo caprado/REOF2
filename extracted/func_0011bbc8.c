@@ -10,10 +10,14 @@ void func_0011bbc8() {
     v0 = 0x1f << 16;                                            // 0x0011bbcc: lui $v0, 0x1f
     v1 = -1;                                                    // 0x0011bbd0: addiu $v1, $zero, -1
     a0 = 0x25 << 16;                                            // 0x0011bbd4: lui $a0, 0x25
-    a0 = a0 + -0x258;                                           // 0x0011bbdc: addiu $a0, $a0, -0x258
+    *(uint64_t*)(sp) = ra;                                      // 0x0011bbd8: sd $ra, 0($sp)
+    a0 = 0x0024fda8;  // a0 + -0x258                            // 0x0011bbdc: addiu $a0, $a0, -0x258
     g_001f0400 = v1;  // Global at 0x001f0400                   // 0x0011bbe0: sw $v1, 0x400($v0)
-    func_00107c70();  // 107c70                                // 0x0011bbe8: jal 0x107c70
+    a1 = 0;                                                     // 0x0011bbe4: move $a1, $zero
+    func_00107c70();  // 107c70                                 // 0x0011bbe8: jal 0x107c70
     a2 = 4;                                                     // 0x0011bbec: addiu $a2, $zero, 4
+    ra = *(int64_t*)(sp);                                       // 0x0011bbf0: ld $ra, 0($sp)
+    v0 = 0;                                                     // 0x0011bbf4: move $v0, $zero
     return;                                                     // 0x0011bbf8: jr $ra
     sp = sp + 0x10;                                             // 0x0011bbfc: addiu $sp, $sp, 0x10
 }

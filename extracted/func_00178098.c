@@ -8,7 +8,9 @@ void func_00178098() {
     
     a1 = *(int32_t*)((a0) + 0x10);                              // 0x00178098: lw $a1, 0x10($a0)
     if (a1 <= 0) goto label_0x1780cc;                           // 0x0017809c: blez $a1, 0x1780cc
+    a2 = 0;                                                     // 0x001780a0: move $a2, $zero
     a0 = a0 + 0x18;                                             // 0x001780a4: addiu $a0, $a0, 0x18
+    v1 = a1;                                                    // 0x001780a8: move $v1, $a1
     /* nop */                                                   // 0x001780ac: nop 
 label_0x1780b0:
     v0 = *(int32_t*)(a0);                                       // 0x001780b0: lw $v0, 0($a0)
@@ -19,10 +21,10 @@ label_0x1780b0:
     if (v1 != 0) goto label_0x1780b0;                           // 0x001780c4: bnez $v1, 0x1780b0
     a2 = a2 + v0;                                               // 0x001780c8: addu $a2, $a2, $v0
 label_0x1780cc:
-    /* divide: a2 / a1 -> hi:lo */                              // 0x001780cc: div $zero, $a2, $a1
-    /* beqzl $a1, 0x1780d8 */                                   // 0x001780d0: beqzl $a1, 0x1780d8
-    /* break (trap) */                                          // 0x001780d4: break 0, 7
-    /* mflo $v0 */                                              // 0x001780d8
+    lo = a2 / a1; hi = a2 % a1;                                 // 0x001780cc: div $zero, $a2, $a1
+    if (a1 == 0) { /* break (trap) */ goto label_0x1780d8; }    // 0x001780d0: beqzl $a1, 0x1780d8
+    /* (delay slot executed only when the branch above is taken) */  // 0x001780d4: break 0, 7
+label_0x1780d8:
+    v0 = lo;                                                    // 0x001780d8: mflo $v0
     return;                                                     // 0x001780dc: jr $ra
-    /* nop */                                                   // 0x001780e0: nop 
 }

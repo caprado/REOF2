@@ -8,12 +8,15 @@ void func_00132638() {
     
     sp = sp + -0x10;                                            // 0x00132638: addiu $sp, $sp, -0x10
     if (a0 != 0) goto label_0x132658;                           // 0x0013263c: bnez $a0, 0x132658
+    *(uint64_t*)(sp) = ra;                                      // 0x00132640: sd $ra, 0($sp)
     a0 = 0x22 << 16;                                            // 0x00132644: lui $a0, 0x22
-    a0 = &str_00223ab8;  // "E02080834 ADXT_GetNumSctIbuf: parameter error" // 0x0013264c: addiu $a0, $a0, 0x3ab8
-    return func_00127de8();  // Tail call                        // 0x00132650: j 0x127d90
+    ra = *(int64_t*)(sp);                                       // 0x00132648: ld $ra, 0($sp)
+    a0 = 0x00223ab8;  // a0 + 0x3ab8                            // 0x0013264c: addiu $a0, $a0, 0x3ab8
+    return func_00127d90();  // Tail call                       // 0x00132650: j 0x127d90
     sp = sp + 0x10;                                             // 0x00132654: addiu $sp, $sp, 0x10
 label_0x132658:
-    g_00223af6 = a1;  // Global at 0x00223af6                   // 0x0013265c: sh $a1, 0x3e($a0)
+    ra = *(int64_t*)(sp);                                       // 0x00132658: ld $ra, 0($sp)
+    *(uint16_t*)((a0) + 0x3e) = a1;                             // 0x0013265c: sh $a1, 0x3e($a0)
     return;                                                     // 0x00132660: jr $ra
     sp = sp + 0x10;                                             // 0x00132664: addiu $sp, $sp, 0x10
 }

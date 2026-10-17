@@ -8,15 +8,18 @@ void func_001329e0() {
     
     sp = sp + -0x10;                                            // 0x001329e0: addiu $sp, $sp, -0x10
     if (a0 != 0) goto label_0x132a00;                           // 0x001329e4: bnez $a0, 0x132a00
+    *(uint64_t*)(sp) = ra;                                      // 0x001329e8: sd $ra, 0($sp)
     a0 = 0x22 << 16;                                            // 0x001329ec: lui $a0, 0x22
-    a0 = &str_00223c10;  // "E02080829 ADXT_GetLpCnt: parameter error" // 0x001329f4: addiu $a0, $a0, 0x3c10
-    return func_00127de8();  // Tail call                        // 0x001329f8: j 0x127d90
+    ra = *(int64_t*)(sp);                                       // 0x001329f0: ld $ra, 0($sp)
+    a0 = 0x00223c10;  // a0 + 0x3c10                            // 0x001329f4: addiu $a0, $a0, 0x3c10
+    return func_00127d90();  // Tail call                       // 0x001329f8: j 0x127d90
     sp = sp + 0x10;                                             // 0x001329fc: addiu $sp, $sp, 0x10
 label_0x132a00:
-    g_00223c7a = 0;  // Global at 0x00223c7a                    // 0x00132a04: sh $zero, 0x6a($a0)
-    str_00223c70 = 0;  // Global at 0x00223c70                  // 0x00132a08: sh $zero, 0x60($a0)
-    g_00223c74 = 0;  // Global at 0x00223c74                    // 0x00132a0c: sw $zero, 0x64($a0)
-    g_00223c78 = 0;  // Global at 0x00223c78                    // 0x00132a10: sh $zero, 0x68($a0)
+    ra = *(int64_t*)(sp);                                       // 0x00132a00: ld $ra, 0($sp)
+    *(uint16_t*)((a0) + 0x6a) = 0;                              // 0x00132a04: sh $zero, 0x6a($a0)
+    *(uint16_t*)((a0) + 0x60) = 0;                              // 0x00132a08: sh $zero, 0x60($a0)
+    *(uint32_t*)((a0) + 0x64) = 0;                              // 0x00132a0c: sw $zero, 0x64($a0)
+    *(uint16_t*)((a0) + 0x68) = 0;                              // 0x00132a10: sh $zero, 0x68($a0)
     return;                                                     // 0x00132a14: jr $ra
     sp = sp + 0x10;                                             // 0x00132a18: addiu $sp, $sp, 0x10
 }

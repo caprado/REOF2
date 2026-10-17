@@ -7,10 +7,11 @@ void func_001d64a0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v0 = 0x33 << 16;                                            // 0x001d64a0: lui $v0, 0x33
+    a0 = 0;                                                     // 0x001d64a4: move $a0, $zero
     goto label_0x1d64cc;                                        // 0x001d64a8: b 0x1d64cc
-    v0 = v0 + -0x1570;                                          // 0x001d64ac: addiu $v0, $v0, -0x1570
+    v0 = 0x0032ea90;  // v0 + -0x1570                           // 0x001d64ac: addiu $v0, $v0, -0x1570
 label_0x1d64b0:
-    v1 = g_0032ea90;  // Global at 0x0032ea90                   // 0x001d64b0: lbu $v1, 0($v0)
+    v1 = *(uint8_t*)(v0);                                       // 0x001d64b0: lbu $v1, 0($v0)
     if (v1 != 0) goto label_0x1d64c4;                           // 0x001d64b4: bnez $v1, 0x1d64c4
     /* nop */                                                   // 0x001d64b8: nop 
     goto label_0x1d64dc;                                        // 0x001d64bc: b 0x1d64dc
@@ -22,7 +23,7 @@ label_0x1d64cc:
     v1 = (a0 < 4) ? 1 : 0;                                      // 0x001d64cc: slti $v1, $a0, 4
     if (v1 != 0) goto label_0x1d64b0;                           // 0x001d64d0: bnez $v1, 0x1d64b0
     /* nop */                                                   // 0x001d64d4: nop 
+    v0 = 0;                                                     // 0x001d64d8: move $v0, $zero
 label_0x1d64dc:
     return;                                                     // 0x001d64dc: jr $ra
-    /* nop */                                                   // 0x001d64e0: nop 
 }

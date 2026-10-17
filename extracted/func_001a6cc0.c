@@ -15,7 +15,7 @@ void func_001a6cc0() {
     g_002a0f70 = 0;  // Global at 0x002a0f70                    // 0x001a6cd8: sw $zero, 0xf70($at)
     a0 = 0x2a << 16;                                            // 0x001a6cdc: lui $a0, 0x2a
     a1 = -1;                                                    // 0x001a6ce0: addiu $a1, $zero, -1
-    a0 = a0 + 0xf80;                                            // 0x001a6ce4: addiu $a0, $a0, 0xf80
+    a0 = 0x002a0f80;  // a0 + 0xf80                             // 0x001a6ce4: addiu $a0, $a0, 0xf80
 label_0x1a6ce8:
     v1 = a2 << 1;                                               // 0x001a6ce8: sll $v1, $a2, 1
     v1 = v1 + a2;                                               // 0x001a6cec: addu $v1, $v1, $a2
@@ -25,5 +25,4 @@ label_0x1a6ce8:
     if (a2 >= 0) goto label_0x1a6ce8;                           // 0x001a6cfc: bgez $a2, 0x1a6ce8
     *(uint32_t*)(v1) = a1;                                      // 0x001a6d00: sw $a1, 0($v1)
     return;                                                     // 0x001a6d04: jr $ra
-    /* nop */                                                   // 0x001a6d08: nop 
 }

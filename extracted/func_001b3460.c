@@ -15,5 +15,4 @@ void func_001b3460() {
     g_002ac44c = a1;  // Global at 0x002ac44c                   // 0x001b3478: sw $a1, -0x3bb4($at)
 label_0x1b347c:
     return;                                                     // 0x001b347c: jr $ra
-    /* nop */                                                   // 0x001b3480: nop 
 }

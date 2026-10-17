@@ -8,8 +8,8 @@ void func_00198910() {
     
     at = 0x29 << 16;                                            // 0x00198910: lui $at, 0x29
     FPU_F0 = *(float*)((at) + 0x31c);  // Load float            // 0x00198914: lwc1 $f0, 0x31c($at)
-    /* FPU: cvt.s.w $f0, $f0 */                                 // 0x00198918: cvt.s.w $f0, $f0
-    /* FPU: sub.s $f12, $f12, $f0 */                            // 0x0019891c: sub.s $f12, $f12, $f0
+    FPU_F0 = (float)(int32_t)FPU_F0;  // int -> float           // 0x00198918: cvt.s.w $f0, $f0
+    FPU_F12 = FPU_F12 - FPU_F0;                                 // 0x0019891c: sub.s $f12, $f12, $f0
     return;                                                     // 0x00198920: jr $ra
-    /* FPU: mov.s $f0, $f12 */                                  // 0x00198924: mov.s $f0, $f12
+    FPU_F0 = FPU_F12;                                           // 0x00198924: mov.s $f0, $f12
 }

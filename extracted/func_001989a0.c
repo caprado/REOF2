@@ -6,12 +6,9 @@ void func_001989a0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_c;
-    
     sp = sp + -0x10;                                            // 0x001989a0: addiu $sp, $sp, -0x10
     v0 = (unsigned)a0 >> 0x10;                                  // 0x001989a4: srl $v0, $a0, 0x10
-    local_c = v0;                                               // 0x001989a8: sb $v0, 0xc($sp)
+    *(uint8_t*)((sp) + 0xc) = v0;                               // 0x001989a8: sb $v0, 0xc($sp)
     t1 = sp + 0xd;                                              // 0x001989ac: addiu $t1, $sp, 0xd
     v0 = (unsigned)a0 >> 8;                                     // 0x001989b0: srl $v0, $a0, 8
     t0 = sp + 0xe;                                              // 0x001989b4: addiu $t0, $sp, 0xe
@@ -21,6 +18,7 @@ void func_001989a0() {
     v0 = (unsigned)a0 >> 0x18;                                  // 0x001989c4: srl $v0, $a0, 0x18
     if (a1 != 0) goto label_0x198a34;                           // 0x001989c8: bnez $a1, 0x198a34
     *(uint8_t*)(a2) = v0;                                       // 0x001989cc: sb $v0, 0($a2)
+    t2 = 0;                                                     // 0x001989d0: move $t2, $zero
     v1 = 1;                                                     // 0x001989d4: addiu $v1, $zero, 1
     a0 = 0x80;                                                  // 0x001989d8: addiu $a0, $zero, 0x80
     a1 = 0xff;                                                  // 0x001989dc: addiu $a1, $zero, 0xff
@@ -67,7 +65,7 @@ label_0x198a4c:
 label_0x198a6c:
     a1 = *(uint8_t*)(a2);                                       // 0x00198a6c: lbu $a1, 0($a2)
 label_0x198a70:
-    a0 = local_c;                                               // 0x00198a70: lbu $a0, 0xc($sp)
+    a0 = *(uint8_t*)((sp) + 0xc);                               // 0x00198a70: lbu $a0, 0xc($sp)
     v1 = *(uint8_t*)(t1);                                       // 0x00198a74: lbu $v1, 0($t1)
     v0 = *(uint8_t*)(t0);                                       // 0x00198a78: lbu $v0, 0($t0)
     a1 = a1 << 0x18;                                            // 0x00198a7c: sll $a1, $a1, 0x18

@@ -7,27 +7,33 @@ void func_00113be0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x00113be0: addiu $sp, $sp, -0x20
-    func_0011d320();  // 11d320                                // 0x00113bec: jal 0x11d320
+    *(uint64_t*)(sp) = s0;                                      // 0x00113be4: sd $s0, 0($sp)
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00113be8: sd $ra, 0x10($sp)
+    func_0011d320();  // 11d320                                 // 0x00113bec: jal 0x11d320
+    s0 = a0;                                                    // 0x00113bf0: move $s0, $a0
     a2 = 0x1000 << 16;                                          // 0x00113bf4: lui $a2, 0x1000
     a3 = 0x1000 << 16;                                          // 0x00113bf8: lui $a3, 0x1000
-    a2 = a2 | 0xf520;                                           // 0x00113bfc: ori $a2, $a2, 0xf520
+    a2 = 0x1000f520;  // a2 | 0xf520                            // 0x00113bfc: ori $a2, $a2, 0xf520
     t0 = 1 << 16;                                               // 0x00113c00: lui $t0, 1
-    v1 = g_10000000;  // Global at 0x10000000                   // 0x00113c04: lw $v1, 0($a2)
-    a3 = a3 | 0xf590;                                           // 0x00113c08: ori $a3, $a3, 0xf590
+    v1 = g_1000f520;  // Global at 0x1000f520                   // 0x00113c04: lw $v1, 0($a2)
+    a3 = 0x1000f590;  // a3 | 0xf590                            // 0x00113c08: ori $a3, $a3, 0xf590
     a0 = 0x1000 << 16;                                          // 0x00113c0c: lui $a0, 0x1000
     a1 = 0xfffe << 16;                                          // 0x00113c10: lui $a1, 0xfffe
     v1 = v1 | t0;                                               // 0x00113c14: or $v1, $v1, $t0
-    a0 = a0 | 0xb400;                                           // 0x00113c18: ori $a0, $a0, 0xb400
-    g_10000000 = v1;  // Global at 0x10000000                   // 0x00113c1c: sw $v1, 0($a3)
-    a1 = a1 | 0xffff;                                           // 0x00113c20: ori $a1, $a1, 0xffff
-    g_10000000 = s0;  // Global at 0x10000000                   // 0x00113c24: sw $s0, 0($a0)
-    v1 = g_10000000;  // Global at 0x10000000                   // 0x00113c28: lw $v1, 0($a2)
+    a0 = 0x1000b400;  // a0 | 0xb400                            // 0x00113c18: ori $a0, $a0, 0xb400
+    g_1000f590 = v1;  // Global at 0x1000f590                   // 0x00113c1c: sw $v1, 0($a3)
+    a1 = 0xfffeffff;  // a1 | 0xffff                            // 0x00113c20: ori $a1, $a1, 0xffff
+    g_1000b400 = s0;  // Global at 0x1000b400                   // 0x00113c24: sw $s0, 0($a0)
+    v1 = g_1000f520;  // Global at 0x1000f520                   // 0x00113c28: lw $v1, 0($a2)
     v1 = v1 & a1;                                               // 0x00113c2c: and $v1, $v1, $a1
-    g_10000000 = v1;  // Global at 0x10000000                   // 0x00113c30: sw $v1, 0($a3)
+    g_1000f590 = v1;  // Global at 0x1000f590                   // 0x00113c30: sw $v1, 0($a3)
     if (v0 == 0) goto label_0x113c48;                           // 0x00113c34: beqz $v0, 0x113c48
-    return func_0011d390();  // Tail call                        // 0x00113c40: j 0x11d378
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00113c38: ld $ra, 0x10($sp)
+    s0 = *(int64_t*)(sp);                                       // 0x00113c3c: ld $s0, 0($sp)
+    return func_0011d378();  // Tail call                       // 0x00113c40: j 0x11d378
     sp = sp + 0x20;                                             // 0x00113c44: addiu $sp, $sp, 0x20
 label_0x113c48:
+    s0 = *(int64_t*)(sp);                                       // 0x00113c48: ld $s0, 0($sp)
     return;                                                     // 0x00113c4c: jr $ra
     sp = sp + 0x20;                                             // 0x00113c50: addiu $sp, $sp, 0x20
 }

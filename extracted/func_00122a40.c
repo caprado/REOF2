@@ -8,9 +8,11 @@ void func_00122a40() {
     
     sp = sp + -0x10;                                            // 0x00122a40: addiu $sp, $sp, -0x10
     v0 = 2;                                                     // 0x00122a44: addiu $v0, $zero, 2
+    *(uint64_t*)(sp) = ra;                                      // 0x00122a48: sd $ra, 0($sp)
     v1 = *(int8_t*)((a0) + 1);                                  // 0x00122a4c: lb $v1, 1($a0)
     if (v1 != v0) goto label_0x122a60;                          // 0x00122a50: bne $v1, $v0, 0x122a60
-    return func_00122a40();  // Tail call                        // 0x00122a58: j 0x1227b0
+    ra = *(int64_t*)(sp);                                       // 0x00122a54: ld $ra, 0($sp)
+    return func_001227b0();  // Tail call                       // 0x00122a58: j 0x1227b0
     sp = sp + 0x10;                                             // 0x00122a5c: addiu $sp, $sp, 0x10
 label_0x122a60:
     return;                                                     // 0x00122a60: jr $ra

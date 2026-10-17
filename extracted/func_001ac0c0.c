@@ -1,5 +1,4 @@
 /** @category: game/init @status: complete @author: caprado */
-// Empty stub - just returns
 void func_001ac0c0() {
     // MIPS register variables
     int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
@@ -9,5 +8,4 @@ void func_001ac0c0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     return;                                                     // 0x001ac0c0: jr $ra
-    /* nop */                                                   // 0x001ac0c4: nop 
 }

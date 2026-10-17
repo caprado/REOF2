@@ -9,6 +9,7 @@ void func_001c2370() {
     v1 = *(int8_t*)(a0);                                        // 0x001c2370: lb $v1, 0($a0)
     v0 = 0x3c;                                                  // 0x001c2374: addiu $v0, $zero, 0x3c
     if (v1 == v0) goto label_0x1c2388;                          // 0x001c2378: beq $v1, $v0, 0x1c2388
+    v0 = 0;                                                     // 0x001c237c: move $v0, $zero
     goto label_0x1c23c0;                                        // 0x001c2380: b 0x1c23c0
     /* nop */                                                   // 0x001c2384: nop 
 label_0x1c2388:
@@ -19,6 +20,7 @@ label_0x1c2390:
     if (v1 != 0) goto label_0x1c23a4;                           // 0x001c2394: bnez $v1, 0x1c23a4
     a0 = a0 + 1;                                                // 0x001c2398: addiu $a0, $a0, 1
     goto label_0x1c23c0;                                        // 0x001c239c: b 0x1c23c0
+    v0 = 0;                                                     // 0x001c23a0: move $v0, $zero
 label_0x1c23a4:
     if (v1 == v0) goto label_0x1c23b8;                          // 0x001c23a4: beq $v1, $v0, 0x1c23b8
     /* nop */                                                   // 0x001c23a8: nop 
@@ -27,7 +29,7 @@ label_0x1c23a4:
     a1 = a1 + 1;                                                // 0x001c23b4: addiu $a1, $a1, 1
 label_0x1c23b8:
     *(uint8_t*)(a1) = 0;                                        // 0x001c23b8: sb $zero, 0($a1)
+    v0 = a0;                                                    // 0x001c23bc: move $v0, $a0
 label_0x1c23c0:
     return;                                                     // 0x001c23c0: jr $ra
-    /* nop */                                                   // 0x001c23c4: nop 
 }

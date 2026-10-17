@@ -92,7 +92,7 @@ static void setRenderFrameProcessing(void) {
  * @windows_compatibility high
  * @author caprado
  */
-static void beginRenderFrame(void) {
+void beginRenderFrame(void) {
     if (s_renderFrameCounter == 0) {
         setRenderFrameActive();
         s_renderFrameCounter = s_renderFrameCounter + 1;
@@ -163,8 +163,31 @@ void updateRenderState(void) {
     // On Windows: Set up render states and draw fade overlay if active.
     // Scene/3D rendering will be added as more systems are ported.
 
+    // GL work (render state init + fade overlays) moved to renderFadeOverlays(),
+    // called from the render pass so drawing can run faster than the 30 Hz tick.
+
+    endRenderFrame();
+
+    // Original: func_001ac0e0 - empty stub (just jr $ra)
+}
+
+/**
+ * @category graphics/render
+ * @status complete
+ * @original func_001bb890 (fade part of the PS2 scene compositor)
+ * @address 0x001bb890
+ * @description Draws the active fade overlays (fadeBuffer2 colour fade, fadeBuffer1 black fade).
+ *              Render-pass only: reads state written by the game tick, changes nothing.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void renderFadeOverlays(void) {
+    if (g_game.gameStateManagerState == 0) {
+        return;
+    }
+
     // Initialize render state (depth test, blending defaults)
-    applyRenderState(RENDER_STATE_INIT);
+    applyRenderState(RENDER_STATE_INIT, 0);   // ASM 0x1bb8b4: a0 = 0xd, a1 = 0
 
     // Draw fade overlay if fadeBuffer2 is active
     {
@@ -249,10 +272,6 @@ void updateRenderState(void) {
             }
         }
     }
-
-    endRenderFrame();
-
-    // Original: func_001ac0e0 - empty stub (just jr $ra)
 }
 
 /**

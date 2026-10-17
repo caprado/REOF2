@@ -26,5 +26,4 @@ label_0x1ad194:
     *(uint8_t*)((a0) + 1) = v1;                                 // 0x001ad19c: sb $v1, 1($a0)
 label_0x1ad1a0:
     return;                                                     // 0x001ad1a0: jr $ra
-    /* nop */                                                   // 0x001ad1a4: nop 
 }

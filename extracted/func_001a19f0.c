@@ -7,9 +7,5 @@ void func_001a19f0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    return func_001a5ad0();  // Tail call                        // 0x001a19f0: j 0x1a5a90
-    /* nop */                                                   // 0x001a19f4: nop 
-    /* nop */                                                   // 0x001a19f8: nop 
-    /* nop */                                                   // 0x001a19fc: nop 
-    return;                                                     // 0x001a1a00: jr $ra
+    return func_001a5a90();  // Tail call                       // 0x001a19f0: j 0x1a5a90
 }

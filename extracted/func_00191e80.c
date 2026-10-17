@@ -7,10 +7,12 @@ void func_00191e80() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00191e80: addiu $sp, $sp, -0x10
-    func_00191e50();  // 191e50                                // 0x00191e88: jal 0x191e50
+    *(uint64_t*)(sp) = ra;                                      // 0x00191e84: sd $ra, 0($sp)
+    func_00191e50();  // 191e50                                 // 0x00191e88: jal 0x191e50
     /* nop */                                                   // 0x00191e8c: nop 
-    func_00191fd0();  // 191fd0                                // 0x00191e90: jal 0x191fd0
-    /* FPU: mov.s $f12, $f0 */                                  // 0x00191e94: mov.s $f12, $f0
+    func_00191fd0();  // 191fd0                                 // 0x00191e90: jal 0x191fd0
+    FPU_F12 = FPU_F0;                                           // 0x00191e94: mov.s $f12, $f0
+    ra = *(int64_t*)(sp);                                       // 0x00191e98: ld $ra, 0($sp)
     return;                                                     // 0x00191e9c: jr $ra
     sp = sp + 0x10;                                             // 0x00191ea0: addiu $sp, $sp, 0x10
 }

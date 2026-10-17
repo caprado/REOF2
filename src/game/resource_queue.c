@@ -1,7 +1,7 @@
 #include "resource_queue.h"
 #include "game_data.h"
 #include "game_state_manager.h"
-#include "demo_overlay.h"
+#include "../overlays/demo/demo_entry.h"
 #include <stdio.h>
 
 /** @category io/filesystem @status complete @original func_001b78b0 @address 0x001b78b0 @description Queue resource slot for disc loading from NETBIO00.DAT
@@ -55,12 +55,12 @@ void queueResourceLoad(int32_t slot, int32_t target, int32_t source) {
 void loadCompanyLogos(void) {
     // Register demo overlay callback at frame entry slot 4
     // Original: 0x543080 is PS2 overlay code from demo.bin
-    // On Windows: demoOverlayCallback replaces it
+    // On Windows: demoEntryCallback (src/overlays/demo/demo_entry.c) is the compiled entry point
     // Only register once — on PS2 this also runs every frame from state 10
     // but the entry transition 0xc→8 takes 2 frames, and re-registering resets it
     static int s_registered = 0;
     if (!s_registered) {
-        initializeFrameEntry((uintptr_t)demoOverlayCallback, 4);
+        initializeFrameEntry((uintptr_t)demoEntryCallback, 4);
         s_registered = 1;
     }
 

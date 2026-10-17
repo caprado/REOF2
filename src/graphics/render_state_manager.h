@@ -28,13 +28,16 @@ typedef enum RenderStateMode {
  * @status complete
  * @original func_001aefd0
  * @address 0x001aefd0
- * @description Applies OpenGL rendering state based on PS2 state ID.
+ * @description Applies OpenGL rendering state based on PS2 state ID and value
+ *              (original: a0 = state id, a1 = value, forwarded to func_00196050).
+ *              Values are recorded in getRenderStateValue().
  *              Replaces PS2 VRAM writes (0x290310, 0x28ffc8, 0x3137ac) with
  *              appropriate OpenGL glEnable/glDisable and glBlendFunc calls.
  * @windows_compatibility high
  * @author caprado
  */
-void applyRenderState(uint8_t stateId);
+void applyRenderState(uint8_t stateId, uint32_t value);
+uint32_t getRenderStateValue(uint8_t stateId);
 
 /**
  * @brief Initialize the render state manager and set default OpenGL state

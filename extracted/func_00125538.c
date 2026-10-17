@@ -6,16 +6,14 @@ void func_00125538() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0, local_10, local_8;
-    
+    t4 = a0;                                                    // 0x00125538: move $t4, $a0
     t7 = 1;                                                     // 0x0012553c: addiu $t7, $zero, 1
     v0 = *(uint8_t*)((t4) + 7);                                 // 0x00125540: lbu $v0, 7($t4)
-    a1 = local_10;                                              // 0x00125544: lw $a1, 0x10($sp)
+    a1 = *(int32_t*)((sp) + 0x10);                              // 0x00125544: lw $a1, 0x10($sp)
     v0 = v0 << 4;                                               // 0x00125548: sll $v0, $v0, 4
-    t5 = local_8;                                               // 0x0012554c: lw $t5, 8($sp)
+    t5 = *(int32_t*)((sp) + 8);                                 // 0x0012554c: lw $t5, 8($sp)
     *(uint16_t*)(a2) = v0;                                      // 0x00125550: sh $v0, 0($a2)
-    t6 = local_0;                                               // 0x00125554: lw $t6, 0($sp)
+    t6 = *(int32_t*)(sp);                                       // 0x00125554: lw $t6, 0($sp)
     v0 = *(uint8_t*)((t4) + 9);                                 // 0x00125558: lbu $v0, 9($t4)
     v0 = v0 & 3;                                                // 0x0012555c: andi $v0, $v0, 3
     v0 = v0 + 1;                                                // 0x00125560: addiu $v0, $v0, 1
@@ -25,17 +23,19 @@ void func_00125538() {
     a0 = *(uint8_t*)((t4) + 8);                                 // 0x00125570: lbu $a0, 8($t4)
     if (a0 == t7) goto label_0x1255d8;                          // 0x00125574: beq $a0, $t7, 0x1255d8
     v0 = (a0 < 2) ? 1 : 0;                                      // 0x00125578: slti $v0, $a0, 2
-    /* beqzl $v0, 0x125598 */                                   // 0x0012557c: beqzl $v0, 0x125598
-    v0 = (a0 < 4) ? 1 : 0;                                      // 0x00125580: slti $v0, $a0, 4
-    /* beqzl $a0, 0x1255a8 */                                   // 0x00125584: beqzl $a0, 0x1255a8
-    v1 = 0x10;                                                  // 0x00125588: addiu $v1, $zero, 0x10
+    if (v0 == 0) { v0 = (a0 < 4) ? 1 : 0; goto label_0x125598; }  // 0x0012557c: beqzl $v0, 0x125598
+    /* (delay slot executed only when the branch above is taken) */  // 0x00125580: slti $v0, $a0, 4
+    if (a0 == 0) { v1 = 0x10; goto label_0x1255a8; }            // 0x00125584: beqzl $a0, 0x1255a8
+    /* (delay slot executed only when the branch above is taken) */  // 0x00125588: addiu $v1, $zero, 0x10
     goto label_0x125620;                                        // 0x0012558c: b 0x125620
     v1 = 2;                                                     // 0x00125590: addiu $v1, $zero, 2
     /* nop */                                                   // 0x00125594: nop 
-    /* beqzl $v0, 0x125620 */                                   // 0x00125598: beqzl $v0, 0x125620
-    v1 = 2;                                                     // 0x0012559c: addiu $v1, $zero, 2
+label_0x125598:
+    if (v0 == 0) { v1 = 2; goto label_0x125620; }               // 0x00125598: beqzl $v0, 0x125620
+    /* (delay slot executed only when the branch above is taken) */  // 0x0012559c: addiu $v1, $zero, 2
     goto label_0x1255f8;                                        // 0x001255a0: b 0x1255f8
     v1 = 4;                                                     // 0x001255a4: addiu $v1, $zero, 4
+label_0x1255a8:
     *(uint8_t*)(t0) = v1;                                       // 0x001255a8: sb $v1, 0($t0)
     v0 = *(int8_t*)(t2);                                        // 0x001255ac: lb $v0, 0($t2)
     v0 = v0 << 1;                                               // 0x001255b0: sll $v0, $v0, 1
@@ -75,6 +75,7 @@ label_0x125620:
     a1 = 0x10;                                                  // 0x00125628: addiu $a1, $zero, 0x10
     *(uint32_t*)(t5) = a0;                                      // 0x0012562c: sw $a0, 0($t5)
     a2 = -1;                                                    // 0x00125630: addiu $a2, $zero, -1
+    v0 = 0;                                                     // 0x00125634: move $v0, $zero
     v1 = *(int32_t*)((t4) + 0xc);                               // 0x00125638: lw $v1, 0xc($t4)
     a0 = (unsigned)v1 >> 0x1f;                                  // 0x0012563c: srl $a0, $v1, 0x1f
     v1 = v1 + a0;                                               // 0x00125640: addu $v1, $v1, $a0

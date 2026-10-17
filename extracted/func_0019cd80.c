@@ -14,6 +14,7 @@ void func_0019cd80() {
     v0 = -1;                                                    // 0x0019cd94: addiu $v0, $zero, -1
 label_0x19cd98:
     t4 = *(int16_t*)((a0) + 0x1a);                              // 0x0019cd98: lh $t4, 0x1a($a0)
+    t5 = 0;                                                     // 0x0019cd9c: move $t5, $zero
     t3 = *(int16_t*)((a0) + 0x1c);                              // 0x0019cda0: lh $t3, 0x1c($a0)
     a3 = 0x14;                                                  // 0x0019cda4: addiu $a3, $zero, 0x14
     v0 = *(int16_t*)((a0) + 0x14);                              // 0x0019cda8: lh $v0, 0x14($a0)
@@ -36,22 +37,22 @@ label_0x19cdbc:
     goto label_0x19ce54;                                        // 0x0019cde8: b 0x19ce54
     v0 = -1;                                                    // 0x0019cdec: addiu $v0, $zero, -1
 label_0x19cdf0:
-    /* multiply: t4 * t3 -> hi:lo */                            // 0x0019cdf0: mult $ac3, $t4, $t3
+    v1 = lo = (uint64_t)t4 * t3; hi = high32;                   // 0x0019cdf0: mult $v1, $t4, $t3
     goto label_0x19ce24;                                        // 0x0019cdf4: b 0x19ce24
     v1 = v1 >> 1;                                               // 0x0019cdf8: sra $v1, $v1, 1
 label_0x19cdfc:
     goto label_0x19ce24;                                        // 0x0019cdfc: b 0x19ce24
-    /* multiply: t4 * t3 -> hi:lo */                            // 0x0019ce00: mult $ac3, $t4, $t3
+    v1 = lo = (uint64_t)t4 * t3; hi = high32;                   // 0x0019ce00: mult $v1, $t4, $t3
 label_0x19ce04:
-    /* multiply: t4 * t3 -> hi:lo */                            // 0x0019ce04: mult $ac3, $t4, $t3
+    v1 = lo = (uint64_t)t4 * t3; hi = high32;                   // 0x0019ce04: mult $v1, $t4, $t3
     goto label_0x19ce24;                                        // 0x0019ce08: b 0x19ce24
     v1 = v1 << 1;                                               // 0x0019ce0c: sll $v1, $v1, 1
 label_0x19ce10:
-    /* multiply: t4 * t3 -> hi:lo */                            // 0x0019ce10: mult $ac3, $t4, $t3
+    v1 = lo = (uint64_t)t4 * t3; hi = high32;                   // 0x0019ce10: mult $v1, $t4, $t3
     goto label_0x19ce24;                                        // 0x0019ce14: b 0x19ce24
     v1 = v1 << 2;                                               // 0x0019ce18: sll $v1, $v1, 2
 label_0x19ce1c:
-    /* multiply: t4 * t3 -> hi:lo */                            // 0x0019ce1c: mult $ac3, $t4, $t3
+    v1 = lo = (uint64_t)t4 * t3; hi = high32;                   // 0x0019ce1c: mult $v1, $t4, $t3
     v1 = v1 << 2;                                               // 0x0019ce20: sll $v1, $v1, 2
 label_0x19ce24:
     a2 = v1 + 0xff;                                             // 0x0019ce24: addiu $a2, $v1, 0xff
@@ -70,5 +71,4 @@ label_0x19ce48:
     /* nop */                                                   // 0x0019ce50: nop 
 label_0x19ce54:
     return;                                                     // 0x0019ce54: jr $ra
-    /* nop */                                                   // 0x0019ce58: nop 
 }

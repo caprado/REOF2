@@ -21,32 +21,34 @@ void func_00199a60() {
     *(float*)((a0) + 0xc) = FPU_F0;  // Store float             // 0x00199a90: swc1 $f0, 0xc($a0)
     at = 0x28 << 16;                                            // 0x00199a94: lui $at, 0x28
     FPU_F0 = *(float*)((at) + 0x4844);  // Load float           // 0x00199a98: lwc1 $f0, 0x4844($at)
-    /* FPU: mul.s $f0, $f0, $f12 */                             // 0x00199a9c: mul.s $f0, $f0, $f12
+    FPU_F0 = FPU_F0 * FPU_F12;                                  // 0x00199a9c: mul.s $f0, $f0, $f12
     at = 0x28 << 16;                                            // 0x00199aa0: lui $at, 0x28
     *(float*)(a1) = FPU_F0;  // Store float                     // 0x00199aa4: swc1 $f0, 0($a1)
     FPU_F0 = *(float*)((at) + 0x4848);  // Load float           // 0x00199aa8: lwc1 $f0, 0x4848($at)
-    /* FPU: mul.s $f0, $f0, $f12 */                             // 0x00199aac: mul.s $f0, $f0, $f12
+    FPU_F0 = FPU_F0 * FPU_F12;                                  // 0x00199aac: mul.s $f0, $f0, $f12
     at = 0x28 << 16;                                            // 0x00199ab0: lui $at, 0x28
     *(float*)((a1) + 4) = FPU_F0;  // Store float               // 0x00199ab4: swc1 $f0, 4($a1)
     FPU_F0 = *(float*)((at) + 0x484c);  // Load float           // 0x00199ab8: lwc1 $f0, 0x484c($at)
-    /* FPU: mul.s $f0, $f0, $f12 */                             // 0x00199abc: mul.s $f0, $f0, $f12
+    FPU_F0 = FPU_F0 * FPU_F12;                                  // 0x00199abc: mul.s $f0, $f0, $f12
     *(float*)((a1) + 8) = FPU_F0;  // Store float               // 0x00199ac0: swc1 $f0, 8($a1)
     *(uint32_t*)((a1) + 0xc) = v1;                              // 0x00199ac4: sw $v1, 0xc($a1)
     FPU_F0 = *(float*)(a1);  // Load float                      // 0x00199ac8: lwc1 $f0, 0($a1)
-    /* FPU: c.ole.s $f0, $f12 */                                // 0x00199acc: c.ole.s $f0, $f12
-    /* bc1t 0x199adc */                                         // 0x00199ad0: bc1t 0x199adc
+    FPU_cond = (FPU_F0 <= FPU_F12);                             // 0x00199acc: c.le.s $f0, $f12
+    if (FPU_cond) goto label_0x199adc;                          // 0x00199ad0: bc1t 0x199adc
     /* nop */                                                   // 0x00199ad4: nop 
     *(float*)(a1) = FPU_F12;  // Store float                    // 0x00199ad8: swc1 $f12, 0($a1)
+label_0x199adc:
     FPU_F0 = *(float*)((a1) + 4);  // Load float                // 0x00199adc: lwc1 $f0, 4($a1)
-    /* FPU: c.ole.s $f0, $f12 */                                // 0x00199ae0: c.ole.s $f0, $f12
-    /* bc1t 0x199af0 */                                         // 0x00199ae4: bc1t 0x199af0
+    FPU_cond = (FPU_F0 <= FPU_F12);                             // 0x00199ae0: c.le.s $f0, $f12
+    if (FPU_cond) goto label_0x199af0;                          // 0x00199ae4: bc1t 0x199af0
     /* nop */                                                   // 0x00199ae8: nop 
     *(float*)((a1) + 4) = FPU_F12;  // Store float              // 0x00199aec: swc1 $f12, 4($a1)
+label_0x199af0:
     FPU_F0 = *(float*)((a1) + 8);  // Load float                // 0x00199af0: lwc1 $f0, 8($a1)
-    /* FPU: c.ole.s $f0, $f12 */                                // 0x00199af4: c.ole.s $f0, $f12
-    /* bc1t 0x199b04 */                                         // 0x00199af8: bc1t 0x199b04
+    FPU_cond = (FPU_F0 <= FPU_F12);                             // 0x00199af4: c.le.s $f0, $f12
+    if (FPU_cond) goto label_0x199b04;                          // 0x00199af8: bc1t 0x199b04
     /* nop */                                                   // 0x00199afc: nop 
     *(float*)((a1) + 8) = FPU_F12;  // Store float              // 0x00199b00: swc1 $f12, 8($a1)
+label_0x199b04:
     return;                                                     // 0x00199b04: jr $ra
-    /* nop */                                                   // 0x00199b08: nop 
 }

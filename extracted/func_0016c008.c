@@ -1,0 +1,42 @@
+void func_0016c008() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    sp = sp + -0x20;                                            // 0x0016c008: addiu $sp, $sp, -0x20
+    a1 = 5;                                                     // 0x0016c00c: addiu $a1, $zero, 5
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x0016c010: sd $s1, 8($sp)
+    *(uint64_t*)(sp) = s0;                                      // 0x0016c014: sd $s0, 0($sp)
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x0016c018: sd $ra, 0x10($sp)
+    func_001752e8();  // 1752e8                                 // 0x0016c01c: jal 0x1752e8
+    s1 = a0;                                                    // 0x0016c020: move $s1, $a0
+    if (v0 == 0) goto label_0x16c070;                           // 0x0016c024: beqz $v0, 0x16c070
+    a0 = s1;                                                    // 0x0016c028: move $a0, $s1
+    func_0016c0f8();  // 16c0f8                                 // 0x0016c02c: jal 0x16c0f8
+    /* nop */                                                   // 0x0016c030: nop 
+    v1 = 1;                                                     // 0x0016c034: addiu $v1, $zero, 1
+    if (v0 != v1) goto label_0x16c048;                          // 0x0016c038: bne $v0, $v1, 0x16c048
+    a0 = s1;                                                    // 0x0016c03c: move $a0, $s1
+    goto label_0x16c070;                                        // 0x0016c040: b 0x16c070
+    v0 = 0;                                                     // 0x0016c044: move $v0, $zero
+label_0x16c048:
+    func_0016c088();  // 16c088                                 // 0x0016c048: jal 0x16c088
+    /* nop */                                                   // 0x0016c04c: nop 
+    func_0016c440();  // 16c440                                 // 0x0016c050: jal 0x16c440
+    a0 = s1;                                                    // 0x0016c054: move $a0, $s1
+    a0 = s1;                                                    // 0x0016c058: move $a0, $s1
+    func_0016c110();  // 16c110                                 // 0x0016c05c: jal 0x16c110
+    s0 = v0;                                                    // 0x0016c060: move $s0, $v0
+    func_0016c378();  // 16c378                                 // 0x0016c064: jal 0x16c378
+    a0 = s1;                                                    // 0x0016c068: move $a0, $s1
+    v0 = s0;                                                    // 0x0016c06c: move $v0, $s0
+label_0x16c070:
+    s0 = *(int64_t*)(sp);                                       // 0x0016c070: ld $s0, 0($sp)
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x0016c074: ld $s1, 8($sp)
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x0016c078: ld $ra, 0x10($sp)
+    return;                                                     // 0x0016c07c: jr $ra
+    sp = sp + 0x20;                                             // 0x0016c080: addiu $sp, $sp, 0x20
+}

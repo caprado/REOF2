@@ -7,6 +7,8 @@ void func_0017d7b0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x0017d7b0: addiu $sp, $sp, -0x10
+    *(uint64_t*)(sp) = ra;                                      // 0x0017d7b4: sd $ra, 0($sp)
+    ra = *(int64_t*)(sp);                                       // 0x0017d7b8: ld $ra, 0($sp)
     goto label_0x17d7c8;                                        // 0x0017d7bc: j 0x17d7c8
     sp = sp + 0x10;                                             // 0x0017d7c0: addiu $sp, $sp, 0x10
     /* nop */                                                   // 0x0017d7c4: nop 
@@ -15,7 +17,7 @@ label_0x17d7c8:
     v1 = 0x7fff << 16;                                          // 0x0017d7cc: lui $v1, 0x7fff
     a0 = a1 ^ v0;                                               // 0x0017d7d0: xor $a0, $a1, $v0
     v0 = a2 ^ v0;                                               // 0x0017d7d4: xor $v0, $a2, $v0
-    v1 = v1 | 0xffff;                                           // 0x0017d7d8: ori $v1, $v1, 0xffff
+    v1 = 0x7fffffff;  // v1 | 0xffff                            // 0x0017d7d8: ori $v1, $v1, 0xffff
     t0 = 8;                                                     // 0x0017d7dc: addiu $t0, $zero, 8
     if (v0 == 0) a2 = v1;                                       // 0x0017d7e0: movz $a2, $v1, $v0
     v0 = a3 + 0x20;                                             // 0x0017d7e4: addiu $v0, $a3, 0x20
@@ -23,7 +25,7 @@ label_0x17d7c8:
     /* nop */                                                   // 0x0017d7ec: nop 
 label_0x17d7f0:
     t0 = t0 + -1;                                               // 0x0017d7f0: addiu $t0, $t0, -1
-    g_80000000 = 0;  // Global at 0x80000000                    // 0x0017d7f4: sw $zero, 0($v0)
+    *(uint32_t*)(v0) = 0;                                       // 0x0017d7f4: sw $zero, 0($v0)
     /* nop */                                                   // 0x0017d7f8: nop 
     /* nop */                                                   // 0x0017d7fc: nop 
     /* nop */                                                   // 0x0017d800: nop 
@@ -34,7 +36,7 @@ label_0x17d7f0:
     /* nop */                                                   // 0x0017d814: nop 
 label_0x17d818:
     t0 = t0 + -1;                                               // 0x0017d818: addiu $t0, $t0, -1
-    g_7ffffffc = a1;  // Global at 0x7ffffffc                   // 0x0017d81c: sw $a1, 0($v0)
+    *(uint32_t*)(v0) = a1;                                      // 0x0017d81c: sw $a1, 0($v0)
     /* nop */                                                   // 0x0017d820: nop 
     /* nop */                                                   // 0x0017d824: nop 
     /* nop */                                                   // 0x0017d828: nop 
@@ -45,7 +47,7 @@ label_0x17d818:
     v1 = a3 + 0x44;                                             // 0x0017d83c: addiu $v1, $a3, 0x44
 label_0x17d840:
     t0 = t0 + 1;                                                // 0x0017d840: addiu $t0, $t0, 1
-    g_7fff0000 = a1;  // Global at 0x7fff0000                   // 0x0017d844: sw $a1, 0($v1)
+    *(uint32_t*)(v1) = a1;                                      // 0x0017d844: sw $a1, 0($v1)
     v0 = (t0 < 0xe0) ? 1 : 0;                                   // 0x0017d848: slti $v0, $t0, 0xe0
     /* nop */                                                   // 0x0017d84c: nop 
     /* nop */                                                   // 0x0017d850: nop 
@@ -60,13 +62,15 @@ label_0x17d868:
     t1 = a3 + 0x44;                                             // 0x0017d870: addiu $t1, $a3, 0x44
     /* nop */                                                   // 0x0017d874: nop 
 label_0x17d878:
-    /* divide: t2 / t3 -> hi:lo */                              // 0x0017d878: divu $zero, $t2, $t3
+    lo = (unsigned)t2 / (unsigned)t3; hi = (unsigned)t2 % (unsigned)t3;  // 0x0017d878: divu $zero, $t2, $t3
     v1 = t0 + -0x11;                                            // 0x0017d87c: addiu $v1, $t0, -0x11
     t0 = t0 + 1;                                                // 0x0017d880: addiu $t0, $t0, 1
-    /* beqzl $t3, 0x17d88c */                                   // 0x0017d884: beqzl $t3, 0x17d88c
-    /* break (trap) */                                          // 0x0017d888: break 0, 7
+    if (t3 == 0) { /* break (trap) */ goto label_0x17d88c; }    // 0x0017d884: beqzl $t3, 0x17d88c
+    /* (delay slot executed only when the branch above is taken) */  // 0x0017d888: break 0, 7
+label_0x17d88c:
     a0 = (t0 < 0xe0) ? 1 : 0;                                   // 0x0017d88c: slti $a0, $t0, 0xe0
-    /* mflo $v0 */                                              // 0x0017d890
+    v0 = lo;                                                    // 0x0017d890: mflo $v0
+    t4 = lo = (uint64_t)v0 * v1; hi = high32;                   // 0x0017d894: mult $t4, $v0, $v1
     v0 = t4 + a1;                                               // 0x0017d898: addu $v0, $t4, $a1
     *(uint32_t*)(t1) = v0;                                      // 0x0017d89c: sw $v0, 0($t1)
     if (a0 != 0) goto label_0x17d878;                           // 0x0017d8a0: bnez $a0, 0x17d878
@@ -76,7 +80,7 @@ label_0x17d8ac:
     t0 = 0xf;                                                   // 0x0017d8ac: addiu $t0, $zero, 0xf
 label_0x17d8b0:
     t0 = t0 + -1;                                               // 0x0017d8b0: addiu $t0, $t0, -1
-    g_80000000 = a2;  // Global at 0x80000000                   // 0x0017d8b4: sw $a2, 0($v0)
+    *(uint32_t*)(v0) = a2;                                      // 0x0017d8b4: sw $a2, 0($v0)
     /* nop */                                                   // 0x0017d8b8: nop 
     /* nop */                                                   // 0x0017d8bc: nop 
     /* nop */                                                   // 0x0017d8c0: nop 
@@ -84,7 +88,7 @@ label_0x17d8b0:
     v0 = v0 + 4;                                                // 0x0017d8c8: addiu $v0, $v0, 4
     v0 = 0x7fff << 16;                                          // 0x0017d8cc: lui $v0, 0x7fff
     a3 = a3 + 0x3c0;                                            // 0x0017d8d0: addiu $a3, $a3, 0x3c0
-    v0 = v0 | 0xffff;                                           // 0x0017d8d4: ori $v0, $v0, 0xffff
+    v0 = 0x7fffffff;  // v0 | 0xffff                            // 0x0017d8d4: ori $v0, $v0, 0xffff
     t0 = 0xf;                                                   // 0x0017d8d8: addiu $t0, $zero, 0xf
     /* nop */                                                   // 0x0017d8dc: nop 
 label_0x17d8e0:
@@ -96,5 +100,4 @@ label_0x17d8e0:
     if (t0 >= 0) goto label_0x17d8e0;                           // 0x0017d8f4: bgez $t0, 0x17d8e0
     a3 = a3 + 4;                                                // 0x0017d8f8: addiu $a3, $a3, 4
     return;                                                     // 0x0017d8fc: jr $ra
-    /* nop */                                                   // 0x0017d900: nop 
 }

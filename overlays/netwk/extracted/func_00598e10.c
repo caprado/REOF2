@@ -1,0 +1,27 @@
+void func_00598e10() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    sp = sp + -0x20;                                            // 0x00598e10: addiu $sp, $sp, -0x20
+    v1 = a0 + 1;                                                // 0x00598e14: addiu $v1, $a0, 1
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00598e18: sd $ra, 0x10($sp)
+    v0 = 0x68 << 16;                                            // 0x00598e1c: lui $v0, 0x68
+    *(vec128_t*)(sp) = s0;                                      // 0x00598e20: sq $s0, 0($sp)
+    v0 = 0x0067d8e0;  // v0 + -0x2720                           // 0x00598e24: addiu $v0, $v0, -0x2720
+    v1 = v1 << 2;                                               // 0x00598e28: sll $v1, $v1, 2
+    s0 = a1;                                                    // 0x00598e2c: move $s0, $a1
+    a2 = 4;                                                     // 0x00598e30: addiu $a2, $zero, 4
+    func_00598ed0();  // 598ed0                                 // 0x00598e34: jal 0x598ed0
+    a0 = v0 + v1;                                               // 0x00598e38: addu $a0, $v0, $v1
+    v0 = s0 + v0;                                               // 0x00598e3c: addu $v0, $s0, $v0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00598e40: ld $ra, 0x10($sp)
+    v0 = *(uint8_t*)(v0);                                       // 0x00598e44: lbu $v0, 0($v0)
+    s0 = *(vec128_t*)(sp);                                      // 0x00598e48: lq $s0, 0($sp)
+    v0 = ((unsigned)0 < (unsigned)v0) ? 1 : 0;                  // 0x00598e4c: sltu $v0, $zero, $v0
+    return;                                                     // 0x00598e50: jr $ra
+    sp = sp + 0x20;                                             // 0x00598e54: addiu $sp, $sp, 0x20
+}

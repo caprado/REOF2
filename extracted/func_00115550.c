@@ -6,16 +6,17 @@ void func_00115550() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0, local_4, local_8;
-    
     sp = sp + -0x20;                                            // 0x00115550: addiu $sp, $sp, -0x20
+    v0 = a1;                                                    // 0x00115554: move $v0, $a1
     a2 = a2 & 0xffff;                                           // 0x00115558: andi $a2, $a2, 0xffff
-    local_0 = a0;                                               // 0x0011555c: sw $a0, 0($sp)
-    local_4 = v0;                                               // 0x00115568: sw $v0, 4($sp)
+    *(uint32_t*)(sp) = a0;                                      // 0x0011555c: sw $a0, 0($sp)
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00115560: sd $ra, 0x10($sp)
+    a1 = sp;                                                    // 0x00115564: move $a1, $sp
+    *(uint32_t*)((sp) + 4) = v0;                                // 0x00115568: sw $v0, 4($sp)
     a0 = -5;                                                    // 0x0011556c: addiu $a0, $zero, -5
-    GetMemorySize();  // 0x114710                               // 0x00115570: jal 0x114710
-    local_8 = a2;                                               // 0x00115574: sw $a2, 8($sp)
+    func_00114710();  // 114710                                 // 0x00115570: jal 0x114710
+    *(uint32_t*)((sp) + 8) = a2;                                // 0x00115574: sw $a2, 8($sp)
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00115578: ld $ra, 0x10($sp)
     return;                                                     // 0x0011557c: jr $ra
     sp = sp + 0x20;                                             // 0x00115580: addiu $sp, $sp, 0x20
 }

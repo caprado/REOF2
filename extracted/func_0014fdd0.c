@@ -6,8 +6,12 @@ void func_0014fdd0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    t3 = a0;                                                    // 0x0014fdd0: move $t3, $a0
+    t6 = a1;                                                    // 0x0014fdd4: move $t6, $a1
     v1 = *(int32_t*)((t3) + 4);                                 // 0x0014fdd8: lw $v1, 4($t3)
+    t5 = a2;                                                    // 0x0014fddc: move $t5, $a2
     v0 = *(int32_t*)((t3) + 8);                                 // 0x0014fde0: lw $v0, 8($t3)
+    t2 = 0;                                                     // 0x0014fde4: move $t2, $zero
     a3 = v1 + 0xf;                                              // 0x0014fde8: addiu $a3, $v1, 0xf
     a1 = (v1 < 0) ? 1 : 0;                                      // 0x0014fdec: slti $a1, $v1, 0
     a2 = v0 + 0x1f;                                             // 0x0014fdf0: addiu $a2, $v0, 0x1f
@@ -21,10 +25,14 @@ void func_0014fdd0() {
     if (t4 <= 0) goto label_0x14fea0;                           // 0x0014fe10: blez $t4, 0x14fea0
     a2 = *(int32_t*)(t6);                                       // 0x0014fe14: lw $a2, 0($t6)
     goto label_0x14fe28;                                        // 0x0014fe18: b 0x14fe28
+    a0 = lo = (uint64_t)a3 * t2; hi = high32;                   // 0x0014fe1c: mult $a0, $a3, $t2
+label_0x14fe20:
     a2 = *(int32_t*)(t6);                                       // 0x0014fe20: lw $a2, 0($t6)
+    a0 = lo = (uint64_t)a3 * t2; hi = high32;                   // 0x0014fe24: mult $a0, $a3, $t2
 label_0x14fe28:
     a1 = t7 + a3;                                               // 0x0014fe28: addu $a1, $t7, $a3
     a1 = a1 << 7;                                               // 0x0014fe2c: sll $a1, $a1, 7
+    t0 = 0;                                                     // 0x0014fe30: move $t0, $zero
     v0 = a0 << 1;                                               // 0x0014fe34: sll $v0, $a0, 1
     v1 = a0 << 0xa;                                             // 0x0014fe38: sll $v1, $a0, 0xa
     v0 = v0 + a0;                                               // 0x0014fe3c: addu $v0, $v0, $a0
@@ -53,9 +61,8 @@ label_0x14fe60:
 label_0x14fe90:
     t2 = t2 + 1;                                                // 0x0014fe90: addiu $t2, $t2, 1
     v0 = (t2 < t4) ? 1 : 0;                                     // 0x0014fe94: slt $v0, $t2, $t4
-    /* bnezl $v0, 0x14fe20 */                                   // 0x0014fe98: bnezl $v0, 0x14fe20
-    t1 = *(int32_t*)(t3);                                       // 0x0014fe9c: lw $t1, 0($t3)
+    if (v0 != 0) { t1 = *(int32_t*)(t3); goto label_0x14fe20; } // 0x0014fe98: bnezl $v0, 0x14fe20
+    /* (delay slot executed only when the branch above is taken) */  // 0x0014fe9c: lw $t1, 0($t3)
 label_0x14fea0:
     return;                                                     // 0x0014fea0: jr $ra
-    /* nop */                                                   // 0x0014fea4: nop 
 }

@@ -1,19 +1,15 @@
 #include "menu_state.h"
 #include "game_data.h"
 #include <string.h>
+#include <stddef.h>
 
 // Sequence table at 0x002a0f20 - 24-byte entries
 // Each entry's byte 0 indicates if the sequence is active (1) or not
 static uint8_t s_sequenceTable[32 * 24];  // Original: 0x002a0f20
 
-// Menu state block at 0x00307f90 - 28 bytes
-// Layout:
-//   +0x00: sequenceActive (byte)
-//   +0x01: gameStateFlag (byte)
-//   +0x0c: menuState1 (halfword)
-//   +0x0e: menuState2 (halfword)
-//   +0x10: menuState3 (word)
-static uint8_t s_menuStateBlock[0x1c];  // Original: 0x00307f90
+// The menu state block at 0x00307f90 (0x1c bytes) lives in GameData:
+//   +0x00 sequenceActive, +0x01 gameStateFlag, +0x0c menuState1 (= currentTimer),
+//   +0x0e menuState2 (= sequenceIndex), +0x10 menuState3, +0x14 sequenceArray, +0x18 sequenceCount
 
 /**
  * @category game/menu
@@ -27,7 +23,15 @@ static uint8_t s_menuStateBlock[0x1c];  // Original: 0x00307f90
 void initializeMenuState(void) {
     // Original: tail call to func_00107c70(0x00307f90, 0x1c)
     // Zeros 28 bytes of menu state
-    memset(s_menuStateBlock, 0, 0x1c);
+    g_game.sequenceActive = 0;
+    g_game.gameStateFlag = 0;
+    g_game.menuState1 = 0;
+    g_game.currentTimer = 0;
+    g_game.menuState2 = 0;
+    g_game.sequenceIndex = 0;
+    g_game.menuState3 = 0;
+    g_game.sequenceArray = NULL;
+    g_game.sequenceCount = 0;
 }
 
 /**
@@ -60,35 +64,74 @@ void updateMenuSequence(int32_t index) {
     // Read byte 0 of the entry
     uint8_t entryActive = entry[0];
 
-    // Menu state block base at 0x00307f90
-    uint8_t* menuState = s_menuStateBlock;
 
     if (entryActive == 1) {
         // Sequence entry is active - set sequenceActive = 1
         // Original: sb $v1, 0($a2) where v1 = 1
-        menuState[0x00] = 1;  // sequenceActive at offset 0
+        g_game.sequenceActive = 1;
     } else {
         // Sequence entry is not active - clear all menu state
         // Original: sb $zero, 0($a2)
-        menuState[0x00] = 0;  // sequenceActive
-
-        // Original: sh $zero, 0xc($a2)
-        *(uint16_t*)(menuState + 0x0c) = 0;  // menuState1
-
-        // Original: sh $zero, 0xe($a2)
-        *(uint16_t*)(menuState + 0x0e) = 0;  // menuState2
-
-        // Original: sw $zero, 0x10($a2)
-        *(uint32_t*)(menuState + 0x10) = 0;  // menuState3
+        g_game.sequenceActive = 0;
+        g_game.menuState1 = 0;
+        g_game.currentTimer = 0;
+        g_game.menuState2 = 0;
+        g_game.sequenceIndex = 0;
+        g_game.menuState3 = 0;
 
         // Original: sb $zero, 1($a2) (in delay slot of branch)
-        menuState[0x01] = 0;  // gameStateFlag
+        g_game.gameStateFlag = 0;
     }
 }
 
-// Accessor functions for menu state (for other modules)
-uint8_t* getMenuStateBlock(void) {
-    return s_menuStateBlock;
+
+/* 0x21caf0: menu sequence descriptors (ELF .data) selected by startMenuSequence. The port keeps the
+ * PS2 addresses as identifiers until the sequence runner (entry 14) consumes them. */
+static const uint32_t s_menuSequenceTable[9] = {
+    0x0021ca00, 0x0021ca10, 0x0021ca20, 0x0021ca40, 0x0021ca60, 0x0021ca90, 0x0021cab0, 0x0021cad0, 0x0021cae0
+};
+
+/**
+ * @category game/menu
+ * @status complete
+ * @original func_001b9f60
+ * @address 0x001b9f60
+ * @description Starts menu sequence `index` (0-8) when 0x3137cf and sequenceActive are set:
+ *              menuState3 = table[index] (0x21caf0), menuState2 = 0, menuState1 = 1, gameStateFlag = 1.
+ *              The first argument is always 0 at the call sites and unused.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void startMenuSequence(int32_t unused, int32_t index) {
+    (void)unused;
+    if (g_game.systemStateBuffer[0x2f] == 0) {          // 0x3137cf
+        return;
+    }
+    if (g_game.sequenceActive == 0) {
+        return;
+    }
+    if (index >= 9) {
+        return;
+    }
+    g_game.menuState3 = s_menuSequenceTable[index];
+    g_game.menuState2 = 0;
+    g_game.sequenceIndex = 0;
+    g_game.menuState1 = 1;
+    g_game.currentTimer = 1;
+    g_game.gameStateFlag = 1;
+}
+
+/**
+ * @category game/menu
+ * @status complete
+ * @original func_001ba1c0
+ * @address 0x001ba1c0
+ * @description Trampoline used by the overlays: startMenuSequence(0, index).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void beginMenuSequence(int32_t index) {
+    startMenuSequence(0, index);
 }
 
 uint8_t* getSequenceTable(void) {

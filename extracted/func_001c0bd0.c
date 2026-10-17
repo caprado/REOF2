@@ -8,8 +8,8 @@ void func_001c0bd0() {
     
     v0 = 0x31 << 16;                                            // 0x001c0bd0: lui $v0, 0x31
     v1 = a0 << 2;                                               // 0x001c0bd4: sll $v1, $a0, 2
-    v0 = v0 + 0x5ff4;                                           // 0x001c0bd8: addiu $v0, $v0, 0x5ff4
+    v0 = 0x00315ff4;  // v0 + 0x5ff4                            // 0x001c0bd8: addiu $v0, $v0, 0x5ff4
     v0 = v0 + v1;                                               // 0x001c0bdc: addu $v0, $v0, $v1
     return;                                                     // 0x001c0be0: jr $ra
-    v0 = g_00315ff4;  // Global at 0x00315ff4                   // 0x001c0be4: lw $v0, 0($v0)
+    v0 = *(int32_t*)(v0);                                       // 0x001c0be4: lw $v0, 0($v0)
 }

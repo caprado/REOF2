@@ -10,9 +10,10 @@ void func_001af1f0() {
     at = 0x2b << 16;                                            // 0x001af1f0: lui $at, 0x2b
     a1 = 0x2b << 16;                                            // 0x001af1f4: lui $a1, 0x2b
     v1 = g_002aa8bc;  // Global at 0x002aa8bc                   // 0x001af1f8: lw $v1, -0x5744($at)
-    a1 = a1 + -0x5750;                                          // 0x001af1fc: addiu $a1, $a1, -0x5750
+    a1 = 0x002aa8b0;  // a1 + -0x5750                           // 0x001af1fc: addiu $a1, $a1, -0x5750
     v1 = ((unsigned)v1 < (unsigned)a0) ? 1 : 0;                 // 0x001af200: sltu $v1, $v1, $a0
     if (v1 != 0) goto label_0x1af22c;                           // 0x001af204: bnez $v1, 0x1af22c
+    v0 = 0;                                                     // 0x001af208: move $v0, $zero
     v0 = g_002aa8b0;  // Global at 0x002aa8b0                   // 0x001af20c: lw $v0, 0($a1)
     v1 = g_002aa8b8;  // Global at 0x002aa8b8                   // 0x001af210: lw $v1, 8($a1)
     v0 = v0 + v1;                                               // 0x001af214: addu $v0, $v0, $v1
@@ -23,5 +24,4 @@ void func_001af1f0() {
     g_002aa8bc = v1;  // Global at 0x002aa8bc                   // 0x001af228: sw $v1, 0xc($a1)
 label_0x1af22c:
     return;                                                     // 0x001af22c: jr $ra
-    /* nop */                                                   // 0x001af230: nop 
 }

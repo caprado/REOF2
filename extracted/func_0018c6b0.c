@@ -14,7 +14,7 @@ void func_0018c6b0() {
     a1 = 0x100 << 16;                                           // 0x0018c6c4: lui $a1, 0x100
     v1 = v1 | v0;                                               // 0x0018c6c8: or $v1, $v1, $v0
     *(uint32_t*)((a0) + 4) = 0;                                 // 0x0018c6cc: sw $zero, 4($a0)
-    v0 = a1 | 0x404;                                            // 0x0018c6d0: ori $v0, $a1, 0x404
+    v0 = 0x01000404;  // a1 | 0x404                             // 0x0018c6d0: ori $v0, $a1, 0x404
     *(uint32_t*)((a0) + 8) = v0;                                // 0x0018c6d4: sw $v0, 8($a0)
     v0 = a0 + 0x10;                                             // 0x0018c6d8: addiu $v0, $a0, 0x10
     return;                                                     // 0x0018c6dc: jr $ra

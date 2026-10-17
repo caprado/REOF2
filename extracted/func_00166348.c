@@ -8,27 +8,9 @@ void func_00166348() {
     
     sp = sp + -0x10;                                            // 0x00166348: addiu $sp, $sp, -0x10
     a1 = 0xff00 << 16;                                          // 0x0016634c: lui $a1, 0xff00
-    a1 = a1 | 0xa01;                                            // 0x00166354: ori $a1, $a1, 0xa01
-    return func_00169940();  // Tail call                        // 0x0016635c: j 0x1698d0
+    *(uint64_t*)(sp) = ra;                                      // 0x00166350: sd $ra, 0($sp)
+    a1 = 0xff000a01;  // a1 | 0xa01                             // 0x00166354: ori $a1, $a1, 0xa01
+    ra = *(int64_t*)(sp);                                       // 0x00166358: ld $ra, 0($sp)
+    return func_001698d0();  // Tail call                       // 0x0016635c: j 0x1698d0
     sp = sp + 0x10;                                             // 0x00166360: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x00166364: nop 
-    sp = sp + -0x10;                                            // 0x00166368: addiu $sp, $sp, -0x10
-    a1 = 0xff00 << 16;                                          // 0x0016636c: lui $a1, 0xff00
-    a1 = a1 | 0xa01;                                            // 0x00166374: ori $a1, $a1, 0xa01
-    return func_00169940();  // Tail call                        // 0x0016637c: j 0x1698d0
-    sp = sp + 0x10;                                             // 0x00166380: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x00166384: nop 
-    sp = sp + -0x10;                                            // 0x00166388: addiu $sp, $sp, -0x10
-    a1 = 0xff00 << 16;                                          // 0x0016638c: lui $a1, 0xff00
-    a1 = a1 | 0xa01;                                            // 0x00166394: ori $a1, $a1, 0xa01
-    return func_00169940();  // Tail call                        // 0x0016639c: j 0x1698d0
-    sp = sp + 0x10;                                             // 0x001663a0: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x001663a4: nop 
-    sp = sp + -0x10;                                            // 0x001663a8: addiu $sp, $sp, -0x10
-    a1 = 0xff00 << 16;                                          // 0x001663ac: lui $a1, 0xff00
-    a1 = a1 | 0xa01;                                            // 0x001663b4: ori $a1, $a1, 0xa01
-    return func_00169940();  // Tail call                        // 0x001663bc: j 0x1698d0
-    sp = sp + 0x10;                                             // 0x001663c0: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x001663c4: nop 
-    return;                                                     // 0x001663c8: jr $ra
 }

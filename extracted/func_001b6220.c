@@ -6,11 +6,13 @@ void func_001b6220() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_48;
-    
     sp = sp + -0x50;                                            // 0x001b6220: addiu $sp, $sp, -0x50
-    /* FPU: addu.qb $zero, $sp, $s1 */                          // 0x001b622c: addu.qb $zero, $sp, $s1
+    *(uint64_t*)((sp) + 0x30) = ra;                             // 0x001b6224: sd $ra, 0x30($sp)
+    *(vec128_t*)((sp) + 0x20) = s2;                             // 0x001b6228: sq $s2, 0x20($sp)
+    *(vec128_t*)((sp) + 0x10) = s1;                             // 0x001b622c: sq $s1, 0x10($sp)
+    s2 = 0;                                                     // 0x001b6230: move $s2, $zero
+    *(vec128_t*)(sp) = s0;                                      // 0x001b6234: sq $s0, 0($sp)
+    s1 = a0;                                                    // 0x001b6238: move $s1, $a0
     s0 = sp + 0x4a;                                             // 0x001b623c: addiu $s0, $sp, 0x4a
 label_0x1b6240:
     v1 = *(uint8_t*)(s1);                                       // 0x001b6240: lbu $v1, 0($s1)
@@ -39,7 +41,7 @@ label_0x1b6280:
 label_0x1b6294:
     if (v1 != v0) goto label_0x1b632c;                          // 0x001b6294: bne $v1, $v0, 0x1b632c
     /* nop */                                                   // 0x001b6298: nop 
-    local_48 = v1;                                              // 0x001b629c: sb $v1, 0x48($sp)
+    *(uint8_t*)((sp) + 0x48) = v1;                              // 0x001b629c: sb $v1, 0x48($sp)
     goto label_0x1b62cc;                                        // 0x001b62a0: b 0x1b62cc
     a0 = 1;                                                     // 0x001b62a4: addiu $a0, $zero, 1
 label_0x1b62a8:
@@ -66,16 +68,16 @@ label_0x1b62dc:
     *(uint8_t*)(s0) = v0;                                       // 0x001b62f0: sb $v0, 0($s0)
 label_0x1b62f4:
     a0 = sp + 0x48;                                             // 0x001b62f4: addiu $a0, $sp, 0x48
-    func_0010ab20();  // 10ab20                                // 0x001b62f8: jal 0x10ab20
-    a1 = a1 + -0x2438;                                          // 0x001b62fc: addiu $a1, $a1, -0x2438
+    func_0010ab20();  // 10ab20                                 // 0x001b62f8: jal 0x10ab20
+    a1 = 0x0023dbc8;  // a1 + -0x2438                           // 0x001b62fc: addiu $a1, $a1, -0x2438
     if (v0 != 0) goto label_0x1b6310;                           // 0x001b6300: bnez $v0, 0x1b6310
     a1 = 0x24 << 16;                                            // 0x001b6304: lui $a1, 0x24
     goto label_0x1b6240;                                        // 0x001b6308: b 0x1b6240
     s1 = s1 + 3;                                                // 0x001b630c: addiu $s1, $s1, 3
 label_0x1b6310:
     a0 = sp + 0x48;                                             // 0x001b6310: addiu $a0, $sp, 0x48
-    func_0010ab20();  // 10ab20                                // 0x001b6314: jal 0x10ab20
-    a1 = a1 + -0x2430;                                          // 0x001b6318: addiu $a1, $a1, -0x2430
+    func_0010ab20();  // 10ab20                                 // 0x001b6314: jal 0x10ab20
+    a1 = 0x0023dbd0;  // a1 + -0x2430                           // 0x001b6318: addiu $a1, $a1, -0x2430
     if (v0 != 0) goto label_0x1b632c;                           // 0x001b631c: bnez $v0, 0x1b632c
     /* nop */                                                   // 0x001b6320: nop 
     goto label_0x1b6240;                                        // 0x001b6324: b 0x1b6240
@@ -84,9 +86,11 @@ label_0x1b632c:
     goto label_0x1b6240;                                        // 0x001b632c: b 0x1b6240
     s2 = s2 + 1;                                                // 0x001b6330: addiu $s2, $s2, 1
 label_0x1b6334:
-    /* FPU: ld.b $w0, -0x4e($zero) */                           // 0x001b633c: ld.b $w0, -0x4e($zero)
-    /* FPU: aver_u.h $w0, $w0, $w17 */                          // 0x001b6340: aver_u.h $w0, $w0, $w17
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001b6344: xori.b $w0, $w0, 0xb0
+    v0 = s2;                                                    // 0x001b6334: move $v0, $s2
+    ra = *(int64_t*)((sp) + 0x30);                              // 0x001b6338: ld $ra, 0x30($sp)
+    s2 = *(vec128_t*)((sp) + 0x20);                             // 0x001b633c: lq $s2, 0x20($sp)
+    s1 = *(vec128_t*)((sp) + 0x10);                             // 0x001b6340: lq $s1, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001b6344: lq $s0, 0($sp)
     return;                                                     // 0x001b6348: jr $ra
     sp = sp + 0x50;                                             // 0x001b634c: addiu $sp, $sp, 0x50
 }

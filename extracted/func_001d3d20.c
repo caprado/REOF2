@@ -11,6 +11,7 @@ void func_001d3d20() {
     if (at != 0) goto label_0x1d3d34;                           // 0x001d3d24: bnez $at, 0x1d3d34
     v1 = a1 << 1;                                               // 0x001d3d28: sll $v1, $a1, 1
     goto label_0x1d3d90;                                        // 0x001d3d2c: b 0x1d3d90
+    v0 = 0;                                                     // 0x001d3d30: move $v0, $zero
 label_0x1d3d34:
     v0 = -1;                                                    // 0x001d3d34: addiu $v0, $zero, -1
     v1 = a0 + v1;                                               // 0x001d3d38: addu $v1, $a0, $v1
@@ -18,14 +19,16 @@ label_0x1d3d34:
     if (a0 != v0) goto label_0x1d3d50;                          // 0x001d3d40: bne $a0, $v0, 0x1d3d50
     a2 = 0x33 << 16;                                            // 0x001d3d44: lui $a2, 0x33
     goto label_0x1d3d90;                                        // 0x001d3d48: b 0x1d3d90
+    v0 = 0;                                                     // 0x001d3d4c: move $v0, $zero
 label_0x1d3d50:
+    a1 = 0;                                                     // 0x001d3d50: move $a1, $zero
     goto label_0x1d3d84;                                        // 0x001d3d54: b 0x1d3d84
-    a2 = a2 + -0x1330;                                          // 0x001d3d58: addiu $a2, $a2, -0x1330
+    a2 = 0x0032ecd0;  // a2 + -0x1330                           // 0x001d3d58: addiu $a2, $a2, -0x1330
 label_0x1d3d5c:
-    v0 = g_0032ecd0;  // Global at 0x0032ecd0                   // 0x001d3d5c: lw $v0, 0($a2)
+    v0 = *(int32_t*)(a2);                                       // 0x001d3d5c: lw $v0, 0($a2)
     if (v0 == 0) goto label_0x1d3d7c;                           // 0x001d3d60: beqz $v0, 0x1d3d7c
     /* nop */                                                   // 0x001d3d64: nop 
-    v1 = g_0032ecd4;  // Global at 0x0032ecd4                   // 0x001d3d68: lw $v1, 4($a2)
+    v1 = *(int32_t*)((a2) + 4);                                 // 0x001d3d68: lw $v1, 4($a2)
     if (v1 != a0) goto label_0x1d3d7c;                          // 0x001d3d6c: bne $v1, $a0, 0x1d3d7c
     /* nop */                                                   // 0x001d3d70: nop 
     goto label_0x1d3d90;                                        // 0x001d3d74: b 0x1d3d90
@@ -36,7 +39,7 @@ label_0x1d3d7c:
 label_0x1d3d84:
     v0 = (a1 < 0x100) ? 1 : 0;                                  // 0x001d3d84: slti $v0, $a1, 0x100
     if (v0 != 0) goto label_0x1d3d5c;                           // 0x001d3d88: bnez $v0, 0x1d3d5c
+    v0 = 0;                                                     // 0x001d3d8c: move $v0, $zero
 label_0x1d3d90:
     return;                                                     // 0x001d3d90: jr $ra
-    /* nop */                                                   // 0x001d3d94: nop 
 }

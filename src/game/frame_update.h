@@ -14,6 +14,8 @@
  * @author caprado
  */
 void updateRenderState(void);
+void beginRenderFrame(void);     // func_001ae8d0: sprite render-state prologue used by the overlay draw callbacks
+void renderFadeOverlays(void);   // render pass: draw fade overlays from current state
 
 /**
  * @category game/frame

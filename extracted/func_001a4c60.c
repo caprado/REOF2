@@ -7,10 +7,15 @@ void func_001a4c60() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0xb0;                                            // 0x001a4c60: addiu $sp, $sp, -0xb0
-    /* FPU: dpa.w.ph $ac0, $sp, $s3 */                          // 0x001a4c6c: dpa.w.ph $ac0, $sp, $s3
+    *(uint64_t*)((sp) + 0x50) = ra;                             // 0x001a4c64: sd $ra, 0x50($sp)
+    *(vec128_t*)((sp) + 0x40) = s4;                             // 0x001a4c68: sq $s4, 0x40($sp)
+    *(vec128_t*)((sp) + 0x30) = s3;                             // 0x001a4c6c: sq $s3, 0x30($sp)
+    s4 = a0;                                                    // 0x001a4c70: move $s4, $a0
+    *(vec128_t*)((sp) + 0x20) = s2;                             // 0x001a4c74: sq $s2, 0x20($sp)
     s3 = sp + 0x74;                                             // 0x001a4c78: addiu $s3, $sp, 0x74
-    /* FPU: addu.qb $zero, $sp, $s1 */                          // 0x001a4c7c: addu.qb $zero, $sp, $s1
+    *(vec128_t*)((sp) + 0x10) = s1;                             // 0x001a4c7c: sq $s1, 0x10($sp)
     s2 = sp + 0x78;                                             // 0x001a4c80: addiu $s2, $sp, 0x78
+    *(vec128_t*)(sp) = s0;                                      // 0x001a4c84: sq $s0, 0($sp)
     a0 = sp + 0x70;                                             // 0x001a4c88: addiu $a0, $sp, 0x70
     FPU_F0 = *(float*)(a1);  // Load float                      // 0x001a4c8c: lwc1 $f0, 0($a1)
     *(float*)((sp) + 0x70) = FPU_F0;  // Store float            // 0x001a4c90: swc1 $f0, 0x70($sp)
@@ -23,9 +28,9 @@ void func_001a4c60() {
     FPU_F0 = *(float*)((a2) + 4);  // Load float                // 0x001a4cac: lwc1 $f0, 4($a2)
     *(float*)((sp) + 0x64) = FPU_F0;  // Store float            // 0x001a4cb0: swc1 $f0, 0x64($sp)
     FPU_F0 = *(float*)((a2) + 8);  // Load float                // 0x001a4cb4: lwc1 $f0, 8($a2)
-    func_001a4dc0();  // 1a4dc0                                // 0x001a4cb8: jal 0x1a4dc0
+    func_001a4dc0();  // 1a4dc0                                 // 0x001a4cb8: jal 0x1a4dc0
     *(float*)((sp) + 0x68) = FPU_F0;  // Store float            // 0x001a4cbc: swc1 $f0, 0x68($sp)
-    func_001a4dc0();  // 1a4dc0                                // 0x001a4cc0: jal 0x1a4dc0
+    func_001a4dc0();  // 1a4dc0                                 // 0x001a4cc0: jal 0x1a4dc0
     a0 = sp + 0x60;                                             // 0x001a4cc4: addiu $a0, $sp, 0x60
     FPU_F0 = *(float*)((sp) + 0x70);  // Load float             // 0x001a4cc8: lwc1 $f0, 0x70($sp)
     s1 = sp + 0xa4;                                             // 0x001a4ccc: addiu $s1, $sp, 0xa4
@@ -37,13 +42,13 @@ void func_001a4c60() {
     FPU_F0 = *(float*)(s3);  // Load float                      // 0x001a4ce4: lwc1 $f0, 0($s3)
     *(float*)(s1) = FPU_F0;  // Store float                     // 0x001a4ce8: swc1 $f0, 0($s1)
     FPU_F0 = *(float*)(s2);  // Load float                      // 0x001a4cec: lwc1 $f0, 0($s2)
-    func_001a4e30();  // 1a4e30                                // 0x001a4cf0: jal 0x1a4e30
+    func_001a4e30();  // 1a4e30                                 // 0x001a4cf0: jal 0x1a4e30
     *(float*)(s0) = FPU_F0;  // Store float                     // 0x001a4cf4: swc1 $f0, 0($s0)
-    func_001a4dc0();  // 1a4dc0                                // 0x001a4cf8: jal 0x1a4dc0
+    func_001a4dc0();  // 1a4dc0                                 // 0x001a4cf8: jal 0x1a4dc0
     a0 = sp + 0x80;                                             // 0x001a4cfc: addiu $a0, $sp, 0x80
     a0 = sp + 0x90;                                             // 0x001a4d00: addiu $a0, $sp, 0x90
     a1 = sp + 0x80;                                             // 0x001a4d04: addiu $a1, $sp, 0x80
-    func_001a4e30();  // 1a4e30                                // 0x001a4d08: jal 0x1a4e30
+    func_001a4e30();  // 1a4e30                                 // 0x001a4d08: jal 0x1a4e30
     a2 = sp + 0xa0;                                             // 0x001a4d0c: addiu $a2, $sp, 0xa0
     *(uint32_t*)((s4) + 0xc) = 0;                               // 0x001a4d10: sw $zero, 0xc($s4)
     v1 = 0x3f80 << 16;                                          // 0x001a4d14: lui $v1, 0x3f80
@@ -68,10 +73,12 @@ void func_001a4c60() {
     *(float*)((s4) + 0x24) = FPU_F0;  // Store float            // 0x001a4d60: swc1 $f0, 0x24($s4)
     FPU_F0 = *(float*)((sp) + 0x88);  // Load float             // 0x001a4d64: lwc1 $f0, 0x88($sp)
     *(float*)((s4) + 0x28) = FPU_F0;  // Store float            // 0x001a4d68: swc1 $f0, 0x28($s4)
-    /* FPU: xori.b $w1, $w0, 0xb4 */                            // 0x001a4d70: xori.b $w1, $w0, 0xb4
-    /* FPU: ld.b $w0, -0x4e($zero) */                           // 0x001a4d78: ld.b $w0, -0x4e($zero)
-    /* FPU: aver_u.h $w0, $w0, $w17 */                          // 0x001a4d7c: aver_u.h $w0, $w0, $w17
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001a4d80: xori.b $w0, $w0, 0xb0
+    ra = *(int64_t*)((sp) + 0x50);                              // 0x001a4d6c: ld $ra, 0x50($sp)
+    s4 = *(vec128_t*)((sp) + 0x40);                             // 0x001a4d70: lq $s4, 0x40($sp)
+    s3 = *(vec128_t*)((sp) + 0x30);                             // 0x001a4d74: lq $s3, 0x30($sp)
+    s2 = *(vec128_t*)((sp) + 0x20);                             // 0x001a4d78: lq $s2, 0x20($sp)
+    s1 = *(vec128_t*)((sp) + 0x10);                             // 0x001a4d7c: lq $s1, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001a4d80: lq $s0, 0($sp)
     return;                                                     // 0x001a4d84: jr $ra
     sp = sp + 0xb0;                                             // 0x001a4d88: addiu $sp, $sp, 0xb0
 }

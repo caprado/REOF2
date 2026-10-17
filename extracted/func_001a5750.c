@@ -8,10 +8,12 @@ void func_001a5750() {
     
     at = ((unsigned)a1 < (unsigned)a0) ? 1 : 0;                 // 0x001a5750: sltu $at, $a1, $a0
     if (at == 0) goto label_0x1a57a4;                           // 0x001a5754: beqz $at, 0x1a57a4
+    a3 = 0;                                                     // 0x001a5758: move $a3, $zero
     v1 = a1 + a2;                                               // 0x001a575c: addu $v1, $a1, $a2
     at = ((unsigned)a0 < (unsigned)v1) ? 1 : 0;                 // 0x001a5760: sltu $at, $a0, $v1
     if (at == 0) goto label_0x1a57a4;                           // 0x001a5764: beqz $at, 0x1a57a4
     v1 = a2 + -1;                                               // 0x001a5768: addiu $v1, $a2, -1
+    a3 = 0;                                                     // 0x001a576c: move $a3, $zero
     a0 = a0 + v1;                                               // 0x001a5770: addu $a0, $a0, $v1
     goto label_0x1a5790;                                        // 0x001a5774: b 0x1a5790
     a1 = a1 + v1;                                               // 0x001a5778: addu $a1, $a1, $v1
@@ -24,6 +26,7 @@ label_0x1a577c:
 label_0x1a5790:
     v1 = (a3 < a2) ? 1 : 0;                                     // 0x001a5790: slt $v1, $a3, $a2
     if (v1 != 0) goto label_0x1a577c;                           // 0x001a5794: bnez $v1, 0x1a577c
+    v1 = a1;                                                    // 0x001a5798: move $v1, $a1
     goto label_0x1a57cc;                                        // 0x001a579c: b 0x1a57cc
     /* nop */                                                   // 0x001a57a0: nop 
 label_0x1a57a4:
@@ -38,7 +41,7 @@ label_0x1a57ac:
     v1 = (a3 < a2) ? 1 : 0;                                     // 0x001a57c0: slt $v1, $a3, $a2
 label_0x1a57c4:
     if (v1 != 0) goto label_0x1a57ac;                           // 0x001a57c4: bnez $v1, 0x1a57ac
+    v1 = a1;                                                    // 0x001a57c8: move $v1, $a1
 label_0x1a57cc:
     return;                                                     // 0x001a57cc: jr $ra
-    /* nop */                                                   // 0x001a57d0: nop 
 }

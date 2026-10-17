@@ -7,9 +7,13 @@ void func_0017feb0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x30;                                            // 0x0017feb0: addiu $sp, $sp, -0x30
-    /* FPU: addu.qb $zero, $sp, $s1 */                          // 0x0017feb8: addu.qb $zero, $sp, $s1
+    *(uint64_t*)((sp) + 0x20) = ra;                             // 0x0017feb4: sd $ra, 0x20($sp)
+    *(vec128_t*)((sp) + 0x10) = s1;                             // 0x0017feb8: sq $s1, 0x10($sp)
+    s1 = a1;                                                    // 0x0017febc: move $s1, $a1
+    *(vec128_t*)(sp) = s0;                                      // 0x0017fec0: sq $s0, 0($sp)
     at = ((unsigned)a0 < (unsigned)s1) ? 1 : 0;                 // 0x0017fec4: sltu $at, $a0, $s1
     if (at == 0) goto label_0x17fef0;                           // 0x0017fec8: beqz $at, 0x17fef0
+    s0 = a0;                                                    // 0x0017fecc: move $s0, $a0
 label_0x17fed0:
     v0 = *(int32_t*)(s0);                                       // 0x0017fed0: lw $v0, 0($s0)
     /* call function at address in v0 */                        // 0x0017fed4: jalr $v0
@@ -20,8 +24,9 @@ label_0x17fed0:
     if (v1 != 0) goto label_0x17fed0;                           // 0x0017fee8: bnez $v1, 0x17fed0
     /* nop */                                                   // 0x0017feec: nop 
 label_0x17fef0:
-    /* FPU: aver_u.h $w0, $w0, $w17 */                          // 0x0017fef4: aver_u.h $w0, $w0, $w17
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x0017fef8: xori.b $w0, $w0, 0xb0
+    ra = *(int64_t*)((sp) + 0x20);                              // 0x0017fef0: ld $ra, 0x20($sp)
+    s1 = *(vec128_t*)((sp) + 0x10);                             // 0x0017fef4: lq $s1, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x0017fef8: lq $s0, 0($sp)
     return;                                                     // 0x0017fefc: jr $ra
     sp = sp + 0x30;                                             // 0x0017ff00: addiu $sp, $sp, 0x30
 }

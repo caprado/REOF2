@@ -6,22 +6,38 @@ void func_00126788() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0, local_60;
-    
     sp = sp + -0x60;                                            // 0x00126788: addiu $sp, $sp, -0x60
+    *(uint64_t*)((sp) + 0x20) = s2;                             // 0x0012678c: sd $s2, 0x20($sp)
+    s2 = a3;                                                    // 0x00126790: move $s2, $a3
+    *(uint64_t*)((sp) + 0x10) = s0;                             // 0x00126794: sd $s0, 0x10($sp)
+    s0 = a0;                                                    // 0x00126798: move $s0, $a0
+    *(uint64_t*)((sp) + 0x18) = s1;                             // 0x0012679c: sd $s1, 0x18($sp)
+    s1 = a1;                                                    // 0x001267a0: move $s1, $a1
+    *(uint64_t*)((sp) + 0x28) = s3;                             // 0x001267a4: sd $s3, 0x28($sp)
+    s3 = a2;                                                    // 0x001267a8: move $s3, $a2
+    *(uint64_t*)((sp) + 0x30) = s4;                             // 0x001267ac: sd $s4, 0x30($sp)
+    s4 = t1;                                                    // 0x001267b0: move $s4, $t1
+    *(uint64_t*)((sp) + 0x38) = s5;                             // 0x001267b4: sd $s5, 0x38($sp)
+    s5 = t2;                                                    // 0x001267b8: move $s5, $t2
+    *(uint64_t*)((sp) + 0x40) = s6;                             // 0x001267bc: sd $s6, 0x40($sp)
+    s6 = t0;                                                    // 0x001267c0: move $s6, $t0
+    *(uint64_t*)((sp) + 0x48) = s7;                             // 0x001267c4: sd $s7, 0x48($sp)
+    s7 = t3;                                                    // 0x001267c8: move $s7, $t3
+    *(uint64_t*)((sp) + 0x50) = ra;                             // 0x001267cc: sd $ra, 0x50($sp)
     a3 = sp + 1;                                                // 0x001267d0: addiu $a3, $sp, 1
     *(uint16_t*)(s2) = 0;                                       // 0x001267d4: sh $zero, 0($s2)
-    func_001265d8();  // 1265d8                                // 0x001267d8: jal 0x1265d8
-    /* bnezl $v0, 0x1269c0 */                                   // 0x001267e0: bnezl $v0, 0x1269c0
-    v1 = local_0;                                               // 0x001267e8: lbu $v1, 0($sp)
+    func_001265d8();  // 1265d8                                 // 0x001267d8: jal 0x1265d8
+    a2 = sp;                                                    // 0x001267dc: move $a2, $sp
+    if (v0 != 0) { s0 = *(int64_t*)((sp) + 0x10); goto label_0x1269c0; }  // 0x001267e0: bnezl $v0, 0x1269c0
+    /* (delay slot executed only when the branch above is taken) */  // 0x001267e4: ld $s0, 0x10($sp)
+    v1 = *(uint8_t*)(sp);                                       // 0x001267e8: lbu $v1, 0($sp)
     a2 = 0x30;                                                  // 0x001267ec: addiu $a2, $zero, 0x30
     a0 = 0x3c;                                                  // 0x001267f0: addiu $a0, $zero, 0x3c
     a3 = v1 ^ 4;                                                // 0x001267f4: xori $a3, $v1, 4
     if (a3 == 0) a2 = a0;                                       // 0x001267f8: movz $a2, $a0, $a3
     v1 = (s1 < a2) ? 1 : 0;                                     // 0x001267fc: slt $v1, $s1, $a2
-    /* bnezl $v1, 0x1269bc */                                   // 0x00126800: bnezl $v1, 0x1269bc
-    v0 = -1;                                                    // 0x00126804: addiu $v0, $zero, -1
+    if (v1 != 0) { v0 = -1; goto label_0x1269bc; }              // 0x00126800: bnezl $v1, 0x1269bc
+    /* (delay slot executed only when the branch above is taken) */  // 0x00126804: addiu $v0, $zero, -1
     v1 = *(uint16_t*)(s0);                                      // 0x00126808: lhu $v1, 0($s0)
     a1 = 0 | 0x8000;                                            // 0x0012680c: ori $a1, $zero, 0x8000
     a0 = v1 << 8;                                               // 0x00126810: sll $a0, $v1, 8
@@ -130,11 +146,21 @@ label_0x1268c8:
     a1 = a1 & t1;                                               // 0x001269a0: and $a1, $a1, $t1
     a2 = a2 & 0xff00;                                           // 0x001269a4: andi $a2, $a2, 0xff00
     v1 = v1 | a0;                                               // 0x001269a8: or $v1, $v1, $a0
-    a0 = local_60;                                              // 0x001269ac: lw $a0, 0x60($sp)
+    a0 = *(int32_t*)((sp) + 0x60);                              // 0x001269ac: lw $a0, 0x60($sp)
     a1 = a1 | a2;                                               // 0x001269b0: or $a1, $a1, $a2
     v1 = v1 | a1;                                               // 0x001269b4: or $v1, $v1, $a1
     *(uint32_t*)(a0) = v1;                                      // 0x001269b8: sw $v1, 0($a0)
 label_0x1269bc:
+    s0 = *(int64_t*)((sp) + 0x10);                              // 0x001269bc: ld $s0, 0x10($sp)
+label_0x1269c0:
+    s1 = *(int64_t*)((sp) + 0x18);                              // 0x001269c0: ld $s1, 0x18($sp)
+    s2 = *(int64_t*)((sp) + 0x20);                              // 0x001269c4: ld $s2, 0x20($sp)
+    s3 = *(int64_t*)((sp) + 0x28);                              // 0x001269c8: ld $s3, 0x28($sp)
+    s4 = *(int64_t*)((sp) + 0x30);                              // 0x001269cc: ld $s4, 0x30($sp)
+    s5 = *(int64_t*)((sp) + 0x38);                              // 0x001269d0: ld $s5, 0x38($sp)
+    s6 = *(int64_t*)((sp) + 0x40);                              // 0x001269d4: ld $s6, 0x40($sp)
+    s7 = *(int64_t*)((sp) + 0x48);                              // 0x001269d8: ld $s7, 0x48($sp)
+    ra = *(int64_t*)((sp) + 0x50);                              // 0x001269dc: ld $ra, 0x50($sp)
     return;                                                     // 0x001269e0: jr $ra
     sp = sp + 0x60;                                             // 0x001269e4: addiu $sp, $sp, 0x60
 }

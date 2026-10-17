@@ -12,7 +12,7 @@ void func_001ae770() {
     v1 = g_003137cc;  // Global at 0x003137cc                   // 0x001ae778: lbu $v1, 0x37cc($at)
     at = (v1 < 6) ? 1 : 0;                                      // 0x001ae77c: slti $at, $v1, 6
     if (at != 0) goto label_0x1ae78c;                           // 0x001ae780: bnez $at, 0x1ae78c
-    a1 = a1 + 0x37a0;                                           // 0x001ae784: addiu $a1, $a1, 0x37a0
+    a1 = 0x003137a0;  // a1 + 0x37a0                            // 0x001ae784: addiu $a1, $a1, 0x37a0
     g_003137cc = 0;  // Global at 0x003137cc                    // 0x001ae788: sb $zero, 0x2c($a1)
 label_0x1ae78c:
     v1 = g_003137cf;  // Global at 0x003137cf                   // 0x001ae78c: lbu $v1, 0x2f($a1)
@@ -62,5 +62,4 @@ label_0x1ae820:
     g_003137d0 = v1;  // Global at 0x003137d0                   // 0x001ae820: sb $v1, 0x30($a1)
 label_0x1ae824:
     return;                                                     // 0x001ae824: jr $ra
-    /* nop */                                                   // 0x001ae828: nop 
 }

@@ -8,5 +8,5 @@ void func_0017e0c8() {
     
     v0 = 0x23 << 16;                                            // 0x0017e0c8: lui $v0, 0x23
     return;                                                     // 0x0017e0cc: jr $ra
-    v0 = &str_00229d48;  // "<SUDPS_>"                          // 0x0017e0d0: addiu $v0, $v0, -0x62b8
+    v0 = 0x00229d48;  // v0 + -0x62b8                           // 0x0017e0d0: addiu $v0, $v0, -0x62b8
 }

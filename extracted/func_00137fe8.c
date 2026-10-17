@@ -11,10 +11,13 @@ void func_00137fe8() {
     v1 = g_002021fc;  // Global at 0x002021fc                   // 0x00137ff0: lw $v1, 0x21fc($v0)
     a0 = 1;                                                     // 0x00137ff4: addiu $a0, $zero, 1
     if (v1 != a0) goto label_0x138010;                          // 0x00137ff8: bne $v1, $a0, 0x138010
-    return func_00141480();  // Tail call                        // 0x00138004: j 0x141468
+    *(uint64_t*)(sp) = ra;                                      // 0x00137ffc: sd $ra, 0($sp)
+    ra = *(int64_t*)(sp);                                       // 0x00138000: ld $ra, 0($sp)
+    return func_00141468();  // Tail call                       // 0x00138004: j 0x141468
     sp = sp + 0x10;                                             // 0x00138008: addiu $sp, $sp, 0x10
     /* nop */                                                   // 0x0013800c: nop 
 label_0x138010:
+    ra = *(int64_t*)(sp);                                       // 0x00138010: ld $ra, 0($sp)
     return;                                                     // 0x00138014: jr $ra
     sp = sp + 0x10;                                             // 0x00138018: addiu $sp, $sp, 0x10
 }

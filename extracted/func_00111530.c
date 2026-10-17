@@ -6,15 +6,15 @@ void func_00111530() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0, local_4, local_8, local_c;
-    
     sp = sp + -0x20;                                            // 0x00111530: addiu $sp, $sp, -0x20
-    local_0 = a0;                                               // 0x00111534: sw $a0, 0($sp)
-    local_4 = a1;                                               // 0x00111540: sw $a1, 4($sp)
-    local_8 = a2;                                               // 0x00111544: sw $a2, 8($sp)
-    func_00111418();  // 111418                                // 0x00111548: jal 0x111418
-    local_c = a3;                                               // 0x0011154c: sw $a3, 0xc($sp)
+    *(uint32_t*)(sp) = a0;                                      // 0x00111534: sw $a0, 0($sp)
+    a0 = sp;                                                    // 0x00111538: move $a0, $sp
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x0011153c: sd $ra, 0x10($sp)
+    *(uint32_t*)((sp) + 4) = a1;                                // 0x00111540: sw $a1, 4($sp)
+    *(uint32_t*)((sp) + 8) = a2;                                // 0x00111544: sw $a2, 8($sp)
+    func_00111418();  // 111418                                 // 0x00111548: jal 0x111418
+    *(uint32_t*)((sp) + 0xc) = a3;                              // 0x0011154c: sw $a3, 0xc($sp)
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00111550: ld $ra, 0x10($sp)
     return;                                                     // 0x00111554: jr $ra
     sp = sp + 0x20;                                             // 0x00111558: addiu $sp, $sp, 0x20
 }

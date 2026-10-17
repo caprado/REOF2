@@ -2,64 +2,60 @@
 #include "../game/game_data.h"
 #include <string.h>
 
-#define AUDIO_CHANNEL_COUNT 3
-
 static uint32_t s_audioChannelsInitialized = 0;
-static AudioChannelInfo s_audioChannels[AUDIO_CHANNEL_COUNT];
-static void* s_audioChannelHandles[AUDIO_CHANNEL_COUNT] = {NULL};
 
 /**
  * @category audio/init
  * @status complete
  * @original func_001ad600
  * @address 0x001ad600
- * @description Initializes audio channels for sound playback. Sets up 3 audio
- *              channels with volume settings based on global BGM/SE volume configuration.
- *              Channel 0 uses BGM volume (0x3137a9), channels 1-2 use SE volume (0x3137aa).
+ * @description Initializes the three ADX stream channels (table 0x2aa820, handles 0x2aa878).
+ *              Channel 0 is the BGM channel and takes the BGM volume (0x3137a9), channels 1-2
+ *              take the SE volume (0x3137aa), both scaled to 0..127. Returns -1 and shuts the
+ *              channels down when they were already initialized.
  * @windows_compatibility high
  * @author caprado
  */
 int32_t initializeAudioChannels(void) {
+    int32_t channelIndex;
+
     if (s_audioChannelsInitialized != 0) {
         shutdownAudioChannels();
         return -1;
     }
 
-    memset(s_audioChannels, 0, sizeof(s_audioChannels));
-
-    for (int32_t i = 0; i < AUDIO_CHANNEL_COUNT; i++) {
-        s_audioChannelHandles[i] = NULL;
+    memset(g_adxChannel, 0, sizeof(g_adxChannel));
+    for (channelIndex = 0; channelIndex < ADX_CHANNEL_COUNT; channelIndex++) {
+        g_adxHandle[channelIndex] = NULL;
     }
 
-    for (int32_t channelIndex = 0; channelIndex < AUDIO_CHANNEL_COUNT; channelIndex++) {
-        AudioChannelInfo* channel = &s_audioChannels[channelIndex];
-
-        channel->flags = 0;
-        channel->channelType = (channelIndex == 0) ? 0 : 1;
-
+    for (channelIndex = 0; channelIndex < ADX_CHANNEL_COUNT; channelIndex++) {
+        AdxStreamChannel* channel = &g_adxChannel[channelIndex];
         uint8_t volumePercent = (channelIndex == 0) ? g_game.bgmVolume : g_game.seVolume;
         int32_t volumeScaled = (volumePercent * 127) / 100;
 
-        channel->volumeLeft = volumeScaled;
-        channel->volumeRight = volumeScaled;
-        channel->reserved = 0;
-        channel->volumeFloat = (float)(volumePercent * 127) / 100.0f;
+        channel->active = 0;
+        channel->channelType = (channelIndex == 0) ? 0 : 1;
+        channel->currentVolume = volumeScaled;
+        channel->volume = volumeScaled;
+        channel->fadeDelta = 0.0f;
+        channel->fadePosition = (float)(volumePercent * 127) / 100.0f;
 
-        // TODO: Create actual audio handle with Windows audio backend
-        s_audioChannelHandles[channelIndex] = (void*)(uintptr_t)(channelIndex + 1);
+        // PS2: a CRI ADX stream handle from the IOP library. Windows: a non-NULL marker; the
+        // media player (src/media/video_player.c) carries the actual stream.
+        g_adxHandle[channelIndex] = (void*)(uintptr_t)(channelIndex + 1);
     }
 
     s_audioChannelsInitialized = 1;
-
     return 0;
 }
 
 void shutdownAudioChannels(void) {
-    // Original: func_001adbe0(2) - loops 3 channels, clears flags, destroys handles
-    for (int32_t i = 0; i < AUDIO_CHANNEL_COUNT; i++) {
-        s_audioChannels[i].flags = 0;
-        // TODO: Release actual audio handle with Windows audio backend
-        s_audioChannelHandles[i] = NULL;
+    int32_t i;
+    // Original: func_001adbe0 - loops 3 channels, clears flags, releases handles
+    for (i = 0; i < ADX_CHANNEL_COUNT; i++) {
+        g_adxChannel[i].active = 0;
+        g_adxHandle[i] = NULL;
     }
     s_audioChannelsInitialized = 0;
 }
@@ -73,15 +69,15 @@ void setAudioChannelsInitialized(uint32_t value) {
 }
 
 AudioChannelInfo* getAudioChannelInfo(int32_t channelIndex) {
-    if (channelIndex < 0 || channelIndex >= AUDIO_CHANNEL_COUNT) {
+    if (channelIndex < 0 || channelIndex >= ADX_CHANNEL_COUNT) {
         return NULL;
     }
-    return &s_audioChannels[channelIndex];
+    return &g_adxChannel[channelIndex];
 }
 
 void* getAudioChannelHandle(int32_t channelIndex) {
-    if (channelIndex < 0 || channelIndex >= AUDIO_CHANNEL_COUNT) {
+    if (channelIndex < 0 || channelIndex >= ADX_CHANNEL_COUNT) {
         return NULL;
     }
-    return s_audioChannelHandles[channelIndex];
+    return g_adxHandle[channelIndex];
 }

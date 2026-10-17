@@ -27,5 +27,4 @@ label_0x1a127c:
     v0 = v1 - v0;                                               // 0x001a1294: subu $v0, $v1, $v0
 label_0x1a1298:
     return;                                                     // 0x001a1298: jr $ra
-    /* nop */                                                   // 0x001a129c: nop 
 }

@@ -6,6 +6,7 @@ void func_001024b8() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v1 = VPU_VI29;                                              // 0x001024b8: cfc2 $v1, $vi29
     v0 = v1 & 0x200;                                            // 0x001024bc: andi $v0, $v1, 0x200
     if (v0 == 0) goto label_0x1024d0;                           // 0x001024c0: beqz $v0, 0x1024d0
     v0 = v1 & 0x400;                                            // 0x001024c4: andi $v0, $v1, 0x400
@@ -26,4 +27,5 @@ label_0x1024f0:
     if (v0 == 0) v1 = 0;                                        // 0x001024f4: movz $v1, $zero, $v0
 label_0x1024f8:
     return;                                                     // 0x001024f8: jr $ra
+    v0 = v1;                                                    // 0x001024fc: move $v0, $v1
 }

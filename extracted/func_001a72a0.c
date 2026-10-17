@@ -15,8 +15,10 @@ void func_001a72a0() {
     t3 = a1 >> 4;                                               // 0x001a72b8: sra $t3, $a1, 4
     t2 = 0x4f00 << 16;                                          // 0x001a72bc: lui $t2, 0x4f00
     a1 = a1 >> 0x14;                                            // 0x001a72c0: sra $a1, $a1, 0x14
-    v1 = v1 + 0xf80;                                            // 0x001a72c4: addiu $v1, $v1, 0xf80
+    v1 = 0x002a0f80;  // v1 + 0xf80                             // 0x001a72c4: addiu $v1, $v1, 0xf80
     a1 = a0 | a1;                                               // 0x001a72c8: or $a1, $a0, $a1
+    a0 = (int64_t)t3 << 0x28;                                   // 0x001a72cc: dsll32 $a0, $t3, 8
+    a0 = (uint64_t)a0 >> 0x28;                                  // 0x001a72d0: dsrl32 $a0, $a0, 8
     t3 = a0 | t2;                                               // 0x001a72d4: or $t3, $a0, $t2
     a0 = t4 << 1;                                               // 0x001a72d8: sll $a0, $t4, 1
     t2 = a0 + t4;                                               // 0x001a72dc: addu $t2, $a0, $t4
@@ -24,9 +26,9 @@ void func_001a72a0() {
     a0 = t4 + 1;                                                // 0x001a72e4: addiu $a0, $t4, 1
     t2 = v1 + t2;                                               // 0x001a72e8: addu $t2, $v1, $t2
     t4 = a0 & 0x1f;                                             // 0x001a72ec: andi $t4, $a0, 0x1f
-    g_4f000000 = t3;  // Global at 0x4f000000                   // 0x001a72f0: sw $t3, 0($t2)
+    *(uint32_t*)(t2) = t3;                                      // 0x001a72f0: sw $t3, 0($t2)
     if (a0 >= 0) goto label_0x1a7308;                           // 0x001a72f4: bgez $a0, 0x1a7308
-    g_4f000004 = a1;  // Global at 0x4f000004                   // 0x001a72f8: sw $a1, 4($t2)
+    *(uint32_t*)((t2) + 4) = a1;                                // 0x001a72f8: sw $a1, 4($t2)
     if (t4 == 0) goto label_0x1a730c;                           // 0x001a72fc: beqz $t4, 0x1a730c
     a1 = a3 + 0xf;                                              // 0x001a7300: addiu $a1, $a3, 0xf
     t4 = t4 + -0x20;                                            // 0x001a7304: addiu $t4, $t4, -0x20
@@ -41,14 +43,16 @@ label_0x1a730c:
     a0 = t4 + 1;                                                // 0x001a7320: addiu $a0, $t4, 1
     a1 = a3 >> 4;                                               // 0x001a7324: sra $a1, $a3, 4
     t3 = v1 + t2;                                               // 0x001a7328: addu $t3, $v1, $t2
+    t2 = (int64_t)a1 << 0x28;                                   // 0x001a732c: dsll32 $t2, $a1, 8
     a1 = a3 >> 0x14;                                            // 0x001a7330: sra $a1, $a3, 0x14
+    t2 = (uint64_t)t2 >> 0x28;                                  // 0x001a7334: dsrl32 $t2, $t2, 8
     a3 = 0x4f00 << 16;                                          // 0x001a7338: lui $a3, 0x4f00
     a1 = a2 | a1;                                               // 0x001a733c: or $a1, $a2, $a1
     a3 = t2 | a3;                                               // 0x001a7340: or $a3, $t2, $a3
     a2 = a0 & 0x1f;                                             // 0x001a7344: andi $a2, $a0, 0x1f
-    g_4f00000f = a3;  // Global at 0x4f00000f                   // 0x001a7348: sw $a3, 0($t3)
+    *(uint32_t*)(t3) = a3;                                      // 0x001a7348: sw $a3, 0($t3)
     if (a0 >= 0) goto label_0x1a7360;                           // 0x001a734c: bgez $a0, 0x1a7360
-    g_4f000013 = a1;  // Global at 0x4f000013                   // 0x001a7350: sw $a1, 4($t3)
+    *(uint32_t*)((t3) + 4) = a1;                                // 0x001a7350: sw $a1, 4($t3)
     if (a2 == 0) goto label_0x1a7364;                           // 0x001a7354: beqz $a2, 0x1a7364
     a1 = t1 + 0xf;                                              // 0x001a7358: addiu $a1, $t1, 0xf
     a2 = a2 + -0x20;                                            // 0x001a735c: addiu $a2, $a2, -0x20
@@ -63,14 +67,16 @@ label_0x1a7364:
     a2 = a1 << 2;                                               // 0x001a7378: sll $a2, $a1, 2
     a3 = v1 + a2;                                               // 0x001a737c: addu $a3, $v1, $a2
     a1 = t1 >> 4;                                               // 0x001a7380: sra $a1, $t1, 4
+    a2 = (int64_t)a1 << 0x28;                                   // 0x001a7384: dsll32 $a2, $a1, 8
     v1 = t1 >> 0x14;                                            // 0x001a7388: sra $v1, $t1, 0x14
+    a2 = (uint64_t)a2 >> 0x28;                                  // 0x001a738c: dsrl32 $a2, $a2, 8
     a1 = 0x4f00 << 16;                                          // 0x001a7390: lui $a1, 0x4f00
     a2 = a2 | a1;                                               // 0x001a7394: or $a2, $a2, $a1
     a1 = t0 | v1;                                               // 0x001a7398: or $a1, $t0, $v1
-    g_4f000000 = a2;  // Global at 0x4f000000                   // 0x001a739c: sw $a2, 0($a3)
+    *(uint32_t*)(a3) = a2;                                      // 0x001a739c: sw $a2, 0($a3)
     v1 = a0 & 0x1f;                                             // 0x001a73a0: andi $v1, $a0, 0x1f
     if (a0 >= 0) goto label_0x1a73b8;                           // 0x001a73a4: bgez $a0, 0x1a73b8
-    g_4f000004 = a1;  // Global at 0x4f000004                   // 0x001a73a8: sw $a1, 4($a3)
+    *(uint32_t*)((a3) + 4) = a1;                                // 0x001a73a8: sw $a1, 4($a3)
     if (v1 == 0) goto label_0x1a73b8;                           // 0x001a73ac: beqz $v1, 0x1a73b8
     /* nop */                                                   // 0x001a73b0: nop 
     v1 = v1 + -0x20;                                            // 0x001a73b4: addiu $v1, $v1, -0x20

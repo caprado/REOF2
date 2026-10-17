@@ -6,20 +6,30 @@ void func_0012ae18() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0;
-    
     sp = sp + -0x50;                                            // 0x0012ae18: addiu $sp, $sp, -0x50
+    *(uint64_t*)((sp) + 0x30) = s0;                             // 0x0012ae1c: sd $s0, 0x30($sp)
+    s0 = a0;                                                    // 0x0012ae20: move $s0, $a0
+    *(uint64_t*)((sp) + 0x38) = s1;                             // 0x0012ae24: sd $s1, 0x38($sp)
+    s1 = 0;                                                     // 0x0012ae28: move $s1, $zero
     if (s0 == 0) goto label_0x12ae60;                           // 0x0012ae2c: beqz $s0, 0x12ae60
-    iReferThreadStatus();  // 0x1141e0                          // 0x0012ae34: jal 0x1141e0
-    v1 = local_0;                                               // 0x0012ae3c: lw $v1, 0($sp)
+    *(uint64_t*)((sp) + 0x40) = ra;                             // 0x0012ae30: sd $ra, 0x40($sp)
+    func_001141e0();  // 1141e0                                 // 0x0012ae34: jal 0x1141e0
+    a1 = sp;                                                    // 0x0012ae38: move $a1, $sp
+    v1 = *(int32_t*)(sp);                                       // 0x0012ae3c: lw $v1, 0($sp)
     v0 = 8;                                                     // 0x0012ae40: addiu $v0, $zero, 8
     if (v1 == v0) goto label_0x12ae60;                          // 0x0012ae44: beq $v1, $v0, 0x12ae60
     a0 = 0xc;                                                   // 0x0012ae48: addiu $a0, $zero, 0xc
-    if (v1 == a0) goto label_0x12ae64;                          // 0x0012ae4c: beql $v1, $a0, 0x12ae64
-    _iSuspendThread();  // 0x114250                             // 0x0012ae54: jal 0x114250
+    if (v1 == a0) { v0 = s1; goto label_0x12ae64; }             // 0x0012ae4c: beql $v1, $a0, 0x12ae64
+    /* (delay slot executed only when the branch above is taken) */  // 0x0012ae50: move $v0, $s1
+    func_00114250();  // 114250                                 // 0x0012ae54: jal 0x114250
+    a0 = s0;                                                    // 0x0012ae58: move $a0, $s0
+    s1 = v0;                                                    // 0x0012ae5c: move $s1, $v0
 label_0x12ae60:
+    v0 = s1;                                                    // 0x0012ae60: move $v0, $s1
 label_0x12ae64:
+    s0 = *(int64_t*)((sp) + 0x30);                              // 0x0012ae64: ld $s0, 0x30($sp)
+    s1 = *(int64_t*)((sp) + 0x38);                              // 0x0012ae68: ld $s1, 0x38($sp)
+    ra = *(int64_t*)((sp) + 0x40);                              // 0x0012ae6c: ld $ra, 0x40($sp)
     return;                                                     // 0x0012ae70: jr $ra
     sp = sp + 0x50;                                             // 0x0012ae74: addiu $sp, $sp, 0x50
 }

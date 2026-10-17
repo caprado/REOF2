@@ -10,6 +10,7 @@ void func_001a3230() {
     if (a1 == v0) goto label_0x1a328c;                          // 0x001a3234: beq $a1, $v0, 0x1a328c
     /* nop */                                                   // 0x001a3238: nop 
     v1 = *(int32_t*)((a0) + 4);                                 // 0x001a323c: lw $v1, 4($a0)
+    a3 = 0;                                                     // 0x001a3240: move $a3, $zero
     goto label_0x1a3278;                                        // 0x001a3244: b 0x1a3278
     a0 = a0 + 0xc;                                              // 0x001a3248: addiu $a0, $a0, 0xc
 label_0x1a324c:
@@ -17,6 +18,7 @@ label_0x1a324c:
     if (v0 != a1) goto label_0x1a326c;                          // 0x001a3250: bne $v0, $a1, 0x1a326c
     /* nop */                                                   // 0x001a3254: nop 
     if (a2 != 0) goto label_0x1a3268;                           // 0x001a3258: bnez $a2, 0x1a3268
+    v0 = a0;                                                    // 0x001a325c: move $v0, $a0
     goto label_0x1a32d0;                                        // 0x001a3260: b 0x1a32d0
     /* nop */                                                   // 0x001a3264: nop 
 label_0x1a3268:
@@ -30,6 +32,7 @@ label_0x1a3278:
     if (v0 != 0) goto label_0x1a324c;                           // 0x001a327c: bnez $v0, 0x1a324c
     /* nop */                                                   // 0x001a3280: nop 
     goto label_0x1a32d0;                                        // 0x001a3284: b 0x1a32d0
+    v0 = 0;                                                     // 0x001a3288: move $v0, $zero
 label_0x1a328c:
     v0 = *(int32_t*)((a0) + 4);                                 // 0x001a328c: lw $v0, 4($a0)
     at = ((unsigned)a2 < (unsigned)v0) ? 1 : 0;                 // 0x001a3290: sltu $at, $a2, $v0
@@ -37,6 +40,7 @@ label_0x1a328c:
     /* nop */                                                   // 0x001a3298: nop 
     a0 = a0 + 0xc;                                              // 0x001a329c: addiu $a0, $a0, 0xc
     goto label_0x1a32b4;                                        // 0x001a32a0: b 0x1a32b4
+    v1 = 0;                                                     // 0x001a32a4: move $v1, $zero
 label_0x1a32a8:
     v0 = *(int32_t*)((a0) + 8);                                 // 0x001a32a8: lw $v0, 8($a0)
     v1 = v1 + 1;                                                // 0x001a32ac: addiu $v1, $v1, 1
@@ -47,8 +51,9 @@ label_0x1a32b4:
     if (v0 != 0) goto label_0x1a32a8;                           // 0x001a32bc: bnez $v0, 0x1a32a8
     /* nop */                                                   // 0x001a32c0: nop 
     goto label_0x1a32d0;                                        // 0x001a32c4: b 0x1a32d0
+    v0 = a0;                                                    // 0x001a32c8: move $v0, $a0
 label_0x1a32cc:
+    v0 = 0;                                                     // 0x001a32cc: move $v0, $zero
 label_0x1a32d0:
     return;                                                     // 0x001a32d0: jr $ra
-    /* nop */                                                   // 0x001a32d4: nop 
 }

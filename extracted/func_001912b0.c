@@ -6,10 +6,13 @@ void func_001912b0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    /* FPU: andi.b $w0, $w0, 0xa6 */                            // 0x001912b0: andi.b $w0, $w0, 0xa6
-    /* FPU: adds_a.h $w0, $w0, $w7 */                           // 0x001912b4: adds_a.h $w0, $w0, $w7
-    /* FPU: ld.b $w0, 0xa8($zero) */                            // 0x001912b8: ld.b $w0, 0xa8($zero)
-    /* FPU: addu.qb $zero, $a0, $a3 */                          // 0x001912c4: addu.qb $zero, $a0, $a3
+    a2 = *(vec128_t*)(a1);                                      // 0x001912b0: lq $a2, 0($a1)
+    a3 = *(vec128_t*)((a1) + 0x10);                             // 0x001912b4: lq $a3, 0x10($a1)
+    t0 = *(vec128_t*)((a1) + 0x20);                             // 0x001912b8: lq $t0, 0x20($a1)
+    t1 = *(vec128_t*)((a1) + 0x30);                             // 0x001912bc: lq $t1, 0x30($a1)
+    *(vec128_t*)(a0) = a2;                                      // 0x001912c0: sq $a2, 0($a0)
+    *(vec128_t*)((a0) + 0x10) = a3;                             // 0x001912c4: sq $a3, 0x10($a0)
+    *(vec128_t*)((a0) + 0x20) = t0;                             // 0x001912c8: sq $t0, 0x20($a0)
     return;                                                     // 0x001912cc: jr $ra
-    /* FPU: dpa.w.ph $ac0, $a0, $t1 */                          // 0x001912d0: dpa.w.ph $ac0, $a0, $t1
+    *(vec128_t*)((a0) + 0x30) = t1;                             // 0x001912d0: sq $t1, 0x30($a0)
 }

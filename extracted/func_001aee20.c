@@ -7,6 +7,8 @@ void func_001aee20() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    t1 = 0;                                                     // 0x001aee20: move $t1, $zero
+    t0 = 0;                                                     // 0x001aee24: move $t0, $zero
 label_0x1aee28:
     if (t0 != 0) goto label_0x1aee40;                           // 0x001aee28: bnez $t0, 0x1aee40
     v1 = t1 & t0;                                               // 0x001aee2c: and $v1, $t1, $t0
@@ -66,5 +68,4 @@ label_0x1aeedc:
     /* nop */                                                   // 0x001aeee0: nop 
 label_0x1aeee4:
     return;                                                     // 0x001aeee4: jr $ra
-    /* nop */                                                   // 0x001aeee8: nop 
 }

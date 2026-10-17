@@ -6,32 +6,33 @@ void func_001c1118() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    // Stack local variables
-    uint32_t local_0, local_4;
-    
     sp = sp + -0x20;                                            // 0x001c1118: addiu $sp, $sp, -0x20
-    func_001c0f20();  // 1c0f20                                // 0x001c1120: jal 0x1c0f20
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001c111c: sd $ra, 0x10($sp)
+    func_001c0f20();  // 1c0f20                                 // 0x001c1120: jal 0x1c0f20
     /* nop */                                                   // 0x001c1124: nop 
     if (v0 == 0) goto label_0x1c1138;                           // 0x001c1128: beqz $v0, 0x1c1138
     v0 = 0x22 << 16;                                            // 0x001c112c: lui $v0, 0x22
     goto label_0x1c1174;                                        // 0x001c1130: b 0x1c1174
-    v0 = g_0021d096;  // Global at 0x0021d096                   // 0x001c1134: lbu $v0, -0x2f6a($v0)
+    v0 = *(uint8_t*)((v0) + -0x2f6a);                           // 0x001c1134: lbu $v0, -0x2f6a($v0)
 label_0x1c1138:
-    FlushCache();  // 0x114390                                  // 0x001c1138: jal 0x114390
-    v0 = local_0;                                               // 0x001c1140: lw $v0, 0($sp)
+    func_00114390();  // 114390                                 // 0x001c1138: jal 0x114390
+    a0 = sp;                                                    // 0x001c113c: move $a0, $sp
+    v0 = *(int32_t*)(sp);                                       // 0x001c1140: lw $v0, 0($sp)
     v0 = (unsigned)v0 >> 0xd;                                   // 0x001c1144: srl $v0, $v0, 0xd
     v0 = v0 & 7;                                                // 0x001c1148: andi $v0, $v0, 7
     if (v0 != 0) goto label_0x1c115c;                           // 0x001c114c: bnez $v0, 0x1c115c
     a0 = sp | 4;                                                // 0x001c1150: ori $a0, $sp, 4
     goto label_0x1c1174;                                        // 0x001c1154: b 0x1c1174
+    v0 = 0;                                                     // 0x001c1158: move $v0, $zero
 label_0x1c115c:
     a1 = 1;                                                     // 0x001c115c: addiu $a1, $zero, 1
-    GsPutIMR();  // 0x1145f0                                    // 0x001c1160: jal 0x1145f0
+    func_001145f0();  // 1145f0                                 // 0x001c1160: jal 0x1145f0
     a2 = 1;                                                     // 0x001c1164: addiu $a2, $zero, 1
-    v1 = local_4;                                               // 0x001c1168: lbu $v1, 4($sp)
+    v1 = *(uint8_t*)((sp) + 4);                                 // 0x001c1168: lbu $v1, 4($sp)
     v1 = (unsigned)v1 >> 4;                                     // 0x001c116c: srl $v1, $v1, 4
     v0 = v1 & 1;                                                // 0x001c1170: andi $v0, $v1, 1
 label_0x1c1174:
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001c1174: ld $ra, 0x10($sp)
     return;                                                     // 0x001c1178: jr $ra
     sp = sp + 0x20;                                             // 0x001c117c: addiu $sp, $sp, 0x20
 }

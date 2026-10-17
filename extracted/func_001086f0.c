@@ -18,6 +18,7 @@ void func_001086f0() {
     t1 = v0 + v1;                                               // 0x00108714: addu $t1, $v0, $v1
     a3 = a3 + -4;                                               // 0x00108718: addiu $a3, $a3, -4
     /* nop */                                                   // 0x0010871c: nop 
+label_0x108720:
     t1 = t1 + -4;                                               // 0x00108720: addiu $t1, $t1, -4
     a1 = *(int32_t*)(a3);                                       // 0x00108724: lw $a1, 0($a3)
     a2 = 1;                                                     // 0x00108728: addiu $a2, $zero, 1
@@ -27,9 +28,9 @@ void func_001086f0() {
     v1 = ((unsigned)a1 < (unsigned)a0) ? 1 : 0;                 // 0x00108738: sltu $v1, $a1, $a0
     if (a1 != a0) goto label_0x108750;                          // 0x0010873c: bne $a1, $a0, 0x108750
     if (v1 == 0) v0 = a2;                                       // 0x00108740: movz $v0, $a2, $v1
-    /* bnezl $t0, 0x108720 */                                   // 0x00108744: bnezl $t0, 0x108720
-    a3 = a3 + -4;                                               // 0x00108748: addiu $a3, $a3, -4
+    if (t0 != 0) { a3 = a3 + -4; goto label_0x108720; }         // 0x00108744: bnezl $t0, 0x108720
+    /* (delay slot executed only when the branch above is taken) */  // 0x00108748: addiu $a3, $a3, -4
+    v0 = 0;                                                     // 0x0010874c: move $v0, $zero
 label_0x108750:
     return;                                                     // 0x00108750: jr $ra
-    /* nop */                                                   // 0x00108754: nop 
 }

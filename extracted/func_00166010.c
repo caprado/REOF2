@@ -7,14 +7,26 @@ void func_00166010() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x00166010: addiu $sp, $sp, -0x20
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x00166014: sd $s1, 8($sp)
+    s1 = a1;                                                    // 0x00166018: move $s1, $a1
     a1 = 6;                                                     // 0x0016601c: addiu $a1, $zero, 6
-    func_001752e8();  // 1752e8                                // 0x00166028: jal 0x1752e8
-    /* beqzl $v0, 0x166054 */                                   // 0x00166030: beqzl $v0, 0x166054
+    *(uint64_t*)(sp) = s0;                                      // 0x00166020: sd $s0, 0($sp)
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00166024: sd $ra, 0x10($sp)
+    func_001752e8();  // 1752e8                                 // 0x00166028: jal 0x1752e8
+    s0 = a0;                                                    // 0x0016602c: move $s0, $a0
+    if (v0 == 0) { s0 = *(int64_t*)(sp); goto label_0x166054; } // 0x00166030: beqzl $v0, 0x166054
+    /* (delay slot executed only when the branch above is taken) */  // 0x00166034: ld $s0, 0($sp)
     v0 = *(int32_t*)((s0) + 0x1c84);                            // 0x00166038: lw $v0, 0x1c84($s0)
     v0 = *(int32_t*)((v0) + 0x14);                              // 0x0016603c: lw $v0, 0x14($v0)
     if (v0 == 0) goto label_0x166050;                           // 0x00166040: beqz $v0, 0x166050
+    a0 = s0;                                                    // 0x00166044: move $a0, $s0
     /* call function at address in v0 */                        // 0x00166048: jalr $v0
+    a1 = s1;                                                    // 0x0016604c: move $a1, $s1
 label_0x166050:
+    s0 = *(int64_t*)(sp);                                       // 0x00166050: ld $s0, 0($sp)
+label_0x166054:
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x00166054: ld $s1, 8($sp)
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00166058: ld $ra, 0x10($sp)
     return;                                                     // 0x0016605c: jr $ra
     sp = sp + 0x20;                                             // 0x00166060: addiu $sp, $sp, 0x20
 }

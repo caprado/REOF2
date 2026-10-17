@@ -6,6 +6,7 @@ void func_00101fd0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v0 = VPU_VI26;                                              // 0x00101fd0: cfc2 $v0, $vi26
     return;                                                     // 0x00101fd4: jr $ra
     v0 = v0 & 0xffff;                                           // 0x00101fd8: andi $v0, $v0, 0xffff
 }

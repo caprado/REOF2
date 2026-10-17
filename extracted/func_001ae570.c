@@ -9,11 +9,14 @@ void func_001ae570() {
     
     sp = sp + -0x10;                                            // 0x001ae570: addiu $sp, $sp, -0x10
     a0 = 0x2b << 16;                                            // 0x001ae574: lui $a0, 0x2b
-    a0 = a0 + -0x5740;                                          // 0x001ae57c: addiu $a0, $a0, -0x5740
-    func_00107c70();  // 107c70                                // 0x001ae584: jal 0x107c70
+    *(uint64_t*)(sp) = ra;                                      // 0x001ae578: sd $ra, 0($sp)
+    a0 = 0x002aa8c0;  // a0 + -0x5740                           // 0x001ae57c: addiu $a0, $a0, -0x5740
+    a1 = 0;                                                     // 0x001ae580: move $a1, $zero
+    func_00107c70();  // 107c70                                 // 0x001ae584: jal 0x107c70
     a2 = 0x40;                                                  // 0x001ae588: addiu $a2, $zero, 0x40
-    *(uint32_t*)((gp) + -0x63c8) = 0;                           // 0x001ae58c: sw $zero, -0x63c8($gp)
-    *(uint32_t*)((gp) + -0x63c4) = 0;                           // 0x001ae590: sw $zero, -0x63c4($gp)
+    g_0024ad28 = 0;  // Global at 0x0024ad28 (gp-0x63c8)        // 0x001ae58c: sw $zero, -0x63c8($gp)
+    g_0024ad2c = 0;  // Global at 0x0024ad2c (gp-0x63c4)        // 0x001ae590: sw $zero, -0x63c4($gp)
+    ra = *(int64_t*)(sp);                                       // 0x001ae594: ld $ra, 0($sp)
     return;                                                     // 0x001ae598: jr $ra
     sp = sp + 0x10;                                             // 0x001ae59c: addiu $sp, $sp, 0x10
 }

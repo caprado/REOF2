@@ -7,12 +7,19 @@ void func_001c7fa0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x001c7fa0: addiu $sp, $sp, -0x20
-    func_001c7770();  // 1c7770                                // 0x001c7fa8: jal 0x1c7770
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001c7fa4: sd $ra, 0x10($sp)
+    func_001c7770();  // 1c7770                                 // 0x001c7fa8: jal 0x1c7770
+    *(vec128_t*)(sp) = s0;                                      // 0x001c7fac: sq $s0, 0($sp)
     a1 = 0x20;                                                  // 0x001c7fb0: addiu $a1, $zero, 0x20
     a0 = 0x21;                                                  // 0x001c7fb4: addiu $a0, $zero, 0x21
-    func_001c75b0();  // 1c75b0                                // 0x001c7fb8: jal 0x1c75b0
-    func_001c7780();  // 1c7780                                // 0x001c7fc4: jal 0x1c7780
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001c7fd4: xori.b $w0, $w0, 0xb0
+    func_001c75b0();  // 1c75b0                                 // 0x001c7fb8: jal 0x1c75b0
+    a2 = a1;                                                    // 0x001c7fbc: move $a2, $a1
+    s0 = (int64_t)v0 << 0x30;                                   // 0x001c7fc0: dsll32 $s0, $v0, 0x10
+    func_001c7780();  // 1c7780                                 // 0x001c7fc4: jal 0x1c7780
+    s0 = (int64_t)s0 >> 0x30;                                   // 0x001c7fc8: dsra32 $s0, $s0, 0x10
+    v0 = s0;                                                    // 0x001c7fcc: move $v0, $s0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001c7fd0: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001c7fd4: lq $s0, 0($sp)
     return;                                                     // 0x001c7fd8: jr $ra
     sp = sp + 0x20;                                             // 0x001c7fdc: addiu $sp, $sp, 0x20
 }

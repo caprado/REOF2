@@ -7,6 +7,8 @@ void func_00114a98() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v0 = 0x2000;                                                // 0x00114a98: addiu $v0, $zero, 0x2000
+    *(uint64_t*)((a1) + 0x48) = 0;                              // 0x00114a9c: sd $zero, 0x48($a1)
     *(uint32_t*)((a1) + 4) = v0;                                // 0x00114aa0: sw $v0, 4($a1)
     return;                                                     // 0x00114aa4: jr $ra
+    v0 = 0;                                                     // 0x00114aa8: move $v0, $zero
 }

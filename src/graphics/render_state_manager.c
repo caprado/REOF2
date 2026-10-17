@@ -44,7 +44,14 @@ static struct {
  * @windows_compatibility high
  * @author caprado
  */
-void applyRenderState(uint8_t stateId) {
+static uint32_t s_renderStateValues[256];   // a1 of each func_001aefd0 call, by state id
+
+uint32_t getRenderStateValue(uint8_t stateId) {
+    return s_renderStateValues[stateId];
+}
+
+void applyRenderState(uint8_t stateId, uint32_t value) {
+    s_renderStateValues[stateId] = value;
     if (!g_renderState.initialized) {
         // Auto-initialize if not done yet
         initRenderStateManager();

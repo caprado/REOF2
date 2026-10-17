@@ -7,9 +7,11 @@ void func_00114f60() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00114f60: addiu $sp, $sp, -0x10
-    _iDisableIntc();  // 0x114080                               // 0x00114f68: jal 0x114080
+    *(uint64_t*)(sp) = ra;                                      // 0x00114f64: sd $ra, 0($sp)
+    func_00114080();  // 114080                                 // 0x00114f68: jal 0x114080
     /* nop */                                                   // 0x00114f6c: nop 
     /* memory sync */                                           // 0x00114f70: sync 
+    ra = *(int64_t*)(sp);                                       // 0x00114f74: ld $ra, 0($sp)
     return;                                                     // 0x00114f78: jr $ra
     sp = sp + 0x10;                                             // 0x00114f7c: addiu $sp, $sp, 0x10
 }

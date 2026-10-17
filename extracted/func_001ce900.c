@@ -1,0 +1,47 @@
+void func_001ce900() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    sp = sp + -0x40;                                            // 0x001ce900: addiu $sp, $sp, -0x40
+    v1 = 3;                                                     // 0x001ce904: addiu $v1, $zero, 3
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001ce908: sd $ra, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x001ce90c: sq $s0, 0($sp)
+    t0 = g_0024ae90;  // Global at 0x0024ae90 (gp-0x6260)       // 0x001ce910: lw $t0, -0x6260($gp)
+    t0 = *(int32_t*)((t0) + 8);                                 // 0x001ce914: lw $t0, 8($t0)
+    *(uint16_t*)(a0) = t0;                                      // 0x001ce918: sh $t0, 0($a0)
+    a0 = g_0024ae90;  // Global at 0x0024ae90 (gp-0x6260)       // 0x001ce91c: lw $a0, -0x6260($gp)
+    a0 = *(int32_t*)((a0) + 0xc);                               // 0x001ce920: lw $a0, 0xc($a0)
+    *(uint16_t*)(a1) = a0;                                      // 0x001ce924: sh $a0, 0($a1)
+    a0 = g_0024aec8;  // Global at 0x0024aec8 (gp-0x6228)       // 0x001ce928: lh $a0, -0x6228($gp)
+    a0 = a0 & 1;                                                // 0x001ce92c: andi $a0, $a0, 1
+    *(uint16_t*)(a2) = a0;                                      // 0x001ce930: sh $a0, 0($a2)
+    *(uint16_t*)(a3) = 0;                                       // 0x001ce934: sh $zero, 0($a3)
+    a0 = g_0024ae90;  // Global at 0x0024ae90 (gp-0x6260)       // 0x001ce938: lw $a0, -0x6260($gp)
+    a0 = *(int32_t*)(a0);                                       // 0x001ce93c: lw $a0, 0($a0)
+    if (a0 == v1) goto label_0x1ce95c;                          // 0x001ce940: beq $a0, $v1, 0x1ce95c
+    s0 = a3;                                                    // 0x001ce944: move $s0, $a3
+    v1 = 2;                                                     // 0x001ce948: addiu $v1, $zero, 2
+    if (a0 == v1) goto label_0x1ce95c;                          // 0x001ce94c: beq $a0, $v1, 0x1ce95c
+    /* nop */                                                   // 0x001ce950: nop 
+    goto label_0x1ce984;                                        // 0x001ce954: b 0x1ce984
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001ce958: ld $ra, 0x10($sp)
+label_0x1ce95c:
+    func_001c9b00();  // 1c9b00                                 // 0x001ce95c: jal 0x1c9b00
+    a0 = sp + 0x20;                                             // 0x001ce960: addiu $a0, $sp, 0x20
+    a0 = *(int32_t*)((sp) + 0x28);                              // 0x001ce964: lw $a0, 0x28($sp)
+    v1 = 0x64;                                                  // 0x001ce968: addiu $v1, $zero, 0x64
+    lo = a0 / v1; hi = a0 % v1;                                 // 0x001ce96c: div $zero, $a0, $v1
+    /* nop */                                                   // 0x001ce970: nop 
+    /* nop */                                                   // 0x001ce974: nop 
+    v1 = lo;                                                    // 0x001ce978: mflo $v1
+    *(uint16_t*)(s0) = v1;                                      // 0x001ce97c: sh $v1, 0($s0)
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001ce980: ld $ra, 0x10($sp)
+label_0x1ce984:
+    s0 = *(vec128_t*)(sp);                                      // 0x001ce984: lq $s0, 0($sp)
+    return;                                                     // 0x001ce988: jr $ra
+    sp = sp + 0x40;                                             // 0x001ce98c: addiu $sp, $sp, 0x40
+}

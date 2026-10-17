@@ -11,9 +11,8 @@ void func_00169678() {
     if (v1 == 0) goto label_0x169694;                           // 0x00169680: beqz $v1, 0x169694
     v0 = -1;                                                    // 0x00169684: addiu $v0, $zero, -1
     v1 = *(int32_t*)((a0) + 0x14);                              // 0x00169688: lw $v1, 0x14($a0)
-    /* bnezl $v1, 0x169694 */                                   // 0x0016968c: bnezl $v1, 0x169694
-    v0 = *(int32_t*)((a0) + 0x18);                              // 0x00169690: lw $v0, 0x18($a0)
+    if (v1 != 0) { v0 = *(int32_t*)((a0) + 0x18); goto label_0x169694; }  // 0x0016968c: bnezl $v1, 0x169694
+    /* (delay slot executed only when the branch above is taken) */  // 0x00169690: lw $v0, 0x18($a0)
 label_0x169694:
     return;                                                     // 0x00169694: jr $ra
-    /* nop */                                                   // 0x00169698: nop 
 }

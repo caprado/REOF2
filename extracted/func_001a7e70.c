@@ -26,10 +26,10 @@ label_0x1a7e90:
 label_0x1a7eac:
     a3 = 0x18;                                                  // 0x001a7eac: addiu $a3, $zero, 0x18
     goto label_0x1a7ee4;                                        // 0x001a7eb0: b 0x1a7ee4
-    v1 = v1 + 0x11c0;                                           // 0x001a7eb4: addiu $v1, $v1, 0x11c0
+    v1 = 0x002a11c0;  // v1 + 0x11c0                            // 0x001a7eb4: addiu $v1, $v1, 0x11c0
 label_0x1a7eb8:
     a2 = (unsigned)a0 >> a3;                                    // 0x001a7eb8: srlv $a2, $a0, $a3
-    v0 = g_002a0f68;  // Global at 0x002a0f68                   // 0x001a7ebc: lw $v0, 0xf68($at)
+    v0 = *(int32_t*)((at) + 0xf68);                             // 0x001a7ebc: lw $v0, 0xf68($at)
     a3 = a3 + -8;                                               // 0x001a7ec0: addiu $a3, $a3, -8
     a1 = a1 + -1;                                               // 0x001a7ec4: addiu $a1, $a1, -1
     v0 = v1 + v0;                                               // 0x001a7ec8: addu $v0, $v1, $v0
@@ -42,7 +42,7 @@ label_0x1a7eb8:
 label_0x1a7ee4:
     if (a1 > 0) goto label_0x1a7eb8;                            // 0x001a7ee4: bgtz $a1, 0x1a7eb8
     at = 0x2a << 16;                                            // 0x001a7ee8: lui $at, 0x2a
+    v0 = 0;                                                     // 0x001a7eec: move $v0, $zero
 label_0x1a7ef0:
     return;                                                     // 0x001a7ef0: jr $ra
-    /* nop */                                                   // 0x001a7ef4: nop 
 }

@@ -9,9 +9,11 @@ void func_0014ff34() {
     sp = sp + -0x10;                                            // 0x0014ff34: addiu $sp, $sp, -0x10
     v0 = *(int32_t*)((v0) + 0x3e10);                            // 0x0014ff38: lw $v0, 0x3e10($v0)
     if (v0 == 0) goto label_0x14ff4c;                           // 0x0014ff3c: beqz $v0, 0x14ff4c
+    *(uint64_t*)(sp) = ra;                                      // 0x0014ff40: sd $ra, 0($sp)
     /* call function at address in v0 */                        // 0x0014ff44: jalr $v0
     /* nop */                                                   // 0x0014ff48: nop 
 label_0x14ff4c:
+    ra = *(int64_t*)(sp);                                       // 0x0014ff4c: ld $ra, 0($sp)
     return;                                                     // 0x0014ff50: jr $ra
     sp = sp + 0x10;                                             // 0x0014ff54: addiu $sp, $sp, 0x10
 }

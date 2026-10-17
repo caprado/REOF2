@@ -9,7 +9,7 @@ void func_0019d630() {
     v0 = a1 & 0xffff;                                           // 0x0019d630: andi $v0, $a1, 0xffff
     v1 = 0x29 << 16;                                            // 0x0019d634: lui $v1, 0x29
     a2 = v0 + -1;                                               // 0x0019d638: addiu $a2, $v0, -1
-    v1 = v1 + -0x7380;                                          // 0x0019d63c: addiu $v1, $v1, -0x7380
+    v1 = 0x00288c80;  // v1 + -0x7380                           // 0x0019d63c: addiu $v1, $v1, -0x7380
     a1 = a2 << 3;                                               // 0x0019d640: sll $a1, $a2, 3
     v0 = 0x14;                                                  // 0x0019d644: addiu $v0, $zero, 0x14
     a1 = a1 - a2;                                               // 0x0019d648: subu $a1, $a1, $a2
@@ -23,7 +23,7 @@ void func_0019d630() {
     *(uint32_t*)((a0) + 0x14) = v1;                             // 0x0019d668: sw $v1, 0x14($a0)
     a1 = *(int32_t*)((a0) + 4);                                 // 0x0019d66c: lw $a1, 4($a0)
     v1 = *(int32_t*)((a0) + 0x14);                              // 0x0019d670: lw $v1, 0x14($a0)
-    /* multiply: a1 * v1 -> hi:lo */                            // 0x0019d674: mult $ac3, $a1, $v1
+    v1 = lo = (uint64_t)a1 * v1; hi = high32;                   // 0x0019d674: mult $v1, $a1, $v1
     *(uint32_t*)((a0) + 0xc) = v1;                              // 0x0019d678: sw $v1, 0xc($a0)
     v1 = *(int32_t*)((a2) + 0x20);                              // 0x0019d67c: lw $v1, 0x20($a2)
     if (v1 == v0) goto label_0x19d798;                          // 0x0019d680: beq $v1, $v0, 0x19d798
@@ -116,5 +116,4 @@ label_0x19d7c8:
     v0 = 1;                                                     // 0x0019d7c8: addiu $v0, $zero, 1
 label_0x19d7cc:
     return;                                                     // 0x0019d7cc: jr $ra
-    /* nop */                                                   // 0x0019d7d0: nop 
 }

@@ -6,12 +6,11 @@ void func_001899f8() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-label_0x1899f8:
     a2 = a2 + -1;                                               // 0x001899f8: addiu $a2, $a2, -1
-    /* FPU: andi.b $w0, $w0, 0x82 */                            // 0x001899fc: andi.b $w0, $w0, 0x82
+    v0 = *(vec128_t*)(a0);                                      // 0x001899fc: lq $v0, 0($a0)
     a0 = a0 + 0x10;                                             // 0x00189a00: addiu $a0, $a0, 0x10
+    *(vec128_t*)(a1) = v0;                                      // 0x00189a04: sq $v0, 0($a1)
     if (a2 != 0) goto label_0x1899f8;                           // 0x00189a08: bnez $a2, 0x1899f8
     a1 = a1 + 0x10;                                             // 0x00189a0c: addiu $a1, $a1, 0x10
     return;                                                     // 0x00189a10: jr $ra
-    /* nop */                                                   // 0x00189a14: nop 
 }

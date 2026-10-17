@@ -10,11 +10,13 @@ void func_001b8e30() {
     a1 = 0x22 << 16;                                            // 0x001b8e34: lui $a1, 0x22
     v0 = 0x39 << 16;                                            // 0x001b8e38: lui $v0, 0x39
     a3 = 0x39 << 16;                                            // 0x001b8e3c: lui $a3, 0x39
+    *(uint64_t*)(sp) = ra;                                      // 0x001b8e40: sd $ra, 0($sp)
+    v1 = 0;                                                     // 0x001b8e44: move $v1, $zero
     a2 = 1;                                                     // 0x001b8e48: addiu $a2, $zero, 1
-    a1 = a1 + -0x3660;                                          // 0x001b8e4c: addiu $a1, $a1, -0x3660
-    v0 = v0 + 0x4fe0;                                           // 0x001b8e50: addiu $v0, $v0, 0x4fe0
+    a1 = 0x0021c9a0;  // a1 + -0x3660                           // 0x001b8e4c: addiu $a1, $a1, -0x3660
+    v0 = 0x00394fe0;  // v0 + 0x4fe0                            // 0x001b8e50: addiu $v0, $v0, 0x4fe0
     goto label_0x1b8f38;                                        // 0x001b8e54: b 0x1b8f38
-    a3 = a3 + 0x5890;                                           // 0x001b8e58: addiu $a3, $a3, 0x5890
+    a3 = 0x00395890;  // a3 + 0x5890                            // 0x001b8e58: addiu $a3, $a3, 0x5890
 label_0x1b8e5c:
     a0 = v1 << 3;                                               // 0x001b8e5c: sll $a0, $v1, 3
     t0 = t0 - v1;                                               // 0x001b8e60: subu $t0, $t0, $v1
@@ -87,8 +89,10 @@ label_0x1b8f58:
     a3 = g_00396603;  // Global at 0x00396603                   // 0x001b8f5c: lbu $a3, 0x6603($at)
     at = 0x39 << 16;                                            // 0x001b8f60: lui $at, 0x39
     t0 = g_00396608;  // Global at 0x00396608                   // 0x001b8f64: lbu $t0, 0x6608($at)
-    thunk_func_001ac9a0();  // 1ac9a0                          // 0x001b8f68: jal 0x1ac9a0
+    func_001ac9a0();  // 1ac9a0                                 // 0x001b8f68: jal 0x1ac9a0
     a1 = 4;                                                     // 0x001b8f6c: addiu $a1, $zero, 4
+    ra = *(int64_t*)(sp);                                       // 0x001b8f70: ld $ra, 0($sp)
+    v0 = 0;                                                     // 0x001b8f74: move $v0, $zero
     return;                                                     // 0x001b8f78: jr $ra
     sp = sp + 0x10;                                             // 0x001b8f7c: addiu $sp, $sp, 0x10
 }

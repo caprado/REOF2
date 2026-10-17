@@ -7,7 +7,7 @@ void func_0019e950() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     goto label_0x19e970;                                        // 0x0019e950: b 0x19e970
-    v0 = *(int32_t*)((gp) + -0x647c);                           // 0x0019e954: lw $v0, -0x647c($gp)
+    v0 = g_0024ac74;  // Global at 0x0024ac74 (gp-0x647c)       // 0x0019e954: lw $v0, -0x647c($gp)
 label_0x19e958:
     v1 = *(int32_t*)((v0) + 8);                                 // 0x0019e958: lw $v1, 8($v0)
     if (v1 != a0) goto label_0x19e96c;                          // 0x0019e95c: bne $v1, $a0, 0x19e96c
@@ -19,7 +19,7 @@ label_0x19e96c:
 label_0x19e970:
     if (v0 != 0) goto label_0x19e958;                           // 0x0019e970: bnez $v0, 0x19e958
     /* nop */                                                   // 0x0019e974: nop 
+    v0 = 0;                                                     // 0x0019e978: move $v0, $zero
 label_0x19e97c:
     return;                                                     // 0x0019e97c: jr $ra
-    /* nop */                                                   // 0x0019e980: nop 
 }

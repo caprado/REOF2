@@ -8,9 +8,13 @@ void func_00193000() {
     
     sp = sp + -0x30;                                            // 0x00193000: addiu $sp, $sp, -0x30
     v0 = a1 & 0xffff;                                           // 0x00193004: andi $v0, $a1, 0xffff
-    /* FPU: addu.qb $zero, $sp, $s1 */                          // 0x0019300c: addu.qb $zero, $sp, $s1
+    *(uint64_t*)((sp) + 0x20) = ra;                             // 0x00193008: sd $ra, 0x20($sp)
+    *(vec128_t*)((sp) + 0x10) = s1;                             // 0x0019300c: sq $s1, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x00193010: sq $s0, 0($sp)
+    s1 = a0;                                                    // 0x00193014: move $s1, $a0
     v1 = *(uint16_t*)((a0) + 0xc6);                             // 0x00193018: lhu $v1, 0xc6($a0)
     if (v1 != v0) goto label_0x193098;                          // 0x0019301c: bne $v1, $v0, 0x193098
+    s0 = a1;                                                    // 0x00193020: move $s0, $a1
     FPU_F0 = *(float*)((s1) + 0x104);  // Load float            // 0x00193024: lwc1 $f0, 0x104($s1)
     *(float*)((s1) + 0x12c) = FPU_F0;  // Store float           // 0x00193028: swc1 $f0, 0x12c($s1)
     FPU_F0 = *(float*)((s1) + 0x108);  // Load float            // 0x0019302c: lwc1 $f0, 0x108($s1)
@@ -38,17 +42,19 @@ void func_00193000() {
     a0 = *(int32_t*)((s1) + 0xd0);                              // 0x00193084: lw $a0, 0xd0($s1)
     if (a0 == 0) goto label_0x193098;                           // 0x00193088: beqz $a0, 0x193098
     /* nop */                                                   // 0x0019308c: nop 
-    func_00193000();  // 193000                                // 0x00193090: jal 0x193000
+    func_00193000();  // 193000                                 // 0x00193090: jal 0x193000
     /* nop */                                                   // 0x00193094: nop 
 label_0x193098:
     a0 = *(int32_t*)((s1) + 0xcc);                              // 0x00193098: lw $a0, 0xcc($s1)
     if (a0 == 0) goto label_0x1930ac;                           // 0x0019309c: beqz $a0, 0x1930ac
-    func_00193000();  // 193000                                // 0x001930a4: jal 0x193000
+    a1 = s0;                                                    // 0x001930a0: move $a1, $s0
+    func_00193000();  // 193000                                 // 0x001930a4: jal 0x193000
     /* nop */                                                   // 0x001930a8: nop 
 label_0x1930ac:
+    ra = *(int64_t*)((sp) + 0x20);                              // 0x001930ac: ld $ra, 0x20($sp)
     v0 = 1;                                                     // 0x001930b0: addiu $v0, $zero, 1
-    /* FPU: aver_u.h $w0, $w0, $w17 */                          // 0x001930b4: aver_u.h $w0, $w0, $w17
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001930b8: xori.b $w0, $w0, 0xb0
+    s1 = *(vec128_t*)((sp) + 0x10);                             // 0x001930b4: lq $s1, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001930b8: lq $s0, 0($sp)
     return;                                                     // 0x001930bc: jr $ra
     sp = sp + 0x30;                                             // 0x001930c0: addiu $sp, $sp, 0x30
 }

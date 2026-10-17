@@ -7,5 +7,5 @@ void func_0018e210() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     return;                                                     // 0x0018e210: jr $ra
-    *(uint32_t*)((gp) + -0x64e0) = a0;                          // 0x0018e214: sw $a0, -0x64e0($gp)
+    g_0024ac10 = a0;  // Global at 0x0024ac10 (gp-0x64e0)       // 0x0018e214: sw $a0, -0x64e0($gp)
 }

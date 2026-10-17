@@ -8,25 +8,35 @@ void func_001a0c10() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x50;                                            // 0x001a0c10: addiu $sp, $sp, -0x50
-    /* FPU: dpa.w.ph $ac0, $sp, $s3 */                          // 0x001a0c18: dpa.w.ph $ac0, $sp, $s3
-    /* FPU: addu.qb $zero, $sp, $s1 */                          // 0x001a0c24: addu.qb $zero, $sp, $s1
+    *(uint64_t*)((sp) + 0x40) = ra;                             // 0x001a0c14: sd $ra, 0x40($sp)
+    *(vec128_t*)((sp) + 0x30) = s3;                             // 0x001a0c18: sq $s3, 0x30($sp)
+    *(vec128_t*)((sp) + 0x20) = s2;                             // 0x001a0c1c: sq $s2, 0x20($sp)
+    s3 = a0;                                                    // 0x001a0c20: move $s3, $a0
+    *(vec128_t*)((sp) + 0x10) = s1;                             // 0x001a0c24: sq $s1, 0x10($sp)
+    s2 = a1;                                                    // 0x001a0c28: move $s2, $a1
+    *(vec128_t*)(sp) = s0;                                      // 0x001a0c2c: sq $s0, 0($sp)
     v1 = *(int32_t*)((a0) + 0x18);                              // 0x001a0c30: lw $v1, 0x18($a0)
     v0 = a1 + v1;                                               // 0x001a0c34: addu $v0, $a1, $v1
     v1 = v1 + -1;                                               // 0x001a0c38: addiu $v1, $v1, -1
     v0 = v0 + -1;                                               // 0x001a0c3c: addiu $v0, $v0, -1
-    v1 = ~v1;                                                   // 0x001a0c40: not $v1, $v1
-    func_001a12a0();  // 1a12a0                                // 0x001a0c44: jal 0x1a12a0
+    v1 = ~(v1 | 0);                                             // 0x001a0c40: nor $v1, $v1, $zero
+    func_001a12a0();  // 1a12a0                                 // 0x001a0c44: jal 0x1a12a0
     s0 = v1 & v0;                                               // 0x001a0c48: and $s0, $v1, $v0
+    s1 = v0;                                                    // 0x001a0c4c: move $s1, $v0
     a3 = 0 | 0xffff;                                            // 0x001a0c50: ori $a3, $zero, 0xffff
     if (s1 != a3) goto label_0x1a0c64;                          // 0x001a0c54: bne $s1, $a3, 0x1a0c64
     /* nop */                                                   // 0x001a0c58: nop 
     goto label_0x1a0ef4;                                        // 0x001a0c5c: b 0x1a0ef4
+    v0 = 0;                                                     // 0x001a0c60: move $v0, $zero
 label_0x1a0c64:
     v0 = *(int32_t*)((s3) + 0x24);                              // 0x001a0c64: lw $v0, 0x24($s3)
     if (v0 != a3) goto label_0x1a0c84;                          // 0x001a0c68: bne $v0, $a3, 0x1a0c84
     v1 = v0 << 4;                                               // 0x001a0c6c: sll $v1, $v0, 4
-    func_001a0ab0();  // 1a0ab0                                // 0x001a0c74: jal 0x1a0ab0
+    a0 = s3;                                                    // 0x001a0c70: move $a0, $s3
+    func_001a0ab0();  // 1a0ab0                                 // 0x001a0c74: jal 0x1a0ab0
+    a1 = s2;                                                    // 0x001a0c78: move $a1, $s2
     goto label_0x1a0ef8;                                        // 0x001a0c7c: b 0x1a0ef8
+    ra = *(int64_t*)((sp) + 0x40);                              // 0x001a0c80: ld $ra, 0x40($sp)
 label_0x1a0c84:
     a0 = *(int32_t*)((s3) + 0xc);                               // 0x001a0c84: lw $a0, 0xc($s3)
     v0 = *(int32_t*)((s3) + 8);                                 // 0x001a0c88: lw $v0, 8($s3)
@@ -45,14 +55,16 @@ label_0x1a0c9c:
     a1 = a2 + a1;                                               // 0x001a0cb8: addu $a1, $a2, $a1
     a0 = t0 + -1;                                               // 0x001a0cbc: addiu $a0, $t0, -1
     a1 = t0 + a1;                                               // 0x001a0cc0: addu $a1, $t0, $a1
-    a0 = ~a0;                                                   // 0x001a0cc4: not $a0, $a0
+    a0 = ~(a0 | 0);                                             // 0x001a0cc4: nor $a0, $a0, $zero
     a1 = a1 + -1;                                               // 0x001a0cc8: addiu $a1, $a1, -1
     t0 = a0 & a1;                                               // 0x001a0ccc: and $t0, $a0, $a1
     v1 = v1 - t0;                                               // 0x001a0cd0: subu $v1, $v1, $t0
     at = ((unsigned)v1 < (unsigned)s0) ? 1 : 0;                 // 0x001a0cd4: sltu $at, $v1, $s0
     if (at != 0) goto label_0x1a0d30;                           // 0x001a0cd8: bnez $at, 0x1a0d30
     a2 = s1 << 4;                                               // 0x001a0cdc: sll $a2, $s1, 4
+    a0 = s3;                                                    // 0x001a0ce0: move $a0, $s3
     v0 = a2 + v0;                                               // 0x001a0ce4: addu $v0, $a2, $v0
+    a1 = s1;                                                    // 0x001a0ce8: move $a1, $s1
     *(uint16_t*)((v0) + 0xa) = 0;                               // 0x001a0cec: sh $zero, 0xa($v0)
     v0 = *(int32_t*)((s3) + 8);                                 // 0x001a0cf0: lw $v0, 8($s3)
     v0 = a2 + v0;                                               // 0x001a0cf4: addu $v0, $a2, $v0
@@ -66,11 +78,12 @@ label_0x1a0c9c:
     *(uint32_t*)(v0) = t0;                                      // 0x001a0d14: sw $t0, 0($v0)
     v0 = *(int32_t*)((s3) + 0x1c);                              // 0x001a0d18: lw $v0, 0x1c($s3)
     v0 = v0 + s2;                                               // 0x001a0d1c: addu $v0, $v0, $s2
-    func_001a1310();  // 1a1310                                // 0x001a0d20: jal 0x1a1310
+    func_001a1310();  // 1a1310                                 // 0x001a0d20: jal 0x1a1310
     *(uint32_t*)((s3) + 0x1c) = v0;                             // 0x001a0d24: sw $v0, 0x1c($s3)
     goto label_0x1a0ef4;                                        // 0x001a0d28: b 0x1a0ef4
     v0 = s1 + 1;                                                // 0x001a0d2c: addiu $v0, $s1, 1
 label_0x1a0d30:
+    v1 = t1;                                                    // 0x001a0d30: move $v1, $t1
     a0 = *(uint16_t*)((v1) + 0xe);                              // 0x001a0d34: lhu $a0, 0xe($v1)
 label_0x1a0d38:
     if (a0 != a3) goto label_0x1a0c9c;                          // 0x001a0d38: bne $a0, $a3, 0x1a0c9c
@@ -82,14 +95,17 @@ label_0x1a0d38:
     a1 = a2 + a1;                                               // 0x001a0d50: addu $a1, $a2, $a1
     a0 = a3 + -1;                                               // 0x001a0d54: addiu $a0, $a3, -1
     a1 = a3 + a1;                                               // 0x001a0d58: addu $a1, $a3, $a1
-    a0 = ~a0;                                                   // 0x001a0d5c: not $a0, $a0
+    a0 = ~(a0 | 0);                                             // 0x001a0d5c: nor $a0, $a0, $zero
     a1 = a1 + -1;                                               // 0x001a0d60: addiu $a1, $a1, -1
     a2 = a0 & a1;                                               // 0x001a0d64: and $a2, $a0, $a1
     v1 = v1 - a2;                                               // 0x001a0d68: subu $v1, $v1, $a2
     at = ((unsigned)v1 < (unsigned)s0) ? 1 : 0;                 // 0x001a0d6c: sltu $at, $v1, $s0
     if (at != 0) goto label_0x1a0eec;                           // 0x001a0d70: bnez $at, 0x1a0eec
+    a0 = s3;                                                    // 0x001a0d74: move $a0, $s3
     a3 = s1 << 4;                                               // 0x001a0d78: sll $a3, $s1, 4
+    a0 = s3;                                                    // 0x001a0d7c: move $a0, $s3
     v0 = a3 + v0;                                               // 0x001a0d80: addu $v0, $a3, $v0
+    a1 = s1;                                                    // 0x001a0d84: move $a1, $s1
     *(uint16_t*)((v0) + 0xa) = 0;                               // 0x001a0d88: sh $zero, 0xa($v0)
     v0 = *(int32_t*)((s3) + 8);                                 // 0x001a0d8c: lw $v0, 8($s3)
     v0 = a3 + v0;                                               // 0x001a0d90: addu $v0, $a3, $v0
@@ -103,7 +119,7 @@ label_0x1a0d38:
     *(uint32_t*)(v0) = a2;                                      // 0x001a0db0: sw $a2, 0($v0)
     v0 = *(int32_t*)((s3) + 0x1c);                              // 0x001a0db4: lw $v0, 0x1c($s3)
     v0 = v0 + s2;                                               // 0x001a0db8: addu $v0, $v0, $s2
-    func_001a1310();  // 1a1310                                // 0x001a0dbc: jal 0x1a1310
+    func_001a1310();  // 1a1310                                 // 0x001a0dbc: jal 0x1a1310
     *(uint32_t*)((s3) + 0x1c) = v0;                             // 0x001a0dc0: sw $v0, 0x1c($s3)
     goto label_0x1a0ef4;                                        // 0x001a0dc4: b 0x1a0ef4
     v0 = s1 + 1;                                                // 0x001a0dc8: addiu $v0, $s1, 1
@@ -115,7 +131,7 @@ label_0x1a0dcc:
     a3 = *(int32_t*)(t0);                                       // 0x001a0ddc: lw $a3, 0($t0)
     a2 = *(int32_t*)((t0) + 4);                                 // 0x001a0de0: lw $a2, 4($t0)
     a1 = t1 + -1;                                               // 0x001a0de4: addiu $a1, $t1, -1
-    a1 = ~a1;                                                   // 0x001a0de8: not $a1, $a1
+    a1 = ~(a1 | 0);                                             // 0x001a0de8: nor $a1, $a1, $zero
     a2 = a3 + a2;                                               // 0x001a0dec: addu $a2, $a3, $a2
     a2 = t1 + a2;                                               // 0x001a0df0: addu $a2, $t1, $a2
     a2 = a2 + -1;                                               // 0x001a0df4: addiu $a2, $a2, -1
@@ -124,7 +140,9 @@ label_0x1a0dcc:
     at = ((unsigned)a0 < (unsigned)s0) ? 1 : 0;                 // 0x001a0e00: sltu $at, $a0, $s0
     if (at != 0) goto label_0x1a0e64;                           // 0x001a0e04: bnez $at, 0x1a0e64
     a3 = s1 << 4;                                               // 0x001a0e08: sll $a3, $s1, 4
+    a0 = s3;                                                    // 0x001a0e0c: move $a0, $s3
     v0 = a3 + v0;                                               // 0x001a0e10: addu $v0, $a3, $v0
+    a1 = s1;                                                    // 0x001a0e14: move $a1, $s1
     *(uint16_t*)((v0) + 0xa) = 0;                               // 0x001a0e18: sh $zero, 0xa($v0)
     v0 = *(int32_t*)((s3) + 8);                                 // 0x001a0e1c: lw $v0, 8($s3)
     v0 = a3 + v0;                                               // 0x001a0e20: addu $v0, $a3, $v0
@@ -140,11 +158,12 @@ label_0x1a0dcc:
     *(uint32_t*)(v0) = v1;                                      // 0x001a0e48: sw $v1, 0($v0)
     v0 = *(int32_t*)((s3) + 0x1c);                              // 0x001a0e4c: lw $v0, 0x1c($s3)
     v0 = v0 + s2;                                               // 0x001a0e50: addu $v0, $v0, $s2
-    func_001a1310();  // 1a1310                                // 0x001a0e54: jal 0x1a1310
+    func_001a1310();  // 1a1310                                 // 0x001a0e54: jal 0x1a1310
     *(uint32_t*)((s3) + 0x1c) = v0;                             // 0x001a0e58: sw $v0, 0x1c($s3)
     goto label_0x1a0ef4;                                        // 0x001a0e5c: b 0x1a0ef4
     v0 = s1 + 1;                                                // 0x001a0e60: addiu $v0, $s1, 1
 label_0x1a0e64:
+    v1 = t0;                                                    // 0x001a0e64: move $v1, $t0
 label_0x1a0e68:
     a1 = *(uint16_t*)((v1) + 0xe);                              // 0x001a0e68: lhu $a1, 0xe($v1)
     a0 = 0 | 0xffff;                                            // 0x001a0e6c: ori $a0, $zero, 0xffff
@@ -156,7 +175,9 @@ label_0x1a0e68:
     at = ((unsigned)a0 < (unsigned)s0) ? 1 : 0;                 // 0x001a0e84: sltu $at, $a0, $s0
     if (at != 0) goto label_0x1a0ee8;                           // 0x001a0e88: bnez $at, 0x1a0ee8
     a3 = s1 << 4;                                               // 0x001a0e8c: sll $a3, $s1, 4
+    a0 = s3;                                                    // 0x001a0e90: move $a0, $s3
     v0 = a3 + v0;                                               // 0x001a0e94: addu $v0, $a3, $v0
+    a1 = s1;                                                    // 0x001a0e98: move $a1, $s1
     *(uint16_t*)((v0) + 0xa) = 0;                               // 0x001a0e9c: sh $zero, 0xa($v0)
     v0 = *(int32_t*)((s3) + 8);                                 // 0x001a0ea0: lw $v0, 8($s3)
     v0 = a3 + v0;                                               // 0x001a0ea4: addu $v0, $a3, $v0
@@ -172,18 +193,22 @@ label_0x1a0e68:
     *(uint32_t*)(v0) = v1;                                      // 0x001a0ecc: sw $v1, 0($v0)
     v0 = *(int32_t*)((s3) + 0x1c);                              // 0x001a0ed0: lw $v0, 0x1c($s3)
     v0 = v0 + s2;                                               // 0x001a0ed4: addu $v0, $v0, $s2
-    func_001a1310();  // 1a1310                                // 0x001a0ed8: jal 0x1a1310
+    func_001a1310();  // 1a1310                                 // 0x001a0ed8: jal 0x1a1310
     *(uint32_t*)((s3) + 0x1c) = v0;                             // 0x001a0edc: sw $v0, 0x1c($s3)
     goto label_0x1a0ef4;                                        // 0x001a0ee0: b 0x1a0ef4
     v0 = s1 + 1;                                                // 0x001a0ee4: addiu $v0, $s1, 1
 label_0x1a0ee8:
+    a0 = s3;                                                    // 0x001a0ee8: move $a0, $s3
 label_0x1a0eec:
-    func_001a0ab0();  // 1a0ab0                                // 0x001a0eec: jal 0x1a0ab0
+    func_001a0ab0();  // 1a0ab0                                 // 0x001a0eec: jal 0x1a0ab0
+    a1 = s2;                                                    // 0x001a0ef0: move $a1, $s2
 label_0x1a0ef4:
+    ra = *(int64_t*)((sp) + 0x40);                              // 0x001a0ef4: ld $ra, 0x40($sp)
 label_0x1a0ef8:
-    /* FPU: ld.b $w0, -0x4e($zero) */                           // 0x001a0efc: ld.b $w0, -0x4e($zero)
-    /* FPU: aver_u.h $w0, $w0, $w17 */                          // 0x001a0f00: aver_u.h $w0, $w0, $w17
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001a0f04: xori.b $w0, $w0, 0xb0
+    s3 = *(vec128_t*)((sp) + 0x30);                             // 0x001a0ef8: lq $s3, 0x30($sp)
+    s2 = *(vec128_t*)((sp) + 0x20);                             // 0x001a0efc: lq $s2, 0x20($sp)
+    s1 = *(vec128_t*)((sp) + 0x10);                             // 0x001a0f00: lq $s1, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001a0f04: lq $s0, 0($sp)
     return;                                                     // 0x001a0f08: jr $ra
     sp = sp + 0x50;                                             // 0x001a0f0c: addiu $sp, $sp, 0x50
 }

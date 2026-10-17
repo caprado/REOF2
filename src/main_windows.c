@@ -41,13 +41,14 @@
 #include "graphics/font.h"
 #include "graphics/game_font.h"
 #include "media/video_player.h"
-#include "game/demo_overlay.h"
+#include "overlays/demo/demo_state.h"
+#include "overlays/submain/submain_movie.h"
+#include "platform/windows/splash.h"
 #include "game/options_screen.h"
 #include "audio/sound_bank.h"
 #include "platform/windows/input.h"
+#include "platform/windows/trace.h"
 
-// Menu controller context - passed to processMenuController each frame
-static MenuControllerContext g_menuContext;
 
 static bool g_isRunning = false;
 
@@ -142,8 +143,127 @@ bool initializeGameEngine(void) {
     return true;
 }
 
+/*
+ * Frame pacing (PC improvement over the PS2 loop):
+ *   The PS2 game loop waits for two NTSC fields per iteration (func_001a8990 /
+ *   func_00113098 poll the GS FIELD bit), so game logic runs at 29.97 Hz. Measured in
+ *   PCSX2: vblank counter 60/s, game frame counter 30/s. The port keeps that tick
+ *   rate for the simulation (timers, animations and the PCSX2 trace validation stay
+ *   1:1) and renders independently at vsync or uncapped (REOF2_VSYNC=0).
+ */
+#define GAME_TICK_SECONDS (2.0 / 59.94)
+#define MAX_TICKS_PER_FRAME 4
+
+static LARGE_INTEGER s_perfFreq;
+static LARGE_INTEGER s_lastTime;
+static double s_tickAccumulator = 0.0;
+static int s_timingInitialized = 0;
+static unsigned s_tickCount = 0;
+static unsigned s_renderCount = 0;
+static double s_statTimer = 0.0;
+static unsigned s_statTicks = 0;
+static unsigned s_statRenders = 0;
+
 /**
- * @brief Main game loop - processes one frame
+ * @brief One game tick (one PS2 frame): input, game state machines, menu controller.
+ */
+static void gameTick(void) {
+    // Update input from keyboard/controller before game logic (edge detection is per tick)
+    updateInput();
+
+    // Sofdec movie player service (PS2: IPU streaming thread) before the frame entries poll it
+    submainMovieTick();
+
+    // Core game state update - drives all subsystems internally
+    updateGameStateManager();
+
+    // Validation: log watched state transitions (only when REOF2_TRACE is set)
+    trace_frame();
+    s_tickCount++;
+    s_statTicks++;
+}
+
+/* Draws what the demo overlay asked for on the last tick (src/overlays/demo): the DEMONSTRATION
+ * caption, the blinking PRESS START line and the main-menu items. The PS2 draws textured sprites
+ * from demo_com.tex, which is not loaded on Windows yet; the port draws the equivalent text at the
+ * sprite positions from the overlay's own table, with the sprite colours. */
+static void renderDemoOverlay(void) {
+    static const char* const s_menuItems[6] = {
+        "SINGLE PLAY", "NETWORK PLAY", "COLLECTION", "CHARACTER LOG", "OPTIONS", "ITEM 6"
+    };
+    DemoMenuWork* work = g_demoOv.work;
+    int i;
+    if (work == NULL) {
+        return;
+    }
+    if (g_demoOv.captionVisible) {
+        drawGameTextShadowEx("DEMONSTRATION", 20, 410, 1.0f, 1.0f, 1.0f, 0.1f, 0.1f, 0.5f);
+    }
+    if (g_demoOv.pressStartAlpha != 0) {
+        float a = (float)g_demoOv.pressStartAlpha / 255.0f;
+        int x = s_demoSpriteParam[13][0] & 0xffff;
+        int y = (s_demoSpriteParam[13][0] >> 16) & 0xffff;
+        drawGameTextShadowEx("PRESS START BUTTON", x, y, a, a, a, 0.1f * a, 0.1f * a, 0.5f * a);
+    }
+    if (work->mode == 1 && work->state >= 3) {
+        for (i = 4; i < 10; i++) {
+            uint32_t c;
+            float r, g, b;
+            int x, y, w, tx;
+            if (!work->spriteVisible[i] || i - 4 >= work->itemCount) {
+                continue;
+            }
+            c = (uint32_t)work->spriteParam[i][2];
+            r = (float)(c & 0xff) / 255.0f;
+            g = (float)((c >> 8) & 0xff) / 255.0f;
+            b = (float)((c >> 16) & 0xff) / 255.0f;
+            x = work->spriteParam[i][0] & 0xffff;
+            y = (work->spriteParam[i][0] >> 16) & 0xffff;
+            w = work->spriteParam[i][1] & 0xffff;
+            tx = x + (w - (int)strlen(s_menuItems[i - 4]) * 14) / 2;
+            drawGameTextShadowEx(s_menuItems[i - 4], tx, y, r, g, b, 0.1f, 0.1f, 0.5f);
+        }
+    }
+}
+
+/**
+ * @brief Render pass: draws the current state. Runs once per display frame, any rate.
+ */
+static void renderFrame(void) {
+    opengl_clear(0.0f, 0.0f, 0.0f, 1.0f);
+
+    // Fade overlays (was drawn inside updateRenderState on the tick)
+    renderFadeOverlays();
+
+    // Movies (Sofdec on the PS2): submain's movie player starts and stops the stream on the tick;
+    // the media player decodes frames at their own rate here.
+    if (isVideoPlaying()) {
+        if (updateVideo()) {
+            renderVideoFrame();
+        } else {
+            stopVideoStream();
+        }
+    }
+    updateAudioStream();
+
+    renderDemoOverlay();
+
+    // Options screen overlay
+    if (isOptionsScreenActive()) {
+        drawOptionsScreen();
+    }
+
+    // Optional Windows splash (REOF2_SPLASH=1)
+    renderSplashText();
+
+    // Present frame
+    opengl_swap_buffers();
+    s_renderCount++;
+    s_statRenders++;
+}
+
+/**
+ * @brief Main game loop - one display frame: run due game ticks, then render
  * @return true to continue, false to exit
  */
 bool mainGameLoop(void) {
@@ -152,91 +272,39 @@ bool mainGameLoop(void) {
         return false;
     }
 
-    // === GAME LOOP ===
-    // Original PS2 main loop at 0x001a8cf4:
-    //   loop:
-    //     jal 0x1ba1d0   ; updateGameStateManager
-    //     jal 0x1c8cd0   ; check if scene state == 3 (exit condition)
-    //     if result == 0, loop
-    //
-    // updateGameStateManager internally calls:
-    //   processFrameUpdates(1) → executeFrameUpdate() which calls:
-    //     updateRenderState()     (func_001ba360)
-    //     processFrameSync()
-    //     updateGameSubsystems()  (func_001ba310)
-    //   finalizeFrame()           (func_001b74b0)
-    //
-    // processMenuController is called from within the game state system,
-    // not directly from the main loop. Calling it here for now until
-    // the menu state entry point is fully traced.
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    if (!s_timingInitialized) {
+        QueryPerformanceFrequency(&s_perfFreq);
+        s_lastTime = now;
+        s_timingInitialized = 1;
+    }
+    double elapsed = (double)(now.QuadPart - s_lastTime.QuadPart) / (double)s_perfFreq.QuadPart;
+    s_lastTime = now;
+    if (elapsed > 0.25) {
+        elapsed = 0.25;   // window drag / debugger stall: do not replay a burst of ticks
+    }
+    s_tickAccumulator += elapsed;
+    s_statTimer += elapsed;
 
-    // Update input from keyboard/controller before game logic
-    updateInput();
-
-    // Clear screen at start of frame (before any rendering)
-    opengl_clear(0.0f, 0.0f, 0.0f, 1.0f);
-
-    // Core game state update - drives all subsystems internally
-    // This calls updateRenderState() which draws the fade overlay
-    updateGameStateManager();
-
-    // Menu controller (called here temporarily until call site is verified)
-    processMenuController(&g_menuContext);
-
-    // === END GAME LOOP ===
-
-    // Video playback — driven by demo overlay callback via boot state machine
-    if (isVideoPlaying()) {
-        if (updateVideo()) {
-            renderVideoFrame();
-        } else {
-            stopVideo();
-        }
+    int ticks = 0;
+    while (s_tickAccumulator >= GAME_TICK_SECONDS && ticks < MAX_TICKS_PER_FRAME) {
+        gameTick();
+        s_tickAccumulator -= GAME_TICK_SECONDS;
+        ticks++;
+    }
+    if (ticks == MAX_TICKS_PER_FRAME) {
+        s_tickAccumulator = 0.0;
     }
 
-    // "DEMONSTRATION" text overlay during attract mode
-    // Same font style as "PRESS START BUTTON" (gothic with blue shadow)
-    // PS2: rendered at bottom-left during demo video playback
-    if (isAttractMode()) {
-        drawGameTextShadowEx("DEMONSTRATION", 20, 410, 1.0f, 1.0f, 1.0f, 0.1f, 0.1f, 0.5f);
+    renderFrame();
+
+    if (s_statTimer >= 5.0) {
+        printf("[LOOP] %.1f ticks/s, %.0f fps (tick %u)\n", s_statTicks / s_statTimer, s_statRenders / s_statTimer, s_tickCount);
+        s_statTimer = 0.0;
+        s_statTicks = 0;
+        s_statRenders = 0;
     }
-
-    // ASM-verified from overlay (BIN/1.DAT) 0x549e00-0x549ed0:
-    //   func_001b5050(0x80000080) — text color
-    //   func_001b5090 shadow: color & 0xFF000000 = alpha-only black, offset +2,+2
-    if (shouldDrawPressStart()) {
-        drawGameTextShadowEx("PRESS START BUTTON", 194, 320, 1.0f, 1.0f, 1.0f, 0.1f, 0.1f, 0.5f);
-    }
-
-    // Menu rendering — ASM-verified from func_0x543900:
-    //   14px advance per char, Y=286 start, 24px spacing
-    //   Selected: PS2 0x80008080 = yellow, Unselected: 0x80808080 = gray
-    if (shouldDrawMenu()) {
-        int sel = getMenuSelection();
-        static const char* menuItems[] = {
-            "SINGLE PLAY", "NETWORK PLAY", "COLLECTION",
-            "CHARACTER LOG", "OPTIONS"
-        };
-        for (int i = 0; i < 5; i++) {
-            int charCount = (int)strlen(menuItems[i]);
-            int x = (640 - charCount * 14) / 2;
-            int y = 286 + i * 24;
-            if (i == sel) {
-                drawGameTextShadowEx(menuItems[i], x, y, 0.5f, 0.5f, 0.0f, 0.1f, 0.1f, 0.5f);
-            } else {
-                drawGameTextShadowEx(menuItems[i], x, y, 0.5f, 0.5f, 0.5f, 0.1f, 0.1f, 0.5f);
-            }
-        }
-    }
-
-    // Options screen overlay
-    if (isOptionsScreenActive()) {
-        drawOptionsScreen();
-    }
-
-    // Present frame
-    opengl_swap_buffers();
-
     return true;
 }
 
@@ -324,7 +392,6 @@ int main(int argc, char* argv[]) {
     fflush(stdout);
 
     // Step 3: Initialize menu controller context
-    memset(&g_menuContext, 0, sizeof(g_menuContext));
     printf("[INIT] Menu context initialized (state=0)\n");
     fflush(stdout);
 
@@ -336,25 +403,30 @@ int main(int argc, char* argv[]) {
 
     g_isRunning = true;
     int frameCount = 0;
+    trace_init();
 
     // Register game loop for continuous updates during window drag/resize
     opengl_set_game_loop(mainGameLoop);
+
+    // Vertical sync on by default (render rate = display refresh); REOF2_VSYNC=0 uncaps.
+    {
+        const char* vs = getenv("REOF2_VSYNC");
+        bool vsync = !(vs && vs[0] == '0');
+        if (!opengl_set_vsync(vsync)) {
+            printf("[LOOP] swap interval control not available\n");
+        } else {
+            printf("[LOOP] vsync %s, game tick %.2f Hz\n", vsync ? "on" : "off", 1.0 / GAME_TICK_SECONDS);
+        }
+    }
 
     while (g_isRunning) {
         if (!mainGameLoop()) {
             g_isRunning = false;
         }
-
-        frameCount++;
-
-        // Print status every 60 frames (~1 second)
-        if (frameCount % 60 == 0) {
-            printf("[MENU] Frame %d\n", frameCount);
-        }
-
-        // Frame timing: ~60fps
-        Sleep(16);
     }
+    frameCount = (int)s_tickCount;
+
+    trace_shutdown();
 
     // Step 5: Cleanup
     printf("\n================================================\n");

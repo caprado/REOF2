@@ -9,5 +9,4 @@ void func_00114390() {
     v1 = 0x4b;                                                  // 0x00114390: addiu $v1, $zero, 0x4b
     syscall();                                                  // 0x00114394: syscall 
     return;                                                     // 0x00114398: jr $ra
-    /* nop */                                                   // 0x0011439c: nop 
 }

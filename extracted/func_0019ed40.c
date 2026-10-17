@@ -6,10 +6,11 @@ void func_0019ed40() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    v0 = *(int32_t*)((gp) + -0x647c);                           // 0x0019ed40: lw $v0, -0x647c($gp)
+    v0 = g_0024ac74;  // Global at 0x0024ac74 (gp-0x647c)       // 0x0019ed40: lw $v0, -0x647c($gp)
     if (v0 != 0) goto label_0x19ed54;                           // 0x0019ed44: bnez $v0, 0x19ed54
     at = 0x29 << 16;                                            // 0x0019ed48: lui $at, 0x29
     goto label_0x19ee00;                                        // 0x0019ed4c: b 0x19ee00
+    v0 = 0;                                                     // 0x0019ed50: move $v0, $zero
 label_0x19ed54:
     v1 = *(int16_t*)((v0) + 0x14);                              // 0x0019ed54: lh $v1, 0x14($v0)
     a2 = g_0028ffb8;  // Global at 0x0028ffb8                   // 0x0019ed58: lw $a2, -0x48($at)
@@ -20,6 +21,7 @@ label_0x19ed54:
     if (v1 != 0) goto label_0x19edf4;                           // 0x0019ed6c: bnez $v1, 0x19edf4
     /* nop */                                                   // 0x0019ed70: nop 
     goto label_0x19ee00;                                        // 0x0019ed74: b 0x19ee00
+    v0 = 0;                                                     // 0x0019ed78: move $v0, $zero
 label_0x19ed7c:
     a2 = *(int16_t*)((v0) + 0x14);                              // 0x0019ed7c: lh $a2, 0x14($v0)
     v1 = *(int16_t*)((v0) + 0x16);                              // 0x0019ed80: lh $v1, 0x16($v0)
@@ -54,11 +56,11 @@ label_0x19edc4:
     /* nop */                                                   // 0x0019ede8: nop 
 label_0x19edec:
     goto label_0x19ed7c;                                        // 0x0019edec: b 0x19ed7c
+    v0 = t1;                                                    // 0x0019edf0: move $v0, $t1
 label_0x19edf4:
     a1 = a1 + -1;                                               // 0x0019edf4: addiu $a1, $a1, -1
     goto label_0x19ed7c;                                        // 0x0019edf8: b 0x19ed7c
-    a3 = ~a1;                                                   // 0x0019edfc: not $a3, $a1
+    a3 = ~(a1 | 0);                                             // 0x0019edfc: nor $a3, $a1, $zero
 label_0x19ee00:
     return;                                                     // 0x0019ee00: jr $ra
-    /* nop */                                                   // 0x0019ee04: nop 
 }

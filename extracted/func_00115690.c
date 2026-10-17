@@ -6,6 +6,7 @@ void func_00115690() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    a1 = a0;                                                    // 0x00115690: move $a1, $a0
     v0 = *(int32_t*)((a1) + 4);                                 // 0x00115694: lw $v0, 4($a1)
     a0 = *(int32_t*)((a1) + 0xc);                               // 0x00115698: lw $a0, 0xc($a1)
     v1 = *(int32_t*)(a1);                                       // 0x0011569c: lw $v1, 0($a1)
@@ -20,5 +21,4 @@ void func_00115690() {
     *(uint32_t*)((a1) + 0xc) = v0;                              // 0x001156c0: sw $v0, 0xc($a1)
 label_0x1156c4:
     return;                                                     // 0x001156c4: jr $ra
-    /* nop */                                                   // 0x001156c8: nop 
 }

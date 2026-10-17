@@ -7,6 +7,7 @@ void func_001cb640() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v1 = *(int32_t*)(a1);                                       // 0x001cb640: lw $v1, 0($a1)
+    t1 = 0;                                                     // 0x001cb644: move $t1, $zero
     *(uint32_t*)(a0) = v1;                                      // 0x001cb648: sw $v1, 0($a0)
     v1 = *(uint8_t*)((a0) + 8);                                 // 0x001cb64c: lbu $v1, 8($a0)
     v1 = v1 << 2;                                               // 0x001cb650: sll $v1, $v1, 2
@@ -43,5 +44,4 @@ label_0x1cb6ac:
     if (v1 != 0) goto label_0x1cb664;                           // 0x001cb6b4: bnez $v1, 0x1cb664
     a2 = t1 << 2;                                               // 0x001cb6b8: sll $a2, $t1, 2
     return;                                                     // 0x001cb6bc: jr $ra
-    /* nop */                                                   // 0x001cb6c0: nop 
 }

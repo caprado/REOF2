@@ -1,0 +1,171 @@
+void func_005938a0() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    sp = sp + -0x70;                                            // 0x005938a0: addiu $sp, $sp, -0x70
+    at = 0x29 << 16;                                            // 0x005938a4: lui $at, 0x29
+    *(uint64_t*)((sp) + 0x60) = ra;                             // 0x005938a8: sd $ra, 0x60($sp)
+    *(vec128_t*)((sp) + 0x50) = s5;                             // 0x005938ac: sq $s5, 0x50($sp)
+    *(vec128_t*)((sp) + 0x40) = s4;                             // 0x005938b0: sq $s4, 0x40($sp)
+    s5 = a0;                                                    // 0x005938b4: move $s5, $a0
+    *(vec128_t*)((sp) + 0x30) = s3;                             // 0x005938b8: sq $s3, 0x30($sp)
+    *(vec128_t*)((sp) + 0x20) = s2;                             // 0x005938bc: sq $s2, 0x20($sp)
+    *(vec128_t*)((sp) + 0x10) = s1;                             // 0x005938c0: sq $s1, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x005938c4: sq $s0, 0($sp)
+    v1 = g_00290364;  // Global at 0x00290364                   // 0x005938c8: lw $v1, 0x364($at)
+    if (v1 != 0) goto label_0x593af4;                           // 0x005938cc: bnez $v1, 0x593af4
+    s4 = a1;                                                    // 0x005938d0: move $s4, $a1
+    at = 0x29 << 16;                                            // 0x005938d4: lui $at, 0x29
+    v0 = 0x1000;                                                // 0x005938d8: addiu $v0, $zero, 0x1000
+    a0 = g_0028ff7c;  // Global at 0x0028ff7c                   // 0x005938dc: lw $a0, -0x84($at)
+    v1 = v0 - a0;                                               // 0x005938e0: subu $v1, $v0, $a0
+    if (v1 >= 0) goto label_0x5938f4;                           // 0x005938e4: bgez $v1, 0x5938f4
+    v0 = v1 >> 1;                                               // 0x005938e8: sra $v0, $v1, 1
+    v0 = v1 + 1;                                                // 0x005938ec: addiu $v0, $v1, 1
+    v0 = v0 >> 1;                                               // 0x005938f0: sra $v0, $v0, 1
+label_0x5938f4:
+    t1 = v0 << 4;                                               // 0x005938f4: sll $t1, $v0, 4
+    at = 0x29 << 16;                                            // 0x005938f8: lui $at, 0x29
+    v0 = g_0028ff80;  // Global at 0x0028ff80                   // 0x005938fc: lw $v0, -0x80($at)
+    v1 = 0x1000;                                                // 0x00593900: addiu $v1, $zero, 0x1000
+    v1 = v1 - v0;                                               // 0x00593904: subu $v1, $v1, $v0
+    if (v1 >= 0) goto label_0x593918;                           // 0x00593908: bgez $v1, 0x593918
+    v0 = v1 >> 1;                                               // 0x0059390c: sra $v0, $v1, 1
+    v0 = v1 + 1;                                                // 0x00593910: addiu $v0, $v1, 1
+    v0 = v0 >> 1;                                               // 0x00593914: sra $v0, $v0, 1
+label_0x593918:
+    FPU_F1 = a0;  // move to FPU (bit copy)                     // 0x00593918: mtc1 $a0, $f1
+    t0 = v0 << 4;                                               // 0x0059391c: sll $t0, $v0, 4
+    v0 = 0x4420 << 16;                                          // 0x00593920: lui $v0, 0x4420
+    a1 = *(int16_t*)((s5) + 2);                                 // 0x00593924: lh $a1, 2($s5)
+    FPU_F1 = (float)(int32_t)FPU_F1;  // int -> float           // 0x00593928: cvt.s.w $f1, $f1
+    v1 = *(int16_t*)((s5) + 6);                                 // 0x0059392c: lh $v1, 6($s5)
+    a3 = *(int16_t*)(s5);                                       // 0x00593930: lh $a3, 0($s5)
+    a2 = 0x4180 << 16;                                          // 0x00593934: lui $a2, 0x4180
+    a0 = *(int16_t*)((s5) + 4);                                 // 0x00593938: lh $a0, 4($s5)
+    at = 0x29 << 16;                                            // 0x0059393c: lui $at, 0x29
+    s2 = a1 << 4;                                               // 0x00593940: sll $s2, $a1, 4
+    FPU_F0 = v0;  // move to FPU (bit copy)                     // 0x00593944: mtc1 $v0, $f0
+    /* nop */                                                   // 0x00593948: nop 
+    FPU_F2 = FPU_F1 / FPU_F0;                                   // 0x0059394c: div.s $f2, $f1, $f0
+    v0 = g_0028ff74;  // Global at 0x0028ff74                   // 0x00593950: lw $v0, -0x8c($at)
+    FPU_F0 = a3;  // move to FPU (bit copy)                     // 0x00593954: mtc1 $a3, $f0
+    FPU_F1 = a2;  // move to FPU (bit copy)                     // 0x00593958: mtc1 $a2, $f1
+    /* nop */                                                   // 0x0059395c: nop 
+    FPU_F0 = (float)(int32_t)FPU_F0;  // int -> float           // 0x00593960: cvt.s.w $f0, $f0
+    FPU_F0 = FPU_F0 * FPU_F2;                                   // 0x00593964: mul.s $f0, $f0, $f2
+    FPU_F0 = FPU_F1 * FPU_F0;                                   // 0x00593968: mul.s $f0, $f1, $f0
+    FPU_F0 = (int32_t)FPU_F0;  // float -> int                  // 0x0059396c: cvt.w.s $f0, $f0
+    s3 = FPU_F0;  // move from FPU (bit copy)                   // 0x00593970: mfc1 $s3, $f0
+    FPU_F0 = a0;  // move to FPU (bit copy)                     // 0x00593974: mtc1 $a0, $f0
+    /* nop */                                                   // 0x00593978: nop 
+    FPU_F0 = (float)(int32_t)FPU_F0;  // int -> float           // 0x0059397c: cvt.s.w $f0, $f0
+    FPU_F0 = FPU_F0 * FPU_F2;                                   // 0x00593980: mul.s $f0, $f0, $f2
+    FPU_F0 = FPU_F1 * FPU_F0;                                   // 0x00593984: mul.s $f0, $f1, $f0
+    FPU_F0 = (int32_t)FPU_F0;  // float -> int                  // 0x00593988: cvt.w.s $f0, $f0
+    s1 = FPU_F0;  // move from FPU (bit copy)                   // 0x0059398c: mfc1 $s1, $f0
+    if (v0 != 0) goto label_0x5939a0;                           // 0x00593990: bnez $v0, 0x5939a0
+    s0 = v1 << 4;                                               // 0x00593994: sll $s0, $v1, 4
+    s2 = s2 >> 1;                                               // 0x00593998: sra $s2, $s2, 1
+    s0 = s0 >> 1;                                               // 0x0059399c: sra $s0, $s0, 1
+label_0x5939a0:
+    a0 = 0x5e << 16;                                            // 0x005939a0: lui $a0, 0x5e
+    s3 = s3 + t1;                                               // 0x005939a4: addu $s3, $s3, $t1
+    s2 = s2 + t0;                                               // 0x005939a8: addu $s2, $s2, $t0
+    a0 = 0x005e5610;  // a0 + 0x5610                            // 0x005939ac: addiu $a0, $a0, 0x5610
+    a1 = 0x7000 << 16;                                          // 0x005939b0: lui $a1, 0x7000
+    func_001899f8();  // 1899f8                                 // 0x005939b4: jal 0x1899f8
+    a2 = 3;                                                     // 0x005939b8: addiu $a2, $zero, 3
+    v0 = 0x53 << 16;                                            // 0x005939bc: lui $v0, 0x53
+    at = 0x7000 << 16;                                          // 0x005939c0: lui $at, 0x7000
+    v0 = 0x00535310;  // v0 | 0x5310                            // 0x005939c4: ori $v0, $v0, 0x5310
+    g_70000018 = v0;  // Global at 0x70000018                   // 0x005939c8: sd $v0, 0x18($at)
+    a0 = *(int32_t*)((s5) + 8);                                 // 0x005939cc: lw $a0, 8($s5)
+    func_001989a0();  // 1989a0                                 // 0x005939d0: jal 0x1989a0
+    a1 = 0;                                                     // 0x005939d4: move $a1, $zero
+    a0 = (int64_t)s4 << 0x20;                                   // 0x005939d8: dsll32 $a0, $s4, 0
+    a1 = (int64_t)s2 << 0x20;                                   // 0x005939dc: dsll32 $a1, $s2, 0
+    a0 = (uint64_t)a0 >> 0x20;                                  // 0x005939e0: dsrl32 $a0, $a0, 0
+    a2 = (int64_t)s3 << 0x20;                                   // 0x005939e4: dsll32 $a2, $s3, 0
+    v1 = s3 + s1;                                               // 0x005939e8: addu $v1, $s3, $s1
+    a3 = (int64_t)a0 << 0x20;                                   // 0x005939ec: dsll32 $a3, $a0, 0
+    a0 = (int64_t)v1 << 0x20;                                   // 0x005939f0: dsll32 $a0, $v1, 0
+    a1 = (int64_t)a1 >> 0x20;                                   // 0x005939f4: dsra32 $a1, $a1, 0
+    v1 = s2 + s0;                                               // 0x005939f8: addu $v1, $s2, $s0
+    a2 = (int64_t)a2 >> 0x20;                                   // 0x005939fc: dsra32 $a2, $a2, 0
+    v1 = (int64_t)v1 << 0x20;                                   // 0x00593a00: dsll32 $v1, $v1, 0
+    a1 = a1 << 0x10;  // 64-bit                                 // 0x00593a04: dsll $a1, $a1, 0x10
+    v1 = (int64_t)v1 >> 0x20;                                   // 0x00593a08: dsra32 $v1, $v1, 0
+    a1 = a2 | a1;                                               // 0x00593a0c: or $a1, $a2, $a1
+    a0 = (int64_t)a0 >> 0x20;                                   // 0x00593a10: dsra32 $a0, $a0, 0
+    v1 = v1 << 0x10;  // 64-bit                                 // 0x00593a14: dsll $v1, $v1, 0x10
+    v1 = a0 | v1;                                               // 0x00593a18: or $v1, $a0, $v1
+    a1 = a3 | a1;                                               // 0x00593a1c: or $a1, $a3, $a1
+    a0 = (unsigned)v0 >> 8;                                     // 0x00593a20: srl $a0, $v0, 8
+    v1 = a3 | v1;                                               // 0x00593a24: or $v1, $a3, $v1
+    a2 = (unsigned)v0 >> 0x10;                                  // 0x00593a28: srl $a2, $v0, 0x10
+    a0 = a0 & 0xff;                                             // 0x00593a2c: andi $a0, $a0, 0xff
+    a3 = a2 & 0xff;                                             // 0x00593a30: andi $a3, $a2, 0xff
+    at = 0x7000 << 16;                                          // 0x00593a34: lui $at, 0x7000
+    a2 = a0 << 8;  // 64-bit                                    // 0x00593a38: dsll $a2, $a0, 8
+    a0 = v0 & 0xff;                                             // 0x00593a3c: andi $a0, $v0, 0xff
+    a2 = a3 | a2;                                               // 0x00593a40: or $a2, $a3, $a2
+    a0 = a0 << 0x10;  // 64-bit                                 // 0x00593a44: dsll $a0, $a0, 0x10
+    v0 = (unsigned)v0 >> 0x18;                                  // 0x00593a48: srl $v0, $v0, 0x18
+    a2 = a0 | a2;                                               // 0x00593a4c: or $a2, $a0, $a2
+    a0 = v0 & 0xff;                                             // 0x00593a50: andi $a0, $v0, 0xff
+    v0 = 1;                                                     // 0x00593a54: addiu $v0, $zero, 1
+    a0 = a0 << 0x18;  // 64-bit                                 // 0x00593a58: dsll $a0, $a0, 0x18
+    a2 = a0 | a2;                                               // 0x00593a5c: or $a2, $a0, $a2
+    v0 = (int64_t)v0 << 0x20;                                   // 0x00593a60: dsll32 $v0, $v0, 0
+    v0 = a2 | v0;                                               // 0x00593a64: or $v0, $a2, $v0
+    a0 = 0x7000 << 16;                                          // 0x00593a68: lui $a0, 0x7000
+    g_70000028 = v0;  // Global at 0x70000028                   // 0x00593a6c: sd $v0, 0x28($at)
+    v0 = *(int16_t*)((s5) + 0xe);                               // 0x00593a70: lh $v0, 0xe($s5)
+    at = 0x7000 << 16;                                          // 0x00593a74: lui $at, 0x7000
+    a2 = *(int16_t*)((s5) + 0xc);                               // 0x00593a78: lh $a2, 0xc($s5)
+    v0 = v0 << 4;                                               // 0x00593a7c: sll $v0, $v0, 4
+    a2 = a2 << 4;                                               // 0x00593a80: sll $a2, $a2, 4
+    v0 = v0 + 8;                                                // 0x00593a84: addiu $v0, $v0, 8
+    a2 = a2 + 8;                                                // 0x00593a88: addiu $a2, $a2, 8
+    v0 = (int64_t)v0 << 0x20;                                   // 0x00593a8c: dsll32 $v0, $v0, 0
+    a2 = (int64_t)a2 << 0x20;                                   // 0x00593a90: dsll32 $a2, $a2, 0
+    v0 = (int64_t)v0 >> 0x20;                                   // 0x00593a94: dsra32 $v0, $v0, 0
+    a2 = (int64_t)a2 >> 0x20;                                   // 0x00593a98: dsra32 $a2, $a2, 0
+    v0 = v0 << 0x10;  // 64-bit                                 // 0x00593a9c: dsll $v0, $v0, 0x10
+    v0 = a2 | v0;                                               // 0x00593aa0: or $v0, $a2, $v0
+    g_70000030 = v0;  // Global at 0x70000030                   // 0x00593aa4: sd $v0, 0x30($at)
+    at = 0x7000 << 16;                                          // 0x00593aa8: lui $at, 0x7000
+    g_70000038 = a1;  // Global at 0x70000038                   // 0x00593aac: sd $a1, 0x38($at)
+    v0 = *(int16_t*)((s5) + 0x12);                              // 0x00593ab0: lh $v0, 0x12($s5)
+    at = 0x7000 << 16;                                          // 0x00593ab4: lui $at, 0x7000
+    a1 = *(int16_t*)((s5) + 0x10);                              // 0x00593ab8: lh $a1, 0x10($s5)
+    v0 = v0 << 4;                                               // 0x00593abc: sll $v0, $v0, 4
+    a1 = a1 << 4;                                               // 0x00593ac0: sll $a1, $a1, 4
+    v0 = v0 + 8;                                                // 0x00593ac4: addiu $v0, $v0, 8
+    a1 = a1 + 8;                                                // 0x00593ac8: addiu $a1, $a1, 8
+    v0 = (int64_t)v0 << 0x20;                                   // 0x00593acc: dsll32 $v0, $v0, 0
+    a1 = (int64_t)a1 << 0x20;                                   // 0x00593ad0: dsll32 $a1, $a1, 0
+    v0 = (int64_t)v0 >> 0x20;                                   // 0x00593ad4: dsra32 $v0, $v0, 0
+    a1 = (int64_t)a1 >> 0x20;                                   // 0x00593ad8: dsra32 $a1, $a1, 0
+    v0 = v0 << 0x10;  // 64-bit                                 // 0x00593adc: dsll $v0, $v0, 0x10
+    v0 = a1 | v0;                                               // 0x00593ae0: or $v0, $a1, $v0
+    g_70000040 = v0;  // Global at 0x70000040                   // 0x00593ae4: sd $v0, 0x40($at)
+    at = 0x7000 << 16;                                          // 0x00593ae8: lui $at, 0x7000
+    func_00193e90();  // 193e90                                 // 0x00593aec: jal 0x193e90
+    g_70000048 = v1;  // Global at 0x70000048                   // 0x00593af0: sd $v1, 0x48($at)
+label_0x593af4:
+    ra = *(int64_t*)((sp) + 0x60);                              // 0x00593af4: ld $ra, 0x60($sp)
+    s5 = *(vec128_t*)((sp) + 0x50);                             // 0x00593af8: lq $s5, 0x50($sp)
+    s4 = *(vec128_t*)((sp) + 0x40);                             // 0x00593afc: lq $s4, 0x40($sp)
+    s3 = *(vec128_t*)((sp) + 0x30);                             // 0x00593b00: lq $s3, 0x30($sp)
+    s2 = *(vec128_t*)((sp) + 0x20);                             // 0x00593b04: lq $s2, 0x20($sp)
+    s1 = *(vec128_t*)((sp) + 0x10);                             // 0x00593b08: lq $s1, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x00593b0c: lq $s0, 0($sp)
+    return;                                                     // 0x00593b10: jr $ra
+    sp = sp + 0x70;                                             // 0x00593b14: addiu $sp, $sp, 0x70
+}

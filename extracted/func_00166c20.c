@@ -15,5 +15,13 @@ void func_00166c20() {
     a0 = a0 + v0;                                               // 0x00166c38: addu $a0, $a0, $v0
     a0 = a0 + 0x1150;                                           // 0x00166c3c: addiu $a0, $a0, 0x1150
     a0 = a0 + a2;                                               // 0x00166c40: addu $a0, $a0, $a2
+    /* ldl $v0, 7($a0) */                                       // 0x00166c44: ldl $v0, 7($a0)
+    /* ldr $v0, 0($a0) */                                       // 0x00166c48: ldr $v0, 0($a0)
+    /* ldl $v1, 0xf($a0) */                                     // 0x00166c4c: ldl $v1, 0xf($a0)
+    /* ldr $v1, 8($a0) */                                       // 0x00166c50: ldr $v1, 8($a0)
+    /* sdl $v0, 7($a3) */                                       // 0x00166c54: sdl $v0, 7($a3)
+    /* sdr $v0, 0($a3) */                                       // 0x00166c58: sdr $v0, 0($a3)
+    /* sdl $v1, 0xf($a3) */                                     // 0x00166c5c: sdl $v1, 0xf($a3)
     return;                                                     // 0x00166c60: jr $ra
+    /* sdr $v1, 8($a3) */                                       // 0x00166c64: sdr $v1, 8($a3)
 }

@@ -7,7 +7,7 @@ void func_0016e328() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v0 = *(int32_t*)((a0) + 0xde0);                             // 0x0016e328: lw $v0, 0xde0($a0)
-    v0 = ~(0 | v0);                                             // 0x0016e32c: nor $v0, $zero, $v0
+    v0 = ~v0;                                                   // 0x0016e32c: not $v0, $v0
     return;                                                     // 0x0016e330: jr $ra
     v0 = (unsigned)v0 >> 0x1f;                                  // 0x0016e334: srl $v0, $v0, 0x1f
 }

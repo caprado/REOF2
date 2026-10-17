@@ -14,4 +14,5 @@ void func_0015aea8() {
     a0 = a0 | v0;                                               // 0x0015aebc: or $a0, $a0, $v0
 label_0x15aec0:
     return;                                                     // 0x0015aec0: jr $ra
+    v0 = a0;                                                    // 0x0015aec4: move $v0, $a0
 }

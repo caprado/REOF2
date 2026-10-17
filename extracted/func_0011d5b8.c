@@ -10,5 +10,4 @@ void func_0011d5b8() {
     v1 = 0x74;                                                  // 0x0011d5b8: addiu $v1, $zero, 0x74
     syscall();                                                  // 0x0011d5bc: syscall 
     return;                                                     // 0x0011d5c0: jr $ra
-    /* nop */                                                   // 0x0011d5c4: nop 
 }

@@ -9,6 +9,7 @@ void func_00151538() {
     t2 = a0 + 0x128;                                            // 0x00151538: addiu $t2, $a0, 0x128
     a0 = 1;                                                     // 0x0015153c: addiu $a0, $zero, 1
     v1 = *(int32_t*)((t2) + 0x4e8);                             // 0x00151540: lw $v1, 0x4e8($t2)
+    t4 = a1;                                                    // 0x00151544: move $t4, $a1
     *(uint32_t*)((t2) + 0x4dc) = a0;                            // 0x00151548: sw $a0, 0x4dc($t2)
     v0 = -4;                                                    // 0x0015154c: addiu $v0, $zero, -4
     v1 = v1 + 1;                                                // 0x00151550: addiu $v1, $v1, 1

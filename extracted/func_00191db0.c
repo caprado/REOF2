@@ -8,7 +8,7 @@ void func_00191db0() {
     
     at = 0x7000 << 16;                                          // 0x00191db0: lui $at, 0x7000
     v1 = a1 << 6;                                               // 0x00191db4: sll $v1, $a1, 6
-    at = at | 0x3700;                                           // 0x00191db8: ori $at, $at, 0x3700
+    at = 0x70003700;  // at | 0x3700                            // 0x00191db8: ori $at, $at, 0x3700
     a2 = 8;                                                     // 0x00191dbc: addiu $a2, $zero, 8
     a3 = v1 + at;                                               // 0x00191dc0: addu $a3, $v1, $at
 label_0x191dc4:
@@ -21,5 +21,4 @@ label_0x191dc4:
     if (a2 > 0) goto label_0x191dc4;                            // 0x00191ddc: bgtz $a2, 0x191dc4
     a0 = a0 + 8;                                                // 0x00191de0: addiu $a0, $a0, 8
     return;                                                     // 0x00191de4: jr $ra
-    /* nop */                                                   // 0x00191de8: nop 
 }

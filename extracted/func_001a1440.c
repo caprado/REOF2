@@ -38,5 +38,4 @@ label_0x1a148c:
     *(uint16_t*)((v1) + 0xc) = a2;                              // 0x001a14ac: sh $a2, 0xc($v1)
 label_0x1a14b0:
     return;                                                     // 0x001a14b0: jr $ra
-    /* nop */                                                   // 0x001a14b4: nop 
 }

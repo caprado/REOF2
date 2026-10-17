@@ -1,0 +1,57 @@
+void func_0034db10() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    sp = sp + -0x10;                                            // 0x0034db10: addiu $sp, $sp, -0x10
+    *(uint64_t*)(sp) = ra;                                      // 0x0034db14: sd $ra, 0($sp)
+    func_001b7a70();  // 1b7a70                                 // 0x0034db18: jal 0x1b7a70
+    a0 = 0xe;                                                   // 0x0034db1c: addiu $a0, $zero, 0xe
+    if (v0 != 0) goto label_0x34dbb4;                           // 0x0034db20: bnez $v0, 0x34dbb4
+    /* nop */                                                   // 0x0034db24: nop 
+    v0 = 0x33 << 16;                                            // 0x0034db28: lui $v0, 0x33
+    v1 = 2;                                                     // 0x0034db2c: addiu $v1, $zero, 2
+    v0 = 0x0032e0f0;  // v0 + -0x1f10                           // 0x0034db30: addiu $v0, $v0, -0x1f10
+    at = 0x31 << 16;                                            // 0x0034db34: lui $at, 0x31
+    g_0024aeb0 = v0;  // Global at 0x0024aeb0 (gp-0x6240)       // 0x0034db38: sw $v0, -0x6240($gp)
+    v0 = g_0024aeb0;  // Global at 0x0024aeb0 (gp-0x6240)       // 0x0034db3c: lw $v0, -0x6240($gp)
+    g_003137dc = v1;  // Global at 0x003137dc                   // 0x0034db40: sb $v1, 0x37dc($at)
+    v0 = *(int32_t*)(v0);                                       // 0x0034db44: lw $v0, 0($v0)
+    if (v0 != 0) goto label_0x34db78;                           // 0x0034db48: bnez $v0, 0x34db78
+    /* nop */                                                   // 0x0034db4c: nop 
+    a0 = 0x200;                                                 // 0x0034db50: addiu $a0, $zero, 0x200
+    func_0034cd90();  // 34cd90                                 // 0x0034db54: jal 0x34cd90
+    a1 = 0x1a0;                                                 // 0x0034db58: addiu $a1, $zero, 0x1a0
+    v1 = g_0024aeb0;  // Global at 0x0024aeb0 (gp-0x6240)       // 0x0034db5c: lw $v1, -0x6240($gp)
+    v1 = *(int32_t*)(v1);                                       // 0x0034db60: lw $v1, 0($v1)
+    if (v1 != 0) goto label_0x34db78;                           // 0x0034db64: bnez $v1, 0x34db78
+    /* nop */                                                   // 0x0034db68: nop 
+    at = 0x31 << 16;                                            // 0x0034db6c: lui $at, 0x31
+    goto label_0x34dbb4;                                        // 0x0034db70: b 0x34dbb4
+    g_003137dc = 0;  // Global at 0x003137dc                    // 0x0034db74: sb $zero, 0x37dc($at)
+label_0x34db78:
+    a0 = 0x36 << 16;                                            // 0x0034db78: lui $a0, 0x36
+    func_001aaca0();  // 1aaca0                                 // 0x0034db7c: jal 0x1aaca0
+    a0 = 0x0035f810;  // a0 + -0x7f0                            // 0x0034db80: addiu $a0, $a0, -0x7f0
+    v1 = -1;                                                    // 0x0034db84: addiu $v1, $zero, -1
+    if (v0 != v1) goto label_0x34dba0;                          // 0x0034db88: bne $v0, $v1, 0x34dba0
+    /* nop */                                                   // 0x0034db8c: nop 
+    func_0034d560();  // 34d560                                 // 0x0034db90: jal 0x34d560
+    /* nop */                                                   // 0x0034db94: nop 
+    goto label_0x34dbb8;                                        // 0x0034db98: b 0x34dbb8
+    ra = *(int64_t*)(sp);                                       // 0x0034db9c: ld $ra, 0($sp)
+label_0x34dba0:
+    v1 = g_0024aeb0;  // Global at 0x0024aeb0 (gp-0x6240)       // 0x0034dba0: lw $v1, -0x6240($gp)
+    a1 = 3;                                                     // 0x0034dba4: addiu $a1, $zero, 3
+    a0 = *(int32_t*)(v1);                                       // 0x0034dba8: lw $a0, 0($v1)
+    func_00162588();  // 162588                                 // 0x0034dbac: jal 0x162588
+    a2 = v0;                                                    // 0x0034dbb0: move $a2, $v0
+label_0x34dbb4:
+    ra = *(int64_t*)(sp);                                       // 0x0034dbb4: ld $ra, 0($sp)
+label_0x34dbb8:
+    return;                                                     // 0x0034dbb8: jr $ra
+    sp = sp + 0x10;                                             // 0x0034dbbc: addiu $sp, $sp, 0x10
+}

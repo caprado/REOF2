@@ -9,10 +9,10 @@ void func_00175bb8() {
     v1 = *(int32_t*)((a1) + 0x288);                             // 0x00175bb8: lw $v1, 0x288($a1)
     a2 = -1;                                                    // 0x00175bbc: addiu $a2, $zero, -1
     if (v1 == a2) goto label_0x175bd4;                          // 0x00175bc0: beq $v1, $a2, 0x175bd4
+    v0 = 0;                                                     // 0x00175bc4: move $v0, $zero
     v0 = *(int32_t*)((a0) + 0x4c);                              // 0x00175bc8: lw $v0, 0x4c($a0)
     v0 = v0 ^ 4;                                                // 0x00175bcc: xori $v0, $v0, 4
     v0 = ((unsigned)v0 < (unsigned)1) ? 1 : 0;                  // 0x00175bd0: sltiu $v0, $v0, 1
 label_0x175bd4:
     return;                                                     // 0x00175bd4: jr $ra
-    /* nop */                                                   // 0x00175bd8: nop 
 }

@@ -8,6 +8,7 @@ void func_0018d9e0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     goto label_0x18d9f4;                                        // 0x0018d9e0: b 0x18d9f4
+    a3 = 0;                                                     // 0x0018d9e4: move $a3, $zero
 label_0x18d9e8:
     *(uint8_t*)(a0) = a1;                                       // 0x0018d9e8: sb $a1, 0($a0)
     a3 = a3 + 1;                                                // 0x0018d9ec: addiu $a3, $a3, 1
@@ -18,5 +19,4 @@ label_0x18d9f4:
     if (v1 != 0) goto label_0x18d9e8;                           // 0x0018d9fc: bnez $v1, 0x18d9e8
     /* nop */                                                   // 0x0018da00: nop 
     return;                                                     // 0x0018da04: jr $ra
-    /* nop */                                                   // 0x0018da08: nop 
 }

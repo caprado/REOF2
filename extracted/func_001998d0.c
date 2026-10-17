@@ -8,7 +8,7 @@ void func_001998d0() {
     
     v1 = 0x28 << 16;                                            // 0x001998d0: lui $v1, 0x28
     sp = sp + -0x60;                                            // 0x001998d4: addiu $sp, $sp, -0x60
-    v1 = v1 + 0x4824;                                           // 0x001998d8: addiu $v1, $v1, 0x4824
+    v1 = 0x00284824;  // v1 + 0x4824                            // 0x001998d8: addiu $v1, $v1, 0x4824
     t5 = 0x28 << 16;                                            // 0x001998dc: lui $t5, 0x28
     FPU_F3 = *(float*)(v1);  // Load float                      // 0x001998e0: lwc1 $f3, 0($v1)
     t3 = 0x28 << 16;                                            // 0x001998e4: lui $t3, 0x28
@@ -17,17 +17,17 @@ void func_001998d0() {
     FPU_F1 = *(float*)((v1) + 8);  // Load float                // 0x001998f0: lwc1 $f1, 8($v1)
     a3 = 0x28 << 16;                                            // 0x001998f4: lui $a3, 0x28
     FPU_F0 = *(float*)((v1) + 0xc);  // Load float              // 0x001998f8: lwc1 $f0, 0xc($v1)
-    t6 = sp;                                                    // 0x001998fc: addiu $t6, $sp, 0
+    t6 = sp + 0;                                                // 0x001998fc: addiu $t6, $sp, 0
     a1 = 0x28 << 16;                                            // 0x00199900: lui $a1, 0x28
-    t5 = t5 + 0x4844;                                           // 0x00199904: addiu $t5, $t5, 0x4844
+    t5 = 0x00284844;  // t5 + 0x4844                            // 0x00199904: addiu $t5, $t5, 0x4844
     t4 = sp + 0x10;                                             // 0x00199908: addiu $t4, $sp, 0x10
-    t3 = t3 + 0x488c;                                           // 0x0019990c: addiu $t3, $t3, 0x488c
+    t3 = 0x0028488c;  // t3 + 0x488c                            // 0x0019990c: addiu $t3, $t3, 0x488c
     t2 = sp + 0x20;                                             // 0x00199910: addiu $t2, $sp, 0x20
-    t1 = t1 + 0x48ac;                                           // 0x00199914: addiu $t1, $t1, 0x48ac
+    t1 = 0x002848ac;  // t1 + 0x48ac                            // 0x00199914: addiu $t1, $t1, 0x48ac
     t0 = sp + 0x30;                                             // 0x00199918: addiu $t0, $sp, 0x30
-    a3 = a3 + 0x48f4;                                           // 0x0019991c: addiu $a3, $a3, 0x48f4
+    a3 = 0x002848f4;  // a3 + 0x48f4                            // 0x0019991c: addiu $a3, $a3, 0x48f4
     a2 = sp + 0x40;                                             // 0x00199920: addiu $a2, $sp, 0x40
-    a1 = a1 + 0x4914;                                           // 0x00199924: addiu $a1, $a1, 0x4914
+    a1 = 0x00284914;  // a1 + 0x4914                            // 0x00199924: addiu $a1, $a1, 0x4914
     *(float*)(t6) = FPU_F3;  // Store float                     // 0x00199928: swc1 $f3, 0($t6)
     v1 = sp + 0x50;                                             // 0x0019992c: addiu $v1, $sp, 0x50
     *(float*)((t6) + 4) = FPU_F2;  // Store float               // 0x00199930: swc1 $f2, 4($t6)
@@ -73,19 +73,31 @@ void func_001998d0() {
     *(float*)((v1) + 4) = FPU_F2;  // Store float               // 0x001999d0: swc1 $f2, 4($v1)
     *(float*)((v1) + 8) = FPU_F1;  // Store float               // 0x001999d4: swc1 $f1, 8($v1)
     *(float*)((v1) + 0xc) = FPU_F0;  // Store float             // 0x001999d8: swc1 $f0, 0xc($v1)
-    VPU_VF4 = *(vec128_t*)((t6) + 0);  // Load 128-bit vector   // 0x001999dc: ldc2 $4, 0($t6)
-    VPU_VF5 = *(vec128_t*)((t6) + 0x20);  // Load 128-bit vector // 0x001999e0: ldc2 $5, 0x20($t6)
-    VPU_VF6 = *(vec128_t*)((t6) + 0x40);  // Load 128-bit vector // 0x001999e4: ldc2 $6, 0x40($t6)
-    VPU_VF7 = *(vec128_t*)((t6) + 0x10);  // Load 128-bit vector // 0x001999e8: ldc2 $7, 0x10($t6)
-    VPU_VF8 = *(vec128_t*)((t6) + 0x30);  // Load 128-bit vector // 0x001999ec: ldc2 $8, 0x30($t6)
-    VPU_VF9 = *(vec128_t*)((t6) + 0x50);  // Load 128-bit vector // 0x001999f0: ldc2 $9, 0x50($t6)
-    /* move from FPU: $t0, $f12 */                              // 0x00199a00: mfc1 $t0, $f12
-    *(vec128_t*)((a0) + 0) = VPU_VF4;  // Store 128-bit vector  // 0x00199a08: sdc2 $4, 0($a0)
-    *(vec128_t*)((a0) + 0x10) = VPU_VF5;  // Store 128-bit vector // 0x00199a0c: sdc2 $5, 0x10($a0)
-    *(vec128_t*)((a0) + 0x20) = VPU_VF6;  // Store 128-bit vector // 0x00199a10: sdc2 $6, 0x20($a0)
-    *(vec128_t*)((a0) + 0x30) = VPU_VF7;  // Store 128-bit vector // 0x00199a34: sdc2 $7, 0x30($a0)
-    *(vec128_t*)((a0) + 0x40) = VPU_VF8;  // Store 128-bit vector // 0x00199a38: sdc2 $8, 0x40($a0)
-    *(vec128_t*)((a0) + 0x50) = VPU_VF9;  // Store 128-bit vector // 0x00199a3c: sdc2 $9, 0x50($a0)
+    VPU_VF4 = *(vec128_t*)(t6);  // Load 128-bit vector         // 0x001999dc: lqc2 $vf4, 0($t6)
+    VPU_VF5 = *(vec128_t*)((t6) + 0x20);  // Load 128-bit vector  // 0x001999e0: lqc2 $vf5, 0x20($t6)
+    VPU_VF6 = *(vec128_t*)((t6) + 0x40);  // Load 128-bit vector  // 0x001999e4: lqc2 $vf6, 0x40($t6)
+    VPU_VF7 = *(vec128_t*)((t6) + 0x10);  // Load 128-bit vector  // 0x001999e8: lqc2 $vf7, 0x10($t6)
+    VPU_VF8 = *(vec128_t*)((t6) + 0x30);  // Load 128-bit vector  // 0x001999ec: lqc2 $vf8, 0x30($t6)
+    VPU_VF9 = *(vec128_t*)((t6) + 0x50);  // Load 128-bit vector  // 0x001999f0: lqc2 $vf9, 0x50($t6)
+    /* VU0: vsub.w $vf4, $vf0, $vf0 */                          // 0x001999f4: vsub.w $vf4, $vf0, $vf0
+    /* VU0: vsub.w $vf5, $vf0, $vf0 */                          // 0x001999f8: vsub.w $vf5, $vf0, $vf0
+    /* VU0: vsub.w $vf6, $vf0, $vf0 */                          // 0x001999fc: vsub.w $vf6, $vf0, $vf0
+    t0 = FPU_F12;  // move from FPU (bit copy)                  // 0x00199a00: mfc1 $t0, $f12
+    VPU_VI21 = t0;                                              // 0x00199a04: ctc2 $t0, $vi21
+    *(vec128_t*)(a0) = VPU_VF4;  // Store 128-bit vector        // 0x00199a08: sqc2 $vf4, 0($a0)
+    *(vec128_t*)((a0) + 0x10) = VPU_VF5;  // Store 128-bit vector  // 0x00199a0c: sqc2 $vf5, 0x10($a0)
+    *(vec128_t*)((a0) + 0x20) = VPU_VF6;  // Store 128-bit vector  // 0x00199a10: sqc2 $vf6, 0x20($a0)
+    /* VU0: vmuli.xyz $vf7, $vf7, I */                          // 0x00199a14: vmuli.xyz $vf7, $vf7, I
+    /* VU0: vmuli.xyz $vf8, $vf8, I */                          // 0x00199a18: vmuli.xyz $vf8, $vf8, I
+    /* VU0: vmuli.xyz $vf9, $vf9, I */                          // 0x00199a1c: vmuli.xyz $vf9, $vf9, I
+    /* VU0: vnop  */                                            // 0x00199a20: vnop 
+    /* VU0: vminii.xyz $vf7, $vf7, I */                         // 0x00199a24: vminii.xyz $vf7, $vf7, I
+    /* VU0: vminii.xyz $vf8, $vf8, I */                         // 0x00199a28: vminii.xyz $vf8, $vf8, I
+    /* VU0: vminii.xyz $vf9, $vf9, I */                         // 0x00199a2c: vminii.xyz $vf9, $vf9, I
+    /* VU0: vnop  */                                            // 0x00199a30: vnop 
+    *(vec128_t*)((a0) + 0x30) = VPU_VF7;  // Store 128-bit vector  // 0x00199a34: sqc2 $vf7, 0x30($a0)
+    *(vec128_t*)((a0) + 0x40) = VPU_VF8;  // Store 128-bit vector  // 0x00199a38: sqc2 $vf8, 0x40($a0)
+    *(vec128_t*)((a0) + 0x50) = VPU_VF9;  // Store 128-bit vector  // 0x00199a3c: sqc2 $vf9, 0x50($a0)
     v1 = 0x4300 << 16;                                          // 0x00199a40: lui $v1, 0x4300
     *(uint32_t*)((a0) + 0x5c) = v1;                             // 0x00199a44: sw $v1, 0x5c($a0)
     *(uint32_t*)((a0) + 0x4c) = v1;                             // 0x00199a48: sw $v1, 0x4c($a0)

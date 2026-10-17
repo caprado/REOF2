@@ -15,8 +15,12 @@ void func_001178a0() {
     /* nop */                                                   // 0x001178b8: nop 
     v0 = *(int32_t*)((a1) + 0x10);                              // 0x001178bc: lw $v0, 0x10($a1)
     v0 = v0 & 1;                                                // 0x001178c0: andi $v0, $v0, 1
-    if (v0 != 0) return;  // Branch to 0x1178d4                 // 0x001178c4: bnez $v0, 0x1178d4
+    if (v0 != 0) goto label_0x1178d4;                           // 0x001178c4: bnez $v0, 0x1178d4
     /* nop */                                                   // 0x001178c8: nop 
 label_0x1178cc:
     return;                                                     // 0x001178cc: jr $ra
+    v0 = 0;                                                     // 0x001178d0: move $v0, $zero
+label_0x1178d4:
+    return;                                                     // 0x001178d4: jr $ra
+    v0 = 1;                                                     // 0x001178d8: addiu $v0, $zero, 1
 }

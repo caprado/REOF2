@@ -7,15 +7,17 @@ void func_001b4710() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001b4710: addiu $sp, $sp, -0x10
-    a0 = *(int32_t*)((gp) + -0x63a8);                           // 0x001b4718: lw $a0, -0x63a8($gp)
+    *(uint64_t*)(sp) = ra;                                      // 0x001b4714: sd $ra, 0($sp)
+    a0 = g_0024ad48;  // Global at 0x0024ad48 (gp-0x63a8)       // 0x001b4718: lw $a0, -0x63a8($gp)
     if (a0 == 0) goto label_0x1b4738;                           // 0x001b471c: beqz $a0, 0x1b4738
     /* nop */                                                   // 0x001b4720: nop 
-    thunk_func_0018daf0();  // 18daf0                          // 0x001b4724: jal 0x18daf0
+    func_0018daf0();  // 18daf0                                 // 0x001b4724: jal 0x18daf0
     /* nop */                                                   // 0x001b4728: nop 
     at = 0x31 << 16;                                            // 0x001b472c: lui $at, 0x31
-    *(uint32_t*)((gp) + -0x63a8) = 0;                           // 0x001b4730: sw $zero, -0x63a8($gp)
+    g_0024ad48 = 0;  // Global at 0x0024ad48 (gp-0x63a8)        // 0x001b4730: sw $zero, -0x63a8($gp)
     g_003137cb = 0;  // Global at 0x003137cb                    // 0x001b4734: sb $zero, 0x37cb($at)
 label_0x1b4738:
+    ra = *(int64_t*)(sp);                                       // 0x001b4738: ld $ra, 0($sp)
     return;                                                     // 0x001b473c: jr $ra
     sp = sp + 0x10;                                             // 0x001b4740: addiu $sp, $sp, 0x10
 }

@@ -7,23 +7,8 @@ void func_00169b10() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00169b10: addiu $sp, $sp, -0x10
-    return func_0013f518();  // Tail call                        // 0x00169b1c: j 0x13f4b8
+    *(uint64_t*)(sp) = ra;                                      // 0x00169b14: sd $ra, 0($sp)
+    ra = *(int64_t*)(sp);                                       // 0x00169b18: ld $ra, 0($sp)
+    return func_0013f4b8();  // Tail call                       // 0x00169b1c: j 0x13f4b8
     sp = sp + 0x10;                                             // 0x00169b20: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x00169b24: nop 
-    sp = sp + -0x10;                                            // 0x00169b28: addiu $sp, $sp, -0x10
-    return func_0013f568();  // Tail call                        // 0x00169b34: j 0x13f518
-    sp = sp + 0x10;                                             // 0x00169b38: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x00169b3c: nop 
-    sp = sp + -0x10;                                            // 0x00169b40: addiu $sp, $sp, -0x10
-    func_001720e0();  // 1720e0                                // 0x00169b48: jal 0x1720e0
-    /* nop */                                                   // 0x00169b4c: nop 
-    return func_00168be8();  // Tail call                       // 0x00169b54: j 0x168be8
-    sp = sp + 0x10;                                             // 0x00169b58: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x00169b5c: nop 
-    sp = sp + -0x10;                                            // 0x00169b60: addiu $sp, $sp, -0x10
-    return func_00168c20();  // Tail call                        // 0x00169b6c: j 0x168c08
-    sp = sp + 0x10;                                             // 0x00169b70: addiu $sp, $sp, 0x10
-    /* nop */                                                   // 0x00169b74: nop 
-    return;                                                     // 0x00169b78: jr $ra
-    /* nop */                                                   // 0x00169b7c: nop 
 }

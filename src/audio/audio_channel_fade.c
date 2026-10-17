@@ -1,52 +1,26 @@
 #include "audio_channel_fade.h"
+#include "adx_stream.h"
 #include "../game/game_data.h"
+#include "../media/video_player.h"
 
-// PS2 SPU2 functions removed — replaced by OpenAL in sound_bank.c
-// func_00131bb8 — SPU2 channel status check
-// func_00132478 — SPU2 channel volume set
-// func_0012bbb8 — SPU2 system update
-
-// Audio channel pointers (0x002aa878) - 3 channels
-static void* s_audioChannelPointers[3] = { NULL, NULL, NULL };
-
-// Audio channel state entries (0x002aa820) - 24 bytes each
-// Structure per channel:
-//   +0x00: uint8_t  state (0 = inactive)
-//   +0x04: int32_t  currentVolume
-//   +0x08: int32_t  targetVolume
-//   +0x0C: float    fadeDelta (volume change per frame)
-//   +0x10: float    currentFadePosition
-//   +0x14: int32_t  targetVolumeAlt
-typedef struct AudioChannelState {
-    uint8_t state;           // +0x00
-    uint8_t pad1[3];
-    int32_t currentVolume;   // +0x04
-    int32_t targetVolume;    // +0x08
-    float fadeDelta;         // +0x0C
-    float fadePosition;      // +0x10
-    int32_t targetVolumeAlt; // +0x14
-} AudioChannelState;
-
-static AudioChannelState s_audioChannelState[3];
+// PS2 SPU2 / CRI functions removed — replaced by the media player's OpenAL output
+// func_00131bb8 — stream status check
+// func_00132478 — stream volume set
+// func_0012bbb8 — library update
 
 // Audio playing flag (0x003137df)
 static uint8_t s_audioPlayingFlag = 0;
-
-// Volume lookup table at 0x0021bd00
-static const int32_t s_volumeTable[128] = {
-    // This table maps volume indices to actual volume values
-    // Populated from ROM data at 0x0021bd00
-    0 // Placeholder - actual values from ROM
-};
 
 /**
  * @category audio/fade
  * @status complete
  * @original func_001ade90
  * @address 0x001ade90
- * @description Updates audio channel volume fading for all 3 audio channels.
- *              Handles gradual volume transitions (fade in/out) by interpolating
- *              between current and target volumes over time.
+ * @description Per-frame update of the three ADX stream channels (table 0x2aa820): clears the
+ *              playing flag 0x3137df, polls the stream status of each channel with a handle, then
+ *              advances every inactive channel's fade: position += delta (clamped at 0), volume =
+ *              position / 127 * channel volume; applies the new volume when it changed and clears
+ *              the delta once the fade target is reached.
  * @windows_compatibility high
  * @author caprado
  */
@@ -57,100 +31,77 @@ void updateAudioChannelFade(void) {
     // Original: sb $zero, 0x37df($at) - clear audio playing flag
     s_audioPlayingFlag = 0;
 
-    // First loop: Check if any audio channels are playing
-    // Original: s0 = 0x2aa878 (channel pointers), s1 = 0..2
-    for (i = 0; i < 3; i++) {
-        if (s_audioChannelPointers[i] == NULL) {
+    // First loop: stream status of each channel (PS2: func_00131bb8)
+    for (i = 0; i < ADX_CHANNEL_COUNT; i++) {
+        if (g_adxHandle[i] == NULL) {
             continue;
         }
-
-        // PS2: func_00131bb8 checked SPU2 channel status
-        // Windows: audio handled by OpenAL in sound_bank.c
+        if (i == 0 && isAudioStreamPlaying()) {
+            s_audioPlayingFlag = 1;
+        }
     }
 
-    // Second loop: Update volume fading for each channel
-    // Original: s4 = 0..2, s0 = channel state entry (24 bytes each)
-    for (i = 0; i < 3; i++) {
-        AudioChannelState* state = &s_audioChannelState[i];
+    // Second loop: volume fading
+    for (i = 0; i < ADX_CHANNEL_COUNT; i++) {
+        AdxStreamChannel* state = &g_adxChannel[i];
+        float newPosition;
+        int32_t newVolume;
+        int32_t target;
 
-        // Skip if channel is inactive
         // Original: lb $v0, 0($s0); bnez $v0, skip
-        if (state->state != 0) {
+        if (state->active != 0) {
             continue;
         }
 
-        // Skip if no fade delta
         // Original: lwc1 $f2, 0xc($s0); c.eq.s $f1, $f2
         if (state->fadeDelta == 0.0f) {
             continue;
         }
 
-        // Calculate new fade position
         // Original: add.s $f20, $f0, $f2 (fadePosition + fadeDelta)
-        float newPosition = state->fadePosition + state->fadeDelta;
-
-        // Clamp to 0 if negative
+        newPosition = state->fadePosition + state->fadeDelta;
         if (newPosition < 0.0f) {
             newPosition = 0.0f;
         }
 
-        // Calculate volume from fade position
-        // Original: div.s (newPosition / 127.0f), then multiply by targetVolume
-        int32_t newVolume = (int32_t)((newPosition / 127.0f) * (float)state->targetVolume);
-
-        // Clamp volume to target
-        if (state->targetVolume < newVolume) {
-            newPosition = (float)state->targetVolume;
+        // Original: div.s (newPosition / 127.0f), then multiply by the channel volume
+        newVolume = (int32_t)((newPosition / 127.0f) * (float)state->volume);
+        if (state->volume < newVolume) {
+            newPosition = (float)state->volume;
         }
 
-        // Update volume if changed
         if (newVolume != state->currentVolume) {
-            // Look up actual volume from table and set
-            // Original: volume index masked to 0x7f, lookup from 0x21bd00
-            int32_t volumeIndex = newVolume & 0x7f;
-            int32_t actualVolume = s_volumeTable[volumeIndex] / 10;
-
-            // PS2: func_00132478 set SPU2 volume. Windows: OpenAL handles volume.
+            // PS2: volume index masked to 0x7f, attenuation from 0x21bd00, func_00132478.
+            // Windows: linear gain on the stream of channel 0.
+            if (i == 0) {
+                setAudioStreamGain((float)(newVolume & 0x7f) / 127.0f);
+            }
         }
 
-        // Store updated values
         state->currentVolume = newVolume;
         state->fadePosition = newPosition;
 
-        // Check if fade complete
-        int32_t target = state->targetVolumeAlt;
+        target = state->fadeTarget;
         if (state->currentVolume < target) {
-            // Still fading up
-            continue;
+            continue;   // still fading up
         }
         if (target < state->currentVolume) {
-            // Still fading down
-            continue;
+            continue;   // still fading down
         }
-
-        // Fade complete - clear delta if at or past target
         if (state->fadeDelta <= 0.0f) {
             state->fadeDelta = 0.0f;
         }
     }
 
-    // PS2: func_0012bbb8 updated SPU2. Windows: OpenAL handles it.
+    // PS2: func_0012bbb8 updated the library. Windows: the media player services itself.
 }
 
 /**
  * @brief Get audio channel pointer array
- * @return Pointer to array of 3 channel handles
+ * @return Pointer to array of 3 channel handles (0x002aa878)
  */
 void** getAudioChannelPointers(void) {
-    return s_audioChannelPointers;
-}
-
-/**
- * @brief Get audio channel state array
- * @return Pointer to array of 3 channel states
- */
-AudioChannelState* getAudioChannelStates(void) {
-    return s_audioChannelState;
+    return g_adxHandle;
 }
 
 /**

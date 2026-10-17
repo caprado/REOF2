@@ -7,7 +7,7 @@ void func_00134c90() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     v0 = *(int32_t*)((a0) + 0xc);                               // 0x00134c90: lw $v0, 0xc($a0)
-    if (v0 != 0) return;  // Branch to 0x134cb8                 // 0x00134c94: bnez $v0, 0x134cb8
+    if (v0 != 0) goto label_0x134cb8;                           // 0x00134c94: bnez $v0, 0x134cb8
     v1 = 2;                                                     // 0x00134c98: addiu $v1, $zero, 2
     *(uint32_t*)((a0) + 0x24) = t0;                             // 0x00134c9c: sw $t0, 0x24($a0)
     *(uint32_t*)((a0) + 0x18) = a1;                             // 0x00134ca0: sw $a1, 0x18($a0)
@@ -16,4 +16,7 @@ void func_00134c90() {
     *(uint32_t*)((a0) + 0x14) = v1;                             // 0x00134cac: sw $v1, 0x14($a0)
     return;                                                     // 0x00134cb0: jr $ra
     *(uint32_t*)((a0) + 0x20) = a3;                             // 0x00134cb4: sw $a3, 0x20($a0)
+label_0x134cb8:
+    return;                                                     // 0x00134cb8: jr $ra
+    v0 = 0;                                                     // 0x00134cbc: move $v0, $zero
 }

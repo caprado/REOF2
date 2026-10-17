@@ -14,5 +14,4 @@ void func_00173210() {
     if (v1 == 0) v0 = 0;                                        // 0x00173224: movz $v0, $zero, $v1
 label_0x173228:
     return;                                                     // 0x00173228: jr $ra
-    /* nop */                                                   // 0x0017322c: nop 
 }

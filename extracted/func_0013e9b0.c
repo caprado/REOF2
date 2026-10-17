@@ -7,12 +7,15 @@ void func_0013e9b0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x0013e9b0: addiu $sp, $sp, -0x10
+    *(uint64_t*)(sp) = ra;                                      // 0x0013e9b4: sd $ra, 0($sp)
     v0 = *(int32_t*)((a0) + 8);                                 // 0x0013e9b8: lw $v0, 8($a0)
     a0 = *(int32_t*)((v0) + 8);                                 // 0x0013e9bc: lw $a0, 8($v0)
     v1 = *(int32_t*)(a0);                                       // 0x0013e9c0: lw $v1, 0($a0)
     v0 = *(int32_t*)((v1) + 0x24);                              // 0x0013e9c4: lw $v0, 0x24($v1)
     /* call function at address in v0 */                        // 0x0013e9c8: jalr $v0
+    a1 = 0;                                                     // 0x0013e9cc: move $a1, $zero
     v1 = (unsigned)v0 >> 0x1f;                                  // 0x0013e9d0: srl $v1, $v0, 0x1f
+    ra = *(int64_t*)(sp);                                       // 0x0013e9d4: ld $ra, 0($sp)
     v1 = v1 + v0;                                               // 0x0013e9d8: addu $v1, $v1, $v0
     v0 = v1 >> 1;                                               // 0x0013e9dc: sra $v0, $v1, 1
     return;                                                     // 0x0013e9e0: jr $ra

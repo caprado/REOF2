@@ -8,6 +8,8 @@ void func_001a1b30() {
     
     t3 = *(int32_t*)((a0) + 4);                                 // 0x001a1b30: lw $t3, 4($a0)
     t4 = a0 + 0xc;                                              // 0x001a1b34: addiu $t4, $a0, 0xc
+    v0 = 0;                                                     // 0x001a1b38: move $v0, $zero
+    t2 = 0;                                                     // 0x001a1b3c: move $t2, $zero
     v1 = 0x21;                                                  // 0x001a1b40: addiu $v1, $zero, 0x21
     a1 = 0x23;                                                  // 0x001a1b44: addiu $a1, $zero, 0x23
     a2 = 0x11;                                                  // 0x001a1b48: addiu $a2, $zero, 0x11
@@ -77,5 +79,4 @@ label_0x1a1c1c:
     if (t5 != 0) goto label_0x1a1b60;                           // 0x001a1c20: bnez $t5, 0x1a1b60
     /* nop */                                                   // 0x001a1c24: nop 
     return;                                                     // 0x001a1c28: jr $ra
-    /* nop */                                                   // 0x001a1c2c: nop 
 }

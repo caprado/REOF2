@@ -8,9 +8,11 @@ void func_001bb740() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x001bb740: addiu $sp, $sp, -0x20
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001bb744: sd $ra, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x001bb748: sq $s0, 0($sp)
     s0 = 0x30 << 16;                                            // 0x001bb74c: lui $s0, 0x30
-    func_001bbba0();  // 1bbba0                                // 0x001bb750: jal 0x1bbba0
-    s0 = s0 + 0x7fe0;                                           // 0x001bb754: addiu $s0, $s0, 0x7fe0
+    func_001bbba0();  // 1bbba0                                 // 0x001bb750: jal 0x1bbba0
+    s0 = 0x00307fe0;  // s0 + 0x7fe0                            // 0x001bb754: addiu $s0, $s0, 0x7fe0
     at = 0x30 << 16;                                            // 0x001bb758: lui $at, 0x30
     v1 = 1;                                                     // 0x001bb75c: addiu $v1, $zero, 1
     a0 = g_00307fe0;  // Global at 0x00307fe0                   // 0x001bb760: lbu $a0, 0x7fe0($at)
@@ -19,6 +21,7 @@ void func_001bb740() {
     if (a0 == 0) goto label_0x1bb77c;                           // 0x001bb76c: beqz $a0, 0x1bb77c
     /* nop */                                                   // 0x001bb770: nop 
     goto label_0x1bb87c;                                        // 0x001bb774: b 0x1bb87c
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001bb778: ld $ra, 0x10($sp)
 label_0x1bb77c:
     v1 = g_00307fe4;  // Global at 0x00307fe4                   // 0x001bb77c: lh $v1, 4($s0)
     if (v1 == 0) goto label_0x1bb878;                           // 0x001bb780: beqz $v1, 0x1bb878
@@ -60,8 +63,11 @@ label_0x1bb7dc:
     a2 = a2 + v1;                                               // 0x001bb800: addu $a2, $a2, $v1
     at = (a2 < a0) ? 1 : 0;                                     // 0x001bb804: slt $at, $a2, $a0
     if (at == 0) goto label_0x1bb814;                           // 0x001bb808: beqz $at, 0x1bb814
+    v1 = (int64_t)a1 << 0x28;                                   // 0x001bb80c: dsll32 $v1, $a1, 8
+    a2 = a0;                                                    // 0x001bb810: move $a2, $a0
 label_0x1bb814:
     a0 = a2 << 0x18;                                            // 0x001bb814: sll $a0, $a2, 0x18
+    v1 = (uint64_t)v1 >> 0x28;                                  // 0x001bb818: dsrl32 $v1, $v1, 8
     v1 = a0 | v1;                                               // 0x001bb81c: or $v1, $a0, $v1
     goto label_0x1bb878;                                        // 0x001bb820: b 0x1bb878
     g_00307fec = v1;  // Global at 0x00307fec                   // 0x001bb824: sw $v1, 0xc($s0)
@@ -81,13 +87,17 @@ label_0x1bb830:
     a1 = a1 + v1;                                               // 0x001bb854: addu $a1, $a1, $v1
     at = (a0 < a1) ? 1 : 0;                                     // 0x001bb858: slt $at, $a0, $a1
     if (at == 0) goto label_0x1bb868;                           // 0x001bb85c: beqz $at, 0x1bb868
+    v1 = (int64_t)a2 << 0x28;                                   // 0x001bb860: dsll32 $v1, $a2, 8
+    a1 = a0;                                                    // 0x001bb864: move $a1, $a0
 label_0x1bb868:
     a0 = a1 << 0x18;                                            // 0x001bb868: sll $a0, $a1, 0x18
+    v1 = (uint64_t)v1 >> 0x28;                                  // 0x001bb86c: dsrl32 $v1, $v1, 8
     v1 = a0 | v1;                                               // 0x001bb870: or $v1, $a0, $v1
     g_00307fec = v1;  // Global at 0x00307fec                   // 0x001bb874: sw $v1, 0xc($s0)
 label_0x1bb878:
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001bb878: ld $ra, 0x10($sp)
 label_0x1bb87c:
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001bb87c: xori.b $w0, $w0, 0xb0
+    s0 = *(vec128_t*)(sp);                                      // 0x001bb87c: lq $s0, 0($sp)
     return;                                                     // 0x001bb880: jr $ra
     sp = sp + 0x20;                                             // 0x001bb884: addiu $sp, $sp, 0x20
 }

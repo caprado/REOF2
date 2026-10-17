@@ -30,7 +30,7 @@ label_0x1a7ad0:
     v0 = -1;                                                    // 0x001a7ae8: addiu $v0, $zero, -1
 label_0x1a7aec:
     v1 = (unsigned)a0 >> 0x10;                                  // 0x001a7aec: srl $v1, $a0, 0x10
-    v0 = v0 + 0x11c0;                                           // 0x001a7af0: addiu $v0, $v0, 0x11c0
+    v0 = 0x002a11c0;  // v0 + 0x11c0                            // 0x001a7af0: addiu $v0, $v0, 0x11c0
     t1 = v0 + t1;                                               // 0x001a7af4: addu $t1, $v0, $t1
     *(uint8_t*)(t1) = t6;                                       // 0x001a7af8: sb $t6, 0($t1)
     v0 = (unsigned)a0 >> 8;                                     // 0x001a7afc: srl $v0, $a0, 8
@@ -59,11 +59,11 @@ label_0x1a7b44:
     a0 = g_002a0f68;  // Global at 0x002a0f68                   // 0x001a7b4c: lw $a0, 0xf68($at)
     a1 = t5 + 1;                                                // 0x001a7b50: addiu $a1, $t5, 1
     v1 = 0xff;                                                  // 0x001a7b54: addiu $v1, $zero, 0xff
+    v0 = 0;                                                     // 0x001a7b58: move $v0, $zero
     a0 = a0 + a1;                                               // 0x001a7b5c: addu $a0, $a0, $a1
     at = 0x2a << 16;                                            // 0x001a7b60: lui $at, 0x2a
     g_002a0f68 = a0;  // Global at 0x002a0f68                   // 0x001a7b64: sw $a0, 0xf68($at)
     *(uint8_t*)((t1) + 1) = v1;                                 // 0x001a7b68: sb $v1, 1($t1)
 label_0x1a7b6c:
     return;                                                     // 0x001a7b6c: jr $ra
-    /* nop */                                                   // 0x001a7b70: nop 
 }

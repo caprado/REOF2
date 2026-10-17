@@ -12,10 +12,12 @@ void func_0015d300() {
     v1 = v1 + a1;                                               // 0x0015d30c: addu $v1, $v1, $a1
     v0 = ((unsigned)v0 < (unsigned)v1) ? 1 : 0;                 // 0x0015d310: sltu $v0, $v0, $v1
     if (v0 != 0) goto label_0x15d32c;                           // 0x0015d314: bnez $v0, 0x15d32c
+    a2 = 0;                                                     // 0x0015d318: move $a2, $zero
     a2 = *(int32_t*)((a0) + 8);                                 // 0x0015d31c: lw $a2, 8($a0)
     *(uint32_t*)((a0) + 0xc) = v1;                              // 0x0015d320: sw $v1, 0xc($a0)
     v0 = a2 + a1;                                               // 0x0015d324: addu $v0, $a2, $a1
     *(uint32_t*)((a0) + 8) = v0;                                // 0x0015d328: sw $v0, 8($a0)
 label_0x15d32c:
     return;                                                     // 0x0015d32c: jr $ra
+    v0 = a2;                                                    // 0x0015d330: move $v0, $a2
 }

@@ -6,6 +6,8 @@ void func_00182628() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    a1 = a0;                                                    // 0x00182628: move $a1, $a0
+    a2 = 0;                                                     // 0x0018262c: move $a2, $zero
     v0 = *(int8_t*)(a1);                                        // 0x00182630: lb $v0, 0($a1)
     if (v0 == 0) goto label_0x182664;                           // 0x00182634: beqz $v0, 0x182664
     v1 = *(uint8_t*)(a1);                                       // 0x00182638: lbu $v1, 0($a1)
@@ -22,4 +24,5 @@ label_0x182640:
     v1 = *(uint8_t*)(a1);                                       // 0x00182660: lbu $v1, 0($a1)
 label_0x182664:
     return;                                                     // 0x00182664: jr $ra
+    v0 = a2;                                                    // 0x00182668: move $v0, $a2
 }

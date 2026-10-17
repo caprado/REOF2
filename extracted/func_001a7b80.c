@@ -19,7 +19,7 @@ label_0x1a7ba0:
     t0 = 0x18;                                                  // 0x001a7ba4: addiu $t0, $zero, 0x18
     a3 = 4;                                                     // 0x001a7ba8: addiu $a3, $zero, 4
     v1 = 0x2a << 16;                                            // 0x001a7bac: lui $v1, 0x2a
-    v1 = v1 + 0x11c0;                                           // 0x001a7bb0: addiu $v1, $v1, 0x11c0
+    v1 = 0x002a11c0;  // v1 + 0x11c0                            // 0x001a7bb0: addiu $v1, $v1, 0x11c0
 label_0x1a7bb4:
     at = 0x2a << 16;                                            // 0x001a7bb4: lui $at, 0x2a
     a1 = (unsigned)a2 >> t0;                                    // 0x001a7bb8: srlv $a1, $a2, $t0
@@ -38,7 +38,7 @@ label_0x1a7bb4:
     a2 = 0x10;                                                  // 0x001a7bec: addiu $a2, $zero, 0x10
     a0 = 3;                                                     // 0x001a7bf0: addiu $a0, $zero, 3
     a1 = 0x2a << 16;                                            // 0x001a7bf4: lui $a1, 0x2a
-    a1 = a1 + 0x11c0;                                           // 0x001a7bf8: addiu $a1, $a1, 0x11c0
+    a1 = 0x002a11c0;  // a1 + 0x11c0                            // 0x001a7bf8: addiu $a1, $a1, 0x11c0
 label_0x1a7bfc:
     at = 0x2a << 16;                                            // 0x001a7bfc: lui $at, 0x2a
     v1 = (unsigned)a3 >> a2;                                    // 0x001a7c00: srlv $v1, $a3, $a2
@@ -56,9 +56,9 @@ label_0x1a7bfc:
     at = 0x2a << 16;                                            // 0x001a7c30: lui $at, 0x2a
     a0 = 0xff;                                                  // 0x001a7c34: addiu $a0, $zero, 0xff
     v1 = g_002a0f68;  // Global at 0x002a0f68                   // 0x001a7c38: lw $v1, 0xf68($at)
+    v0 = 0;                                                     // 0x001a7c3c: move $v0, $zero
     v1 = a1 + v1;                                               // 0x001a7c40: addu $v1, $a1, $v1
-    g_002a11c0 = a0;  // Global at 0x002a11c0                   // 0x001a7c44: sb $a0, 0($v1)
+    *(uint8_t*)(v1) = a0;                                       // 0x001a7c44: sb $a0, 0($v1)
 label_0x1a7c48:
     return;                                                     // 0x001a7c48: jr $ra
-    /* nop */                                                   // 0x001a7c4c: nop 
 }

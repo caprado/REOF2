@@ -9,6 +9,7 @@ void func_00108110() {
     v0 = 0xffff << 16;                                          // 0x00108110: lui $v0, 0xffff
     v0 = a0 & v0;                                               // 0x00108114: and $v0, $a0, $v0
     if (v0 != 0) goto label_0x108128;                           // 0x00108118: bnez $v0, 0x108128
+    a1 = 0;                                                     // 0x0010811c: move $a1, $zero
     a1 = 0x10;                                                  // 0x00108120: addiu $a1, $zero, 0x10
     a0 = a0 << 0x10;                                            // 0x00108124: sll $a0, $a0, 0x10
 label_0x108128:
@@ -32,12 +33,13 @@ label_0x108154:
     a0 = a0 << 2;                                               // 0x00108164: sll $a0, $a0, 2
 label_0x108168:
     if (a0 < 0) goto label_0x108188;                            // 0x00108168: bltz $a0, 0x108188
+    v0 = a1;                                                    // 0x0010816c: move $v0, $a1
     v1 = 0x4000 << 16;                                          // 0x00108170: lui $v1, 0x4000
     a1 = a1 + 1;                                                // 0x00108174: addiu $a1, $a1, 1
     v1 = a0 & v1;                                               // 0x00108178: and $v1, $a0, $v1
     if (v1 == 0) goto label_0x108188;                           // 0x0010817c: beqz $v1, 0x108188
     v0 = 0x20;                                                  // 0x00108180: addiu $v0, $zero, 0x20
+    v0 = a1;                                                    // 0x00108184: move $v0, $a1
 label_0x108188:
     return;                                                     // 0x00108188: jr $ra
-    /* nop */                                                   // 0x0010818c: nop 
 }

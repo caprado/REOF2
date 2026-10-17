@@ -6,6 +6,7 @@ void func_001c1498() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v1 = a0;                                                    // 0x001c1498: move $v1, $a0
     v0 = *(uint8_t*)((v1) + 3);                                 // 0x001c149c: lbu $v0, 3($v1)
     if (v0 != 0) goto label_0x1c14b4;                           // 0x001c14a0: bnez $v0, 0x1c14b4
     v0 = v0 + -1;                                               // 0x001c14a4: addiu $v0, $v0, -1

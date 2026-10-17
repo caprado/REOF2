@@ -21,5 +21,4 @@ label_0x198888:
     *(uint16_t*)(a2) = a0;                                      // 0x0019889c: sh $a0, 0($a2)
 label_0x1988a0:
     return;                                                     // 0x001988a0: jr $ra
-    /* nop */                                                   // 0x001988a4: nop 
 }

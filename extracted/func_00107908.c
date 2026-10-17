@@ -7,6 +7,8 @@ void func_00107908() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x00107908: addiu $sp, $sp, -0x10
+    v0 = 0;                                                     // 0x0010790c: move $v0, $zero
+    v1 = sp;                                                    // 0x00107910: move $v1, $sp
     if (a2 == 0) goto label_0x107934;                           // 0x00107914: beqz $a2, 0x107934
     if (a1 != 0) v1 = a1;                                       // 0x00107918: movn $v1, $a1, $a1
     if (a3 == 0) goto label_0x107934;                           // 0x0010791c: beqz $a3, 0x107934

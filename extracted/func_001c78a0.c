@@ -7,12 +7,19 @@ void func_001c78a0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x001c78a0: addiu $sp, $sp, -0x20
-    func_001c7770();  // 1c7770                                // 0x001c78a8: jal 0x1c7770
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001c78a4: sd $ra, 0x10($sp)
+    func_001c7770();  // 1c7770                                 // 0x001c78a8: jal 0x1c7770
+    *(vec128_t*)(sp) = s0;                                      // 0x001c78ac: sq $s0, 0($sp)
     a1 = 0x20;                                                  // 0x001c78b0: addiu $a1, $zero, 0x20
     a0 = 2;                                                     // 0x001c78b4: addiu $a0, $zero, 2
-    func_001c75b0();  // 1c75b0                                // 0x001c78b8: jal 0x1c75b0
-    func_001c7780();  // 1c7780                                // 0x001c78c4: jal 0x1c7780
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001c78d4: xori.b $w0, $w0, 0xb0
+    func_001c75b0();  // 1c75b0                                 // 0x001c78b8: jal 0x1c75b0
+    a2 = a1;                                                    // 0x001c78bc: move $a2, $a1
+    s0 = (int64_t)v0 << 0x30;                                   // 0x001c78c0: dsll32 $s0, $v0, 0x10
+    func_001c7780();  // 1c7780                                 // 0x001c78c4: jal 0x1c7780
+    s0 = (int64_t)s0 >> 0x30;                                   // 0x001c78c8: dsra32 $s0, $s0, 0x10
+    v0 = s0;                                                    // 0x001c78cc: move $v0, $s0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001c78d0: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001c78d4: lq $s0, 0($sp)
     return;                                                     // 0x001c78d8: jr $ra
     sp = sp + 0x20;                                             // 0x001c78dc: addiu $sp, $sp, 0x20
 }

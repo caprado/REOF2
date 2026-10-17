@@ -11,8 +11,12 @@ void func_00175630() {
     v0 = v0 << 2;                                               // 0x00175638: sll $v0, $v0, 2
     v0 = v0 + a0;                                               // 0x0017563c: addu $v0, $v0, $a0
     v0 = *(int32_t*)((v0) + 0x1aa8);                            // 0x00175640: lw $v0, 0x1aa8($v0)
-    /* bnezl $v0, 0x175658 */                                   // 0x00175644: bnezl $v0, 0x175658
-    v0 = *(int32_t*)(v0);                                       // 0x00175648: lw $v0, 0($v0)
+    if (v0 != 0) { v0 = *(int32_t*)(v0); goto label_0x175658; } // 0x00175644: bnezl $v0, 0x175658
+    /* (delay slot executed only when the branch above is taken) */  // 0x00175648: lw $v0, 0($v0)
     return;                                                     // 0x0017564c: jr $ra
     *(uint32_t*)(a2) = 0;                                       // 0x00175650: sw $zero, 0($a2)
+    /* nop */                                                   // 0x00175654: nop 
+label_0x175658:
+    return;                                                     // 0x00175658: jr $ra
+    *(uint32_t*)(a2) = v0;                                      // 0x0017565c: sw $v0, 0($a2)
 }

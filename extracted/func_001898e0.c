@@ -11,7 +11,7 @@ void func_001898e0() {
     v1 = *(int32_t*)((a0) + 0x10);                              // 0x001898e8: lw $v1, 0x10($a0)
     a3 = t0 + -1;                                               // 0x001898ec: addiu $a3, $t0, -1
     a1 = a1 + t0;                                               // 0x001898f0: addu $a1, $a1, $t0
-    a3 = ~a3;                                                   // 0x001898f4: not $a3, $a3
+    a3 = ~(a3 | 0);                                             // 0x001898f4: nor $a3, $a3, $zero
     a1 = a1 + -1;                                               // 0x001898f8: addiu $a1, $a1, -1
     a1 = a3 & a1;                                               // 0x001898fc: and $a1, $a3, $a1
     a3 = v0 + a1;                                               // 0x00189900: addu $a3, $v0, $a1
@@ -19,6 +19,7 @@ void func_001898e0() {
     if (at == 0) goto label_0x189918;                           // 0x00189908: beqz $at, 0x189918
     /* nop */                                                   // 0x0018990c: nop 
     goto label_0x189934;                                        // 0x00189910: b 0x189934
+    v0 = 0;                                                     // 0x00189914: move $v0, $zero
 label_0x189918:
     if (a2 == 0) goto label_0x189930;                           // 0x00189918: beqz $a2, 0x189930
     /* nop */                                                   // 0x0018991c: nop 
@@ -30,5 +31,4 @@ label_0x189930:
     *(uint32_t*)((a0) + 0xc) = a3;                              // 0x00189930: sw $a3, 0xc($a0)
 label_0x189934:
     return;                                                     // 0x00189934: jr $ra
-    /* nop */                                                   // 0x00189938: nop 
 }

@@ -7,5 +7,7 @@ void func_00101fc0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     a0 = a0 & 0xffff;                                           // 0x00101fc0: andi $a0, $a0, 0xffff
+    VPU_VI27 = a0;                                              // 0x00101fc4: ctc2 $a0, $vi27
     return;                                                     // 0x00101fc8: jr $ra
+    /* VU0: vcallmsr $vi27 */                                   // 0x00101fcc: vcallmsr $vi27
 }

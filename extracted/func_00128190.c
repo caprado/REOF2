@@ -8,6 +8,7 @@ void func_00128190() {
     
     v1 = (a0 < 0) ? 1 : 0;                                      // 0x00128190: slti $v1, $a0, 0
     a1 = a0 + 0x7ff;                                            // 0x00128194: addiu $a1, $a0, 0x7ff
+    v0 = a0;                                                    // 0x00128198: move $v0, $a0
     if (v1 != 0) v0 = a1;                                       // 0x0012819c: movn $v0, $a1, $v1
     v0 = v0 >> 0xb;                                             // 0x001281a0: sra $v0, $v0, 0xb
     v1 = v0 << 0xb;                                             // 0x001281a4: sll $v1, $v0, 0xb

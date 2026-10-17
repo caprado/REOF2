@@ -8,9 +8,14 @@ void func_001b7e60() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x001b7e60: addiu $sp, $sp, -0x20
-    thunk_func_001ac980();  // 1ac980                          // 0x001b7e6c: jal 0x1ac980
-    func_001addb0();  // 1addb0                                // 0x001b7e74: jal 0x1addb0
-    /* FPU: xori.b $w0, $w0, 0xb0 */                            // 0x001b7e80: xori.b $w0, $w0, 0xb0
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x001b7e64: sd $ra, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x001b7e68: sq $s0, 0($sp)
+    func_001ac980();  // 1ac980                                 // 0x001b7e6c: jal 0x1ac980
+    s0 = a0;                                                    // 0x001b7e70: move $s0, $a0
+    func_001addb0();  // 1addb0                                 // 0x001b7e74: jal 0x1addb0
+    a0 = s0;                                                    // 0x001b7e78: move $a0, $s0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x001b7e7c: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x001b7e80: lq $s0, 0($sp)
     return;                                                     // 0x001b7e84: jr $ra
     sp = sp + 0x20;                                             // 0x001b7e88: addiu $sp, $sp, 0x20
 }

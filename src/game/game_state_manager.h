@@ -17,6 +17,8 @@
  * @author caprado
  */
 void initializeFrameEntry(uintptr_t callback, int32_t index);
+void setFrameEntryDestructor(int32_t index, uintptr_t destructor);   // func_001b7890
+void destroyFrameEntry(int32_t index);                                 // func_001b7790
 
 /**
  * @category game/state

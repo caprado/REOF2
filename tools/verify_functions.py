@@ -311,8 +311,13 @@ def verify_functions(src_dir, extracted_dir, baseline_file=None):
             ))
             continue
 
-        # Check 3: Original function exists in extracted/
-        extracted_file, extracted_content = find_extracted_function(extracted_dir, original_name)
+        # Check 3: Original function exists in extracted/ (or overlays/<name>/extracted/ when the
+        # refactored doc carries an @overlay tag; overlay functions keep their func_X name there)
+        overlay_match = re.search(r'@overlay\s+(\w+)\.bin', refactored_doc)
+        search_dir = extracted_dir
+        if overlay_match:
+            search_dir = os.path.join(os.path.dirname(os.path.abspath(extracted_dir)), 'overlays', overlay_match.group(1), 'extracted')
+        extracted_file, extracted_content = find_extracted_function(search_dir, original_name)
 
         if not extracted_file:
             errors.append(ValidationError(

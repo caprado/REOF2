@@ -6,6 +6,7 @@ void func_00101e20() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    v0 = VPU_VI29;                                              // 0x00101e20: cfc2 $v0, $vi29
     v0 = v0 & 0xf;                                              // 0x00101e24: andi $v0, $v0, 0xf
     v0 = v0 ^ 1;                                                // 0x00101e28: xori $v0, $v0, 1
     return;                                                     // 0x00101e2c: jr $ra

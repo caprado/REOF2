@@ -12,6 +12,7 @@
  */
 
 #include "sound_bank.h"
+#include "../game/game_data.h"
 #include "../io/afs_reader.h"
 #include "../io/file_loader.h"
 #include <stdio.h>
@@ -363,4 +364,66 @@ void shutdownSoundBankSystem(void) {
 
     printf("[SoundBank] Shutdown\n");
     fflush(stdout);
+}
+
+// Not yet ported: load a file by path into a buffer (0x1d3390); returns > 0 on success
+extern int32_t func_001d3390(const char* path, void* buffer, int32_t a2, int32_t a3);
+// Not yet ported: parse a loaded bank file into a category (0x1ac160)
+extern void func_001ac160(void* buffer, int32_t category);
+
+/**
+ * @category audio/playback
+ * @status complete
+ * @original func_001daef0
+ * @address 0x001daef0
+ * @description Loads a sound bank by name: builds "data\\rom\\sound\\ps2\\snd\\<name>.snd",
+ *              loads it into the secondary buffer (0x3137fc) and, on success, parses it
+ *              into the given category.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void loadSoundBankByName(const char* name, int32_t category) {
+    char path[0x50];
+    strcpy(path, "data\\rom\\sound\\ps2\\snd\\");   // 0x2479e0
+    strcat(path, name);
+    strcat(path, ".snd");                               // 0x2479f8
+    if (func_001d3390(path, g_game.secondaryBuffer, 1, 0) > 0) {
+        func_001ac160(g_game.secondaryBuffer, category);
+    }
+}
+
+/**
+ * @category audio/playback
+ * @status complete
+ * @original func_001daca0
+ * @address 0x001daca0
+ * @description Loads one of the four menu sound banks into category 12 by mode: 0 "start",
+ *              1 "download", 2 "result", 3 "shop" (names at 0x247960..0x247980). Other modes
+ *              load nothing.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void selectSoundBank(int32_t mode) {
+    char name[0x80];
+    switch (mode) {
+        case 0: strcpy(name, "start"); break;
+        case 1: strcpy(name, "download"); break;
+        case 2: strcpy(name, "result"); break;
+        case 3: strcpy(name, "shop"); break;
+        default: return;
+    }
+    loadSoundBankByName(name, 0xc);
+}
+
+/**
+ * @category audio/playback
+ * @status complete
+ * @original func_001dac60
+ * @address 0x001dac60
+ * @description Loads the "start" (title / menu) sound bank: selectSoundBank(0).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void loadStartSoundBank(void) {
+    selectSoundBank(0);
 }

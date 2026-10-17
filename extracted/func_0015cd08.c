@@ -27,5 +27,4 @@ label_0x15cd38:
     if (t0 >= 0) goto label_0x15cd38;                           // 0x0015cd4c: bgez $t0, 0x15cd38
     a3 = a3 + -4;                                               // 0x0015cd50: addiu $a3, $a3, -4
     return;                                                     // 0x0015cd54: jr $ra
-    /* nop */                                                   // 0x0015cd58: nop 
 }

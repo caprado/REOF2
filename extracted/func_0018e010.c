@@ -6,15 +6,18 @@ void func_0018e010() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    t0 = 0;                                                     // 0x0018e010: move $t0, $zero
     goto label_0x18e070;                                        // 0x0018e014: b 0x18e070
     a3 = 0xff;                                                  // 0x0018e018: addiu $a3, $zero, 0xff
 label_0x18e01c:
     goto label_0x18e060;                                        // 0x0018e01c: b 0x18e060
+    t1 = 0;                                                     // 0x0018e020: move $t1, $zero
 label_0x18e024:
     v1 = *(uint8_t*)((a0) + 3);                                 // 0x0018e024: lbu $v1, 3($a0)
     if (v1 != a3) goto label_0x18e038;                          // 0x0018e028: bne $v1, $a3, 0x18e038
     /* nop */                                                   // 0x0018e02c: nop 
     goto label_0x18e054;                                        // 0x0018e030: b 0x18e054
+    v1 = 0x80;                                                  // 0x0018e034: daddiu $v1, $zero, 0x80
 label_0x18e038:
     if (v1 == 0) goto label_0x18e054;                           // 0x0018e038: beqz $v1, 0x18e054
     /* nop */                                                   // 0x0018e03c: nop 
@@ -22,6 +25,7 @@ label_0x18e038:
     v1 = v1 & 0xff;                                             // 0x0018e044: andi $v1, $v1, 0xff
     if (v1 != 0) goto label_0x18e054;                           // 0x0018e048: bnez $v1, 0x18e054
     /* nop */                                                   // 0x0018e04c: nop 
+    v1 = 1;                                                     // 0x0018e050: daddiu $v1, $zero, 1
 label_0x18e054:
     *(uint8_t*)((a0) + 3) = v1;                                 // 0x0018e054: sb $v1, 3($a0)
     t1 = t1 + 1;                                                // 0x0018e058: addiu $t1, $t1, 1
@@ -36,5 +40,4 @@ label_0x18e070:
     if (v1 != 0) goto label_0x18e01c;                           // 0x0018e074: bnez $v1, 0x18e01c
     /* nop */                                                   // 0x0018e078: nop 
     return;                                                     // 0x0018e07c: jr $ra
-    /* nop */                                                   // 0x0018e080: nop 
 }

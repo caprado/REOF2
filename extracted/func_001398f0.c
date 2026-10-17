@@ -7,11 +7,14 @@ void func_001398f0() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001398f0: addiu $sp, $sp, -0x10
+    a3 = a0;                                                    // 0x001398f4: move $a3, $a0
     if (a3 != 0) goto label_0x139918;                           // 0x001398f8: bnez $a3, 0x139918
+    *(uint64_t*)(sp) = ra;                                      // 0x001398fc: sd $ra, 0($sp)
     a1 = 0x22 << 16;                                            // 0x00139900: lui $a1, 0x22
-    func_001392b8();  // 1392b8                                // 0x00139904: jal 0x1392b8
-    a1 = &str_00225468;  // "E0092913:nsct < 0.(dvCiReqRd)"     // 0x00139908: addiu $a1, $a1, 0x5468
+    func_001392b8();  // 1392b8                                 // 0x00139904: jal 0x1392b8
+    a1 = 0x00225468;  // a1 + 0x5468                            // 0x00139908: addiu $a1, $a1, 0x5468
     goto label_0x139978;                                        // 0x0013990c: b 0x139978
+    v0 = 0;                                                     // 0x00139910: move $v0, $zero
     /* nop */                                                   // 0x00139914: nop 
 label_0x139918:
     if (a2 != 0) goto label_0x139928;                           // 0x00139918: bnez $a2, 0x139928
@@ -43,6 +46,7 @@ label_0x13995c:
     if (a0 != 0) v0 = 0;                                        // 0x00139970: movn $v0, $zero, $a0
     *(uint32_t*)((a3) + 0xc) = v0;                              // 0x00139974: sw $v0, 0xc($a3)
 label_0x139978:
+    ra = *(int64_t*)(sp);                                       // 0x00139978: ld $ra, 0($sp)
     return;                                                     // 0x0013997c: jr $ra
     sp = sp + 0x10;                                             // 0x00139980: addiu $sp, $sp, 0x10
 }

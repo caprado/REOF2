@@ -7,17 +7,31 @@ void func_00179e18() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x20;                                            // 0x00179e18: addiu $sp, $sp, -0x20
+    *(uint64_t*)(sp) = s0;                                      // 0x00179e1c: sd $s0, 0($sp)
     s0 = a1 & 0xff;                                             // 0x00179e20: andi $s0, $a1, 0xff
-    func_00179a18();  // 179a18                                // 0x00179e34: jal 0x179a18
+    a1 = s0;                                                    // 0x00179e24: move $a1, $s0
+    *(uint64_t*)((sp) + 8) = s1;                                // 0x00179e28: sd $s1, 8($sp)
+    *(uint64_t*)((sp) + 0x10) = s2;                             // 0x00179e2c: sd $s2, 0x10($sp)
+    *(uint64_t*)((sp) + 0x18) = ra;                             // 0x00179e30: sd $ra, 0x18($sp)
+    func_00179a18();  // 179a18                                 // 0x00179e34: jal 0x179a18
+    s2 = a2;                                                    // 0x00179e38: move $s2, $a2
+    s1 = v0;                                                    // 0x00179e3c: move $s1, $v0
+    a0 = s0;                                                    // 0x00179e40: move $a0, $s0
     if (s1 == 0) goto label_0x179e68;                           // 0x00179e44: beqz $s1, 0x179e68
-    func_0017a258();  // 17a258                                // 0x00179e4c: jal 0x17a258
+    a1 = s1;                                                    // 0x00179e48: move $a1, $s1
+    func_0017a258();  // 17a258                                 // 0x00179e4c: jal 0x17a258
     /* nop */                                                   // 0x00179e50: nop 
     if (v0 == 0) goto label_0x179e6c;                           // 0x00179e54: beqz $v0, 0x179e6c
+    s0 = *(int64_t*)(sp);                                       // 0x00179e58: ld $s0, 0($sp)
     v1 = *(uint8_t*)((s1) + 0x21);                              // 0x00179e5c: lbu $v1, 0x21($s1)
     v0 = 1;                                                     // 0x00179e60: addiu $v0, $zero, 1
     *(uint32_t*)(s2) = v1;                                      // 0x00179e64: sw $v1, 0($s2)
 label_0x179e68:
+    s0 = *(int64_t*)(sp);                                       // 0x00179e68: ld $s0, 0($sp)
 label_0x179e6c:
+    s1 = *(int64_t*)((sp) + 8);                                 // 0x00179e6c: ld $s1, 8($sp)
+    s2 = *(int64_t*)((sp) + 0x10);                              // 0x00179e70: ld $s2, 0x10($sp)
+    ra = *(int64_t*)((sp) + 0x18);                              // 0x00179e74: ld $ra, 0x18($sp)
     return;                                                     // 0x00179e78: jr $ra
     sp = sp + 0x20;                                             // 0x00179e7c: addiu $sp, $sp, 0x20
 }

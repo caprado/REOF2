@@ -47,6 +47,11 @@ int32_t initSoundBankSystem(void);
  */
 int32_t loadSoundBank(int32_t afsIndex, int32_t category);
 
+/* func_001daef0: load "data\\rom\\sound\\ps2\\snd\\<name>.snd" into a category. */
+void loadSoundBankByName(const char* name, int32_t category);
+void selectSoundBank(int32_t mode);      // func_001daca0: 0 start, 1 download, 2 result, 3 shop -> category 12
+void loadStartSoundBank(void);           // func_001dac60
+
 /**
  * @description Unload all samples for a category, freeing OpenAL buffers.
  * @param category Category ID to unload

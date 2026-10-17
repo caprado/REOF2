@@ -6,9 +6,13 @@ void func_00191fd0() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
-    /* move from FPU: $t0, $f12 */                              // 0x00191fd0: mfc1 $t0, $f12
+    t0 = FPU_F12;  // move from FPU (bit copy)                  // 0x00191fd0: mfc1 $t0, $f12
     /* nop */                                                   // 0x00191fd4: nop 
-    /* move to FPU: $t0, $f0 */                                 // 0x00191fec: mtc1 $t0, $f0
+    VPU_VF4 = t0;  // 128-bit move to VU0                       // 0x00191fd8: qmtc2 $t0, $vf4
+    /* VU0: vsqrt Q, $vf4x */                                   // 0x00191fdc: vsqrt Q, $vf4x
+    /* VU0: vwaitq  */                                          // 0x00191fe0: vwaitq 
+    /* VU0: vaddq.x $vf4, $vf0, Q */                            // 0x00191fe4: vaddq.x $vf4, $vf0, Q
+    t0 = VPU_VF4;  // 128-bit move from VU0                     // 0x00191fe8: qmfc2 $t0, $vf4
+    FPU_F0 = t0;  // move to FPU (bit copy)                     // 0x00191fec: mtc1 $t0, $f0
     return;                                                     // 0x00191ff0: jr $ra
-    /* nop */                                                   // 0x00191ff4: nop 
 }

@@ -7,8 +7,10 @@ void func_001747e8() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001747e8: addiu $sp, $sp, -0x10
-    func_00177950();  // 177950                                // 0x001747f0: jal 0x177950
+    *(uint64_t*)(sp) = ra;                                      // 0x001747ec: sd $ra, 0($sp)
+    func_00177950();  // 177950                                 // 0x001747f0: jal 0x177950
     a1 = 1;                                                     // 0x001747f4: addiu $a1, $zero, 1
+    ra = *(int64_t*)(sp);                                       // 0x001747f8: ld $ra, 0($sp)
     v0 = ((unsigned)0 < (unsigned)v0) ? 1 : 0;                  // 0x001747fc: sltu $v0, $zero, $v0
     return;                                                     // 0x00174800: jr $ra
     sp = sp + 0x10;                                             // 0x00174804: addiu $sp, $sp, 0x10

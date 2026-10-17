@@ -7,9 +7,12 @@ void func_001c9470() {
     int32_t hi, lo;                                             // Multiply/divide result registers
     
     sp = sp + -0x10;                                            // 0x001c9470: addiu $sp, $sp, -0x10
-    func_001c88d0();  // 1c88d0                                // 0x001c9478: jal 0x1c88d0
+    *(uint64_t*)(sp) = ra;                                      // 0x001c9474: sd $ra, 0($sp)
+    func_001c88d0();  // 1c88d0                                 // 0x001c9478: jal 0x1c88d0
     /* nop */                                                   // 0x001c947c: nop 
+    v0 = (int64_t)v0 << 0x30;                                   // 0x001c9480: dsll32 $v0, $v0, 0x10
     v1 = -1;                                                    // 0x001c9484: addiu $v1, $zero, -1
+    v0 = (int64_t)v0 >> 0x30;                                   // 0x001c9488: dsra32 $v0, $v0, 0x10
     if (v0 == v1) goto label_0x1c94a8;                          // 0x001c948c: beq $v0, $v1, 0x1c94a8
     v1 = -0x21;                                                 // 0x001c9490: addiu $v1, $zero, -0x21
     if (v0 == v1) goto label_0x1c94a8;                          // 0x001c9494: beq $v0, $v1, 0x1c94a8
@@ -21,6 +24,7 @@ label_0x1c94a8:
     v0 = -1;                                                    // 0x001c94a8: addiu $v0, $zero, -1
     /* nop */                                                   // 0x001c94ac: nop 
 label_0x1c94b0:
+    ra = *(int64_t*)(sp);                                       // 0x001c94b0: ld $ra, 0($sp)
     return;                                                     // 0x001c94b4: jr $ra
     sp = sp + 0x10;                                             // 0x001c94b8: addiu $sp, $sp, 0x10
 }

@@ -15,6 +15,7 @@ void func_001a8fc0() {
     if (a1 == 0) goto label_0x1a8fe8;                           // 0x001a8fd8: beqz $a1, 0x1a8fe8
     at = 0x31 << 16;                                            // 0x001a8fdc: lui $at, 0x31
     goto label_0x1a9028;                                        // 0x001a8fe0: b 0x1a9028
+    v0 = 0;                                                     // 0x001a8fe4: move $v0, $zero
 label_0x1a8fe8:
     v1 = g_003137d8;  // Global at 0x003137d8                   // 0x001a8fe8: lbu $v1, 0x37d8($at)
     if (v1 != a0) goto label_0x1a9024;                          // 0x001a8fec: bne $v1, $a0, 0x1a9024
@@ -34,7 +35,7 @@ label_0x1a9010:
     goto label_0x1a9028;                                        // 0x001a901c: b 0x1a9028
     /* nop */                                                   // 0x001a9020: nop 
 label_0x1a9024:
+    v0 = 0;                                                     // 0x001a9024: move $v0, $zero
 label_0x1a9028:
     return;                                                     // 0x001a9028: jr $ra
-    /* nop */                                                   // 0x001a902c: nop 
 }

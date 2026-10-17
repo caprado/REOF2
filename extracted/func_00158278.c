@@ -43,4 +43,5 @@ void func_00158278() {
     if (v0 != 0) t0 = 0;                                        // 0x00158300: movn $t0, $zero, $v0
 label_0x158304:
     return;                                                     // 0x00158304: jr $ra
+    v0 = t0;                                                    // 0x00158308: move $v0, $t0
 }

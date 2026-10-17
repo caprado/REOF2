@@ -25,9 +25,11 @@ label_0x1a1338:
     a2 = *(int32_t*)(t3);                                       // 0x001a134c: lw $a2, 0($t3)
     at = ((unsigned)t1 < (unsigned)a2) ? 1 : 0;                 // 0x001a1350: sltu $at, $t1, $a2
     if (at == 0) goto label_0x1a142c;                           // 0x001a1354: beqz $at, 0x1a142c
+    a3 = t2;                                                    // 0x001a1358: move $a3, $t2
     goto label_0x1a13dc;                                        // 0x001a135c: b 0x1a13dc
     *(uint16_t*)((t4) + 0xc) = t2;                              // 0x001a1360: sh $t2, 0xc($t4)
 label_0x1a1364:
+    t2 = v1;                                                    // 0x001a1364: move $t2, $v1
     v1 = *(uint16_t*)((t3) + 0xe);                              // 0x001a1368: lhu $v1, 0xe($t3)
     if (v1 == a3) goto label_0x1a13d8;                          // 0x001a136c: beq $v1, $a3, 0x1a13d8
     /* nop */                                                   // 0x001a1370: nop 
@@ -45,9 +47,11 @@ label_0x1a1394:
     a2 = *(int32_t*)(t3);                                       // 0x001a1398: lw $a2, 0($t3)
     at = ((unsigned)a2 < (unsigned)t1) ? 1 : 0;                 // 0x001a139c: sltu $at, $a2, $t1
     if (at == 0) goto label_0x1a1420;                           // 0x001a13a0: beqz $at, 0x1a1420
+    a3 = t2;                                                    // 0x001a13a4: move $a3, $t2
     goto label_0x1a13d8;                                        // 0x001a13a8: b 0x1a13d8
     /* nop */                                                   // 0x001a13ac: nop 
 label_0x1a13b0:
+    t2 = v1;                                                    // 0x001a13b0: move $t2, $v1
     v1 = *(uint16_t*)((t3) + 0xe);                              // 0x001a13b4: lhu $v1, 0xe($t3)
     if (v1 == a3) goto label_0x1a13d8;                          // 0x001a13b8: beq $v1, $a3, 0x1a13d8
     /* nop */                                                   // 0x001a13bc: nop 
@@ -78,13 +82,14 @@ label_0x1a13f8:
     *(uint16_t*)((v1) + 0xc) = a1;                              // 0x001a1410: sh $a1, 0xc($v1)
     goto label_0x1a1434;                                        // 0x001a1414: b 0x1a1434
     /* nop */                                                   // 0x001a1418: nop 
+    a3 = t2;                                                    // 0x001a141c: move $a3, $t2
 label_0x1a1420:
     goto label_0x1a13cc;                                        // 0x001a1420: b 0x1a13cc
     a2 = *(int32_t*)(t3);                                       // 0x001a1424: lw $a2, 0($t3)
+    a3 = t2;                                                    // 0x001a1428: move $a3, $t2
 label_0x1a142c:
     goto label_0x1a1380;                                        // 0x001a142c: b 0x1a1380
     a2 = *(int32_t*)(t3);                                       // 0x001a1430: lw $a2, 0($t3)
 label_0x1a1434:
     return;                                                     // 0x001a1434: jr $ra
-    /* nop */                                                   // 0x001a1438: nop 
 }

@@ -9,9 +9,9 @@ void func_001c1f20() {
     at = 0x31 << 16;                                            // 0x001c1f20: lui $at, 0x31
     v0 = 0x22 << 16;                                            // 0x001c1f24: lui $v0, 0x22
     v1 = g_003137dd;  // Global at 0x003137dd                   // 0x001c1f28: lbu $v1, 0x37dd($at)
-    v0 = v0 + -0xfa0;                                           // 0x001c1f2c: addiu $v0, $v0, -0xfa0
+    v0 = 0x0021f060;  // v0 + -0xfa0                            // 0x001c1f2c: addiu $v0, $v0, -0xfa0
     v1 = v1 << 2;                                               // 0x001c1f30: sll $v1, $v1, 2
     v0 = v0 + v1;                                               // 0x001c1f34: addu $v0, $v0, $v1
     return;                                                     // 0x001c1f38: jr $ra
-    v0 = g_0021f060;  // Global at 0x0021f060                   // 0x001c1f3c: lw $v0, 0($v0)
+    v0 = *(int32_t*)(v0);                                       // 0x001c1f3c: lw $v0, 0($v0)
 }

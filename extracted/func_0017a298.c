@@ -6,6 +6,7 @@ void func_0017a298() {
     int32_t at;                                                 // Assembler temporary register
     int32_t hi, lo;                                             // Multiply/divide result registers
     
+    a1 = a0;                                                    // 0x0017a298: move $a1, $a0
     v0 = 0xc0;                                                  // 0x0017a29c: addiu $v0, $zero, 0xc0
     v1 = a1 + -0xc0;                                            // 0x0017a2a0: addiu $v1, $a1, -0xc0
     a0 = a1 + -0xe0;                                            // 0x0017a2a4: addiu $a0, $a1, -0xe0
@@ -18,8 +19,8 @@ void func_0017a298() {
     if (a1 == v0) goto label_0x17a2d4;                          // 0x0017a2c0: beq $a1, $v0, 0x17a2d4
     v1 = 0xbf;                                                  // 0x0017a2c4: addiu $v1, $zero, 0xbf
     if (a1 != v1) goto label_0x17a2d4;                          // 0x0017a2c8: bne $a1, $v1, 0x17a2d4
+    v0 = 0;                                                     // 0x0017a2cc: move $v0, $zero
     v0 = 0xbd;                                                  // 0x0017a2d0: addiu $v0, $zero, 0xbd
 label_0x17a2d4:
     return;                                                     // 0x0017a2d4: jr $ra
-    /* nop */                                                   // 0x0017a2d8: nop 
 }
