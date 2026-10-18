@@ -12,6 +12,7 @@
 #include "../../system/debug_flags.h"
 #include "../../core/utility/array.h"
 #include "../../game/boot_init.h"                // initTextSystem
+#include "game_event.h"
 #include <string.h>
 
 /* Not ported yet */
@@ -24,7 +25,6 @@ extern void game_func_005d3ce0(void);
 extern void game_func_005c3ef0(void);            // runs one queued event (gp-0x61bc .. gp-0x61c0)
 extern void game_func_005c2500(void);
 extern void game_func_005c2560(void);
-extern void game_func_0066bcc0(void);
 extern void game_func_00660fd0(int32_t a0);      // network play: skip request
 extern void game_func_005a88f0(void);
 extern void game_func_00626500(void);
@@ -269,7 +269,7 @@ void gameModeIntro(void) {
             stopAllAdxStreams();
             return;
         case 6:                                                    // 0x5d3ff8
-            game_func_0066bcc0();
+            startIntroEventScript();
             if (isDebugFeatureEnabled(0x62) == 0 && g_game.word24af34 != g_game.word24af30) {
                 game_func_005d3ce0();
                 gm->subMode = (int8_t)(gm->subMode + 1);

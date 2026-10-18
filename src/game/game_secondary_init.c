@@ -3,6 +3,7 @@
 #include "game_data.h"
 #include "../memory/resource_pool.h"
 #include "../graphics/fade_control.h"
+#include "../io/rom_file.h"
 #include <string.h>
 
 // Static pointer table at 0x0021c950
@@ -21,7 +22,6 @@ static uint32_t s_ioSystemInitialized = 0;
 static uint8_t s_resourceStateBuffer[0x98];
 
 // Resource subsystems ready flag (0x3137b7)
-static uint8_t s_resourceSubsystemsReady = 0;
 
 /**
  * @category game/init
@@ -119,13 +119,13 @@ static void initializeResourceSubsystems(void) {
 
     // Original: sb $v0, 0x37b7($at) where v0 = 1
     // Set subsystem ready flag
-    s_resourceSubsystemsReady = 1;
+    g_game.systemStateBuffer[0x17] = 1;                    // 0x3137b7: files come from the archives
 
     // Original: jal 0x1a8600 - loads "0flist.dir" from "cdrom0:"
     // PS2 filesystem, removed for Windows
 
-    // Original: jal 0x1a90e0 - loads "netbio01.dat" and "romdata.afs"
-    // Network/PS2 file loading, removed for Windows
+    // Original: jal 0x1a90e0 - netbio00.dat / netbio01.dat partitions and romdata.afs
+    initRomPartitions();
 
     // Original: jal 0x1aaee0 - empty stub, removed
 }

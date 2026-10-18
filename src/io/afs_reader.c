@@ -83,6 +83,24 @@ int32_t afsReadFile(AfsArchive* archive, uint32_t index, uint8_t** outBuffer, ui
     return 1;
 }
 
+uint32_t afsReadFileInto(AfsArchive* archive, uint32_t index, void* dst, uint32_t capacity) {
+    AfsEntry* entry;
+    uint32_t size;
+
+    if (archive == NULL || archive->fileHandle == NULL || dst == NULL || index >= archive->fileCount) {
+        return 0;
+    }
+    entry = &archive->entries[index];
+    size = (entry->size < capacity) ? entry->size : capacity;
+    if (fseek(archive->fileHandle, entry->offset, SEEK_SET) != 0) {
+        return 0;
+    }
+    if (fread(dst, 1, size, archive->fileHandle) != size) {
+        return 0;
+    }
+    return size;
+}
+
 int32_t afsOpenNested(AfsArchive* parent, uint32_t parentIndex, AfsArchive* subArchive) {
     uint32_t magic;
     uint32_t baseOffset;

@@ -19,8 +19,6 @@ void func_001d9040(void) {}       // pit_tex\\init.tex load + upload
 void func_001b3fa0(void) {}       // text render draw callback
 void func_001b47f0(int32_t fontIndex, void* buffer, int32_t a2, int32_t handle) { (void)fontIndex; (void)buffer; (void)a2; (void)handle; }  // glyph table build
 void func_001b5020(int32_t a0) { (void)a0; }     // text state reset
-// File system: load a file by path (0x1d3390, via the ADXF partition name lookup). Returns 0 = not loaded.
-int32_t func_001d3390(const char* path, void* buffer, int32_t a2, int32_t a3) { (void)path; (void)buffer; (void)a2; (void)a3; return 0; }
 void func_001ac160(void* buffer, int32_t category) { (void)buffer; (void)category; }   // bank parser (loadSoundBank covers the AFS-index path)
 
 // libusbkb (USB keyboard) library calls used by src/system/usb_keyboard.c. Results reproduce PCSX2 with no
@@ -113,15 +111,11 @@ void func_001b08b0(uint8_t* player) { (void)player; }        // per-player pad w
 void func_001a7520(void) {}                                   // sound: stop the current effect
 void func_001b8ff0(void) {}                                   // session hook after the subsystem inits
 void func_001ac090(void) {}                                   // room resource list reset
-void func_001dae30(int32_t roomId) { (void)roomId; }         // room file set
-void func_001aace0(int32_t roomId) { (void)roomId; }         // room AFS open
 void func_001aad20(int32_t roomId) { (void)roomId; }         // room AFS index
 void func_001db780(void) {}                                   // npc data
-void func_001daf80(void) {}                                   // evb data
-void func_001db050(void) {}                                   // sgl data
+void func_001af560(void) {}                                   // network pump during a pending disc read (slot 9)
 void func_001dab30(uint8_t* player) { (void)player; }        // player model load
 void func_001dad60(uint8_t* player) { (void)player; }        // player motion load
-void func_001db110(void) {}                                   // r%03d.bin
 void func_001db700(void) {}                                   // rtp data
 void func_001dbba0(void) {}                                   // epp data
 void func_001d3ae0(int32_t size, int32_t count) { (void)size; (void)count; }   // texture slot release

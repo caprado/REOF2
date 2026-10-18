@@ -108,6 +108,24 @@ typedef struct GameModeBlock {
     uint8_t  padd2[2];
 } GameModeBlock;                        // 0xd4 bytes
 
+/* Event script interpreter state 0x4911a0..0x4912a0 (game.bin func_0066b720 / func_0066bad0): six
+ * channels. The PS2 keeps absolute pointers into the evb buffer; the port keeps real pointers. */
+typedef struct EventVm {
+    const uint32_t* pc[6];          // 0x4911a0 + ch*4 - current instruction
+    uint32_t        delay[6];       // 0x4911b8 + ch*4 - frames to wait before the next instruction
+    int32_t         scriptIndex[6]; // 0x4911d0 + ch*4 - index into the evb's 32-entry script table
+    const uint32_t* loopPc[6];      // 0x4911e8 + ch*4 - instruction after the last opcode 1 (opcode 10 jumps back)
+    const uint8_t*  scriptBase[6];  // 0x491200 + ch*4 - evb buffer the channel runs from
+    int32_t         counter[6];     // 0x491218 + ch*4 - block nesting counter (opcodes 229 / 384)
+    int32_t         pairs[3][2];    // 0x491230
+    int16_t         halves[8];      // 0x491248 - -1 filled
+    int32_t         words491258[4]; // 0x491258
+    int32_t         words[8];       // 0x491268
+    uint8_t         bytes[8];       // 0x491288 - 0..7
+    uint8_t         localPlayerFlag;// 0x491290 - set when opcode 105/108 placed the local player
+    uint8_t         channel;        // 0x491291 - channel being interpreted
+} EventVm;
+
 /* Screen rectangle block 0x308000 (0x18 bytes, func_001bb2c0). */
 typedef struct ScreenRect {
     uint8_t  pad00[0xc];
@@ -414,6 +432,12 @@ typedef struct GameData {
     uint8_t  byte24ad30;             // Original: gp-0x63c0 (0x0024ad30) - from the save block +8
     int32_t  word24b510;             // Original: gp-0x5be0 (0x0024b510) - single.bin: highest 0x8054e8 seen
     float    float24b514;            // Original: gp-0x5bdc (0x0024b514) - single.bin: frame accumulator
+    EventVm  ev;                     // Original: 0x004911a0 - event script interpreter state (game.bin)
+    int32_t  word24b27c;             // Original: gp-0x5e74 (0x0024b27c) - single-play event run: player entry differs from 0x3137bc
+    int32_t  word24b278;             // Original: gp-0x5e78 (0x0024b278) - single-play event run: player +0x1e2
+    int32_t  word24b274;             // Original: gp-0x5e7c (0x0024b274) - single-play event run: player index + 1
+    int32_t  itemCount24b0b8;        // Original: gp-0x6038 (0x0024b0b8) - items allocated in the pool
+    int32_t  itemDefCount24b1c0;     // Original: gp-0x5f30 (0x0024b1c0) - item definitions loaded
 } GameData;
 
 /**

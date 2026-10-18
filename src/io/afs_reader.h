@@ -51,6 +51,13 @@ int32_t afsOpen(const char* path, AfsArchive* archive);
 int32_t afsReadFile(AfsArchive* archive, uint32_t index, uint8_t** outBuffer, uint32_t* outSize);
 
 /**
+ * @description Read a file entry into a caller-provided buffer (the ADXF_ReadNw replacement used by the
+ *              ROM partition layer). Reads min(entry size, capacity) bytes.
+ * @return Bytes read, 0 on failure
+ */
+uint32_t afsReadFileInto(AfsArchive* archive, uint32_t index, void* dst, uint32_t capacity);
+
+/**
  * @description Close an AFS archive and free resources.
  * @param archive Archive to close
  */

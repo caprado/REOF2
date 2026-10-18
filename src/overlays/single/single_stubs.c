@@ -13,3 +13,5 @@ void single_func_007d35d0(void) {}             // draw when 0x8054c4 is set
 void single_func_007d3ba0(int32_t a0) { (void)a0; }   // network-mode init
 void single_func_007d3db0(void) {}             // network-mode update
 void single_func_007d4860(void) {}             // network-mode draw
+void single_func_007d62d0(void) {}             // sgl data loaded (func_001db050)
+void single_func_007d5d30(int32_t a0) { (void)a0; }   // per-player event channel run (0x6d6ee0)

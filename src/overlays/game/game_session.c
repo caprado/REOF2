@@ -8,21 +8,21 @@
 #include "../../game/boot_init.h"                // setBackgroundColorIndex, initRenderDefaults
 #include "../../graphics/sort_table.h"           // initSortTable, resetSortTable
 #include "../../system/debug_flags.h"            // isDebugFeatureEnabled
+#include "game_event.h"
+#include "game_items.h"
+#include "../../io/rom_file.h"
+#include "../../io/room_loader.h"
+#include "../../audio/sound_bank.h"
 #include <string.h>
 
 /* Not ported yet (ELF loaders and hooks) */
 extern int32_t func_001d3cb0(int32_t slot);       // texture slot handle
 extern void    func_001b8ff0(void);               // session hook after the subsystem inits
 extern void    func_001ac090(void);               // room resource list reset
-extern void    func_001dae30(int32_t roomId);     // room file set
-extern void    func_001aace0(int32_t roomId);     // room AFS open
 extern void    func_001aad20(int32_t roomId);     // room AFS index
 extern void    func_001db780(void);               // npc data
-extern void    func_001daf80(void);               // evb data
-extern void    func_001db050(void);               // sgl data
 extern void    func_001dab30(uint8_t* player);    // player model load
 extern void    func_001dad60(uint8_t* player);    // player motion load
-extern void    func_001db110(void);               // r%03d.bin
 extern void    func_001db700(void);               // rtp data
 extern void    func_001dbba0(void);               // epp data
 extern void    func_001d3ae0(int32_t size, int32_t count);   // texture slot release
@@ -174,15 +174,15 @@ void prepareRoomEntry(void) {
  */
 void loadRoomResources(void) {
     func_001ac090();
-    func_001dae30(g_game.state37ba);
-    func_001aace0(g_game.state37ba);
+    loadRoomCommonSoundBank(g_game.state37ba);
+    loadRoomEnvPartition(g_game.state37ba);
     func_001aad20(g_game.state37ba);
     func_001db780();
     game_func_00695fb0();
-    func_001daf80();
+    loadRoomEventScript();
     submain_func_0034e5a0();
     if (isDebugFeatureEnabled(0x58) == 0) {                        // 0x5bee94
-        func_001db050();
+        loadRoomSingleData();
     }
 }
 
@@ -242,7 +242,7 @@ void loadPlayerResources(void) {
     int32_t i;
     for (i = 0; i < g_game.playerCount; i++) {                     // 0x5bef20
         uint8_t* player = g_pools.players[i];
-        game_func_005bfc40(player);
+        game_func_005bfc40(i, player);                             // 0x5bef20 (index, record)
         if (g_game.systemStateBuffer[0x17] == 0) {                 // 0x3137b7
             if (submain_func_0034a630(player, 0, player[0xbb0]) != 0) {
                 submain_func_0034a870(player, player[3]);
@@ -290,15 +290,15 @@ void initRoomData(void) {
     }
     assignPlayerPads();                                            // 0x5bf084 jal 0x1b0800
     game_func_0063fba0();
-    game_func_00565a20();
+    initRoomItems();
     game_func_00688bc0();
     func_001db780();
     game_func_00695fb0();
-    func_001daf80();
-    game_func_0066bd00();
-    func_001db050();
+    loadRoomEventScript();
+    startRoomEventScript();
+    loadRoomSingleData();
     game_func_00578f40();
-    func_001db110();
+    loadRoomMessageData();
     func_001db700();
     func_001dbba0();
     func_001d3ae0(0x2600, 2);                                      // 0x5bf0f0

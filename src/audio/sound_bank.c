@@ -15,6 +15,7 @@
 #include "../game/game_data.h"
 #include "../io/afs_reader.h"
 #include "../io/file_loader.h"
+#include "../io/rom_file.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -366,8 +367,6 @@ void shutdownSoundBankSystem(void) {
     fflush(stdout);
 }
 
-// Not yet ported: load a file by path into a buffer (0x1d3390); returns > 0 on success
-extern int32_t func_001d3390(const char* path, void* buffer, int32_t a2, int32_t a3);
 // Not yet ported: parse a loaded bank file into a category (0x1ac160)
 extern void func_001ac160(void* buffer, int32_t category);
 
@@ -387,9 +386,24 @@ void loadSoundBankByName(const char* name, int32_t category) {
     strcpy(path, "data\\rom\\sound\\ps2\\snd\\");   // 0x2479e0
     strcat(path, name);
     strcat(path, ".snd");                               // 0x2479f8
-    if (func_001d3390(path, g_game.secondaryBuffer, 1, 0) > 0) {
+    if (loadFileByPath(path, g_game.secondaryBuffer, 1, 0) > 0) {
         func_001ac160(g_game.secondaryBuffer, category);
     }
+}
+
+/**
+ * @category audio/playback
+ * @status complete
+ * @original func_001dae30
+ * @address 0x001dae30
+ * @description Loads the room's common sound bank "s%02d_com" into category 1.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void loadRoomCommonSoundBank(int32_t roomId) {
+    char name[0x20];
+    sprintf(name, "s%02d_com", roomId);                              // 0x2479c8
+    loadSoundBankByName(name, 1);
 }
 
 /**

@@ -52,11 +52,9 @@ void game_func_006bc190(void) {}
 void game_func_00692aa0(void) {}
 void game_func_0065fdb0(void) {}
 void game_func_00695fb0(void) {}
-void game_func_005bfc40(uint8_t* player) { (void)player; }
+void game_func_005bfc40(int32_t index, uint8_t* player) { (void)index; (void)player; }
 void game_func_0063fba0(void) {}
-void game_func_00565a20(void) {}
 void game_func_00688bc0(void) {}
-void game_func_0066bd00(void) {}
 void game_func_00578f40(void) {}
 void game_func_006ba8c0(void) {}
 void game_func_006bad50(void) {}
@@ -102,8 +100,15 @@ void game_func_005d3ce0(void) {}
 void game_func_005c3ef0(void) {}                        // runs one queued event
 void game_func_005c2500(void) {}
 void game_func_005c2560(void) {}
-void game_func_0066bcc0(void) {}
 void game_func_00660fd0(int32_t a0) { (void)a0; }       // network play skip request
 void submain_func_0034d440(int32_t a0) { (void)a0; }   // intro movie start
 void submain_func_0034d220(void) {}
 void submain_func_00344c10(void) {}                     // intro draw callback
+
+/* items and events */
+void game_func_00565b10(int32_t roomId) { (void)roomId; reportUnported("online item placement table", 0x565b10); }
+void game_func_005c5f40(uint8_t* player, int32_t slot) { (void)player; (void)slot; reportUnported("player weapon state refresh", 0x5c5f40); }
+void game_func_00564b20(uint32_t handle) { (void)handle; reportUnported("item model release", 0x564b20); }
+void game_func_005974f0(uint32_t handle) { (void)handle; reportUnported("item effect release", 0x5974f0); }
+void game_func_00601ab0(uint8_t* player) { (void)player; reportUnported("player start placement", 0x601ab0); }
+void game_func_0066be60(void) { reportUnported("event block skip", 0x66be60); }

@@ -37,6 +37,18 @@ typedef struct GamePools {
     uint8_t  objMgrA[0x140];            // 0x32eb90 (func_001d51f0)
     uint8_t  objMgrB[0xc0];             // 0x32ead0
     uint8_t  objMgrC[0x40];             // 0x32ea90
+    uint8_t  itemPool397b40[0x100][0x3c];   // 0x397b40 item records (slot 0 unused, func_005658d0)
+    uint8_t  region48ec70[0x1200];      // 0x48ec70 start-position rows (0x20 each) and the 0x800 bytes at 0x48f070
+    uint16_t itemTable75c880[0x81][4];  // 0x75c880 (game.bin, item block 3 rows)
+    int8_t   itemAttr75cc90[0x258];     // 0x75cc90 (game.bin, item type -> definition row, 0xff = none)
+    uint8_t  itemTable75cef0[0x204];    // 0x75cef0 (game.bin, 4 bytes per item definition)
+    uint8_t  itemDefs75d100[0x81][0x18];// 0x75d100 (game.bin, item definitions: +0 flags, +0x12 type)
+    uint8_t  itemTable75dd20[0x40];     // 0x75dd20 (game.bin)
+    uint8_t  itemTable75dd60[0x300];    // 0x75dd60 (game.bin)
+    uint32_t masks76aaa0[3][32];        // 0x76aaa0 (game.bin, per-player event run: flags cleared)
+    uint32_t masks76ac20[3][32];        // 0x76ac20 (game.bin, per-player event run: flags set)
+    uint32_t mask76ada0[32];            // 0x76ada0 (game.bin, saved 0x48fff0 / 0x490030 flag words)
+    uint8_t  singleData80aa80[0x4a000]; // 0x80aa80 (single.bin, r%03d.sgl; the largest is 0x49800 bytes)
 } GamePools;
 
 extern GamePools g_pools;

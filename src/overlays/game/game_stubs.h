@@ -34,11 +34,9 @@ void game_func_006bc190(void);
 void game_func_00692aa0(void);
 void game_func_0065fdb0(void);
 void game_func_00695fb0(void);
-void game_func_005bfc40(uint8_t* player);
+void game_func_005bfc40(int32_t index, uint8_t* player);
 void game_func_0063fba0(void);
-void game_func_00565a20(void);
 void game_func_00688bc0(void);
-void game_func_0066bd00(void);
 void game_func_00578f40(void);
 void game_func_006ba8c0(void);
 void game_func_006bad50(void);
@@ -75,5 +73,13 @@ void submain_func_00352e50(void);
 void submain_func_0034e5a0(void);
 int32_t submain_func_0034a630(uint8_t* player, int32_t a1, int32_t costume);
 void submain_func_0034a870(uint8_t* player, int32_t index);
+
+/* items and events (game_items.c / game_event.c call these) */
+void game_func_00565b10(int32_t roomId);       // online item placement table
+void game_func_005c5f40(uint8_t* player, int32_t slot);   // player weapon state refresh
+void game_func_00564b20(uint32_t handle);      // item model release
+void game_func_005974f0(uint32_t handle);      // item effect release
+void game_func_00601ab0(uint8_t* player);      // place a player at its start position
+void game_func_0066be60(void);                 // skip to the end of an event block
 
 #endif
