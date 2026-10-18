@@ -44,7 +44,6 @@ void initializeGameData(void) {
     g_game.state37d8 = 0;
     g_game.state37d9 = 0;
     g_game.sceneLoadedFlag = 0;
-    g_game.entityActiveFlag = 0;
 
     // --- Callback array system ---
     g_game.callbackCount = 0;

@@ -19,7 +19,7 @@
 extern int32_t func_001d6fc0(void* buffer);                              // size of the data already in the buffer
 extern void    func_001d9290(int32_t a0, void* textures, int32_t slot);  // loads pit_tex\select.tex
 extern void    func_001d3c20(int32_t value);                             // stores gp-0x7ae4
-extern void    func_001d6fa0(void* buffer);                              // loads data\rom\scene\... into the buffer (0x313870)
+extern int32_t func_001d6fa0(void* buffer);                              // loads data\rom\scene\... into the buffer (0x313870)
 extern void    func_001d9360(int32_t slot);                              // releases a texture slot group (0x1d3ae0, 0x18db10)
 extern int32_t func_001b9800(int32_t index, int32_t value, int32_t a2);  // game variable 0x4912f4[index] with BGM handling
 

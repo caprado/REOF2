@@ -34,6 +34,7 @@ void destroyFrameEntry(int32_t index);                                 // func_0
  * @author caprado
  */
 void processFrameUpdates(int32_t count);
+int32_t getFrameTimingSyncValue(void);                                 // func_001ac000
 
 /**
  * @category game/state

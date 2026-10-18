@@ -313,7 +313,7 @@ void stopMovie(void) {
         g_submainOv.movieListPtr->first = NULL;
     }
     g_game.state37b5 = 0;
-    g_game.state4912dc = 1;
+    g_game.gm.movieStopped = 1;
     submain_func_0034c320();
     g_game.systemStateBuffer[0x3c] = 0;                              // 0x3137dc
     g_game.word24b05c = 0;

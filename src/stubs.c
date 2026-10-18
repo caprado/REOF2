@@ -79,7 +79,7 @@ void func_001d9260(void) {}        // releases the demo textures: 0x1d3ae0(1, 0x
 int32_t func_001d6fc0(void* buffer) { (void)buffer; return 0; }        // size of the item message data (spitem2.dat) in the additional buffer: nothing loaded yet
 void func_001d9290(int32_t a0, void* textures, int32_t slot) { (void)a0; (void)textures; (void)slot; }   // pit_tex\\select.tex load + upload
 void func_001d3c20(int32_t value) { (void)value; }                      // stores gp-0x7ae4 (texture base)
-void func_001d6fa0(void* buffer) { (void)buffer; }                      // loads a scene data file into 0x313870
+int32_t func_001d6fa0(void* buffer) { (void)buffer; return 0; }                      // loads a scene data file into 0x313870
 void func_001d9360(int32_t slot) { (void)slot; }                        // releases texture group: 0x1d3ae0(0x4200, slot), 0x18db10
 int32_t func_001b9800(int32_t index, int32_t value, int32_t a2) { (void)index; (void)value; (void)a2; return 0; }   // game variable 0x4912f4[index] with BGM fade handling
 int32_t func_001d3cb0(int32_t slot) { (void)slot; return 1; }           // texture slot handle; 1 = resident (slot 0xb is loaded with demo_com.tex)
@@ -101,3 +101,35 @@ void func_001a6b40(int32_t port, int32_t a1, int32_t a2) { (void)port; (void)a1;
 void initializeMemoryPool(void* base, uint32_t size, uint32_t blockSize) {
     (void)base; (void)size; (void)blockSize;
 }
+
+/* ELF functions reached by the game.bin entry chain (chunk 3) that are not ported yet. The room
+ * loaders complete within the frame on the PS2, so a no-op keeps the state trace comparable. */
+void func_001af0d0(void* region) { (void)region; }           // releases the object manager memory region
+void func_001aec20(void) {}                                   // end of a network game
+void func_001aeb00(void) {}                                   // end of a single game
+void func_001d6fe0(void* buffer) { (void)buffer; }           // releases the scene data block
+void func_001c6940(void) {}                                   // room entry hook after the first room load
+void func_001b08b0(uint8_t* player) { (void)player; }        // per-player pad word remap
+void func_001a7520(void) {}                                   // sound: stop the current effect
+void func_001b8ff0(void) {}                                   // session hook after the subsystem inits
+void func_001ac090(void) {}                                   // room resource list reset
+void func_001dae30(int32_t roomId) { (void)roomId; }         // room file set
+void func_001aace0(int32_t roomId) { (void)roomId; }         // room AFS open
+void func_001aad20(int32_t roomId) { (void)roomId; }         // room AFS index
+void func_001db780(void) {}                                   // npc data
+void func_001daf80(void) {}                                   // evb data
+void func_001db050(void) {}                                   // sgl data
+void func_001dab30(uint8_t* player) { (void)player; }        // player model load
+void func_001dad60(uint8_t* player) { (void)player; }        // player motion load
+void func_001db110(void) {}                                   // r%03d.bin
+void func_001db700(void) {}                                   // rtp data
+void func_001dbba0(void) {}                                   // epp data
+void func_001d3ae0(int32_t size, int32_t count) { (void)size; (void)count; }   // texture slot release
+void func_001d8ec0(void) {}                                   // sii tm2 textures
+void func_001d93d0(void) {}                                   // room texture set A
+void func_001d9430(void) {}                                   // room texture set B
+void func_001d88c0(void) {}                                   // motion data A
+void func_001d8a50(int32_t roomId) { (void)roomId; }         // motion data B
+void func_001d7e00(void) {}                                   // object data
+void func_001d9390(int32_t roomId) { (void)roomId; }         // room texture set C
+void func_001d7900(int32_t roomId) { (void)roomId; }         // objs material data

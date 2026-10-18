@@ -19,3 +19,6 @@ void netwk_func_00594050(void* entry) {
         e[8] = 1;
     }
 }
+
+/* Entry 4 callback used when the game returns to the network menu (func_001b7a10). */
+void netwk_func_00594220(void* entry) { (void)entry; }

@@ -1,0 +1,79 @@
+#ifndef GAME_STUBS_H
+#define GAME_STUBS_H
+
+#include <stdint.h>
+
+/* game.bin functions not ported yet (src/overlays/game/game_stubs.c); overlay-prefixed because
+ * demo.bin, game.bin and netwk.bin share the load address 0x543040. */
+
+/* mode handlers (updateGameOverlay table 0x752380) */
+void game_func_005cf3d0(void);                 // mode 3 event
+void game_func_005cf640(void);                 // mode 4 transition
+void game_func_005cfa90(void);                 // mode 5
+void game_func_005cfb30(void);                 // mode 6
+void game_func_005cfc50(void);                 // mode 7
+void game_func_005cfff0(void);                 // mode 12 results
+void game_func_005d3a00(void);                 // mode 13 save
+
+/* room loads and the world tick */
+void game_func_005bf1d0(void);                 // room geometry load
+void game_func_005bf280(void);                 // room data load
+void game_func_005cf190(void);                 // world tick (mode 2)
+int32_t game_func_005cee50(void);              // pause gate
+void game_func_005ced20(void);                 // pause input when SELECT is not pressed
+void game_func_00660f70(void);                 // room exit (0x4912c8 path)
+void game_func_005905b0(void);                 // room exit common tail
+
+/* HUD */
+void game_func_006bde70(int32_t a0, int32_t player);
+void game_func_006bbdc0(void);
+void game_func_006be350(void);
+void game_func_006bc190(void);
+
+/* session / room data init callees */
+void game_func_00692aa0(void);
+void game_func_0065fdb0(void);
+void game_func_00695fb0(void);
+void game_func_005bfc40(uint8_t* player);
+void game_func_0063fba0(void);
+void game_func_00565a20(void);
+void game_func_00688bc0(void);
+void game_func_0066bd00(void);
+void game_func_00578f40(void);
+void game_func_006ba8c0(void);
+void game_func_006bad50(void);
+void game_func_006c9550(void);
+void game_func_0063f400(void);
+void game_func_00661ed0(void);
+void game_func_00695820(void);
+void game_func_005649b0(void);
+void game_func_00551760(void);
+void game_func_005abb80(void);
+void game_func_005973a0(void);
+void game_func_005a88f0(void);
+void game_func_006bbac0(void);
+void game_func_00626500(void);
+void game_func_00545690(void);
+void game_func_0058ddb0(void);
+void game_func_00545ad0(void);
+void game_func_0068c820(void);
+void game_func_00610030(void);
+void game_func_00545b50(void);
+void game_func_00688d70(void);
+void game_func_006743a0(void);
+void game_func_00662cc0(void);
+void game_func_00662ce0(void);
+void game_func_005c0820(void);
+void game_func_0065fd20(void);
+void game_func_0065fa00(void);
+
+/* single.bin / submain.bin callees of the session init that are not ported yet */
+void single_func_007d5cf0(void);
+void submain_func_003529a0(void);
+void submain_func_00348800(void);
+void submain_func_00352e50(void);
+void submain_func_0034e5a0(void);
+int32_t submain_func_0034a630(uint8_t* player, int32_t a1, int32_t costume);
+void submain_func_0034a870(uint8_t* player, int32_t index);
+
+#endif

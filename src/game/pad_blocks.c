@@ -243,7 +243,7 @@ void updateMergedPad(void) {
     if (pressed & 0x20) {
         menu |= remap[2];
     }
-    g_game.menuInputWord = (pressed & ~0x130u) | menu;              // 0x1b0cc4 (0x491360)
+    g_game.gm.menuInputWord = (pressed & ~0x130u) | menu;              // 0x1b0cc4 (0x491360)
 }
 
 /**

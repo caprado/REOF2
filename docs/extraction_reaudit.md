@@ -1,6 +1,6 @@
 # Extraction re-audit
 
-Functions checked: 422 (tagged in extracted/ or named by @original in src/).
+Functions checked: 496 (tagged in extracted/ or named by @original in src/).
 Instructions below were missing from the old pseudo-C these ports were based on.
 
 ## Totals by kind
@@ -75,6 +75,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0018d9e0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_0018da60 | 0 | 0 | 0 | 0 | 0 | 0 | src/memory/memory_region.c |
 | func_0018daf0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_0018db10 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_0018db40 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_0018dba0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_0018dca0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
@@ -96,7 +97,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0019f230 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_0019f2e0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_0019f390 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/frame_update.c, src/game/frame_update.h |
-| func_0019f420 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_0019f420 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_0019f4e0 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/display_settings.c, src/graphics/display_settings.h |
 | func_001a0010 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001a05c0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
@@ -138,13 +139,18 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001a8a90 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001a8dd0 | 0 | 0 | 0 | 0 | 0 | 0 | src/io/file_loader.c |
 | func_001a8e70 | 0 | 0 | 0 | 0 | 0 | 0 | src/io/resource_loader.c, src/io/resource_loader.h |
+| func_001a8fc0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001a9030 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/install_check.c |
 | func_001aaca0 | 0 | 0 | 0 | 0 | 0 | 0 | src/io/afs_name_table.c |
+| func_001aae40 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001aaf50 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ab530 | 0 | 0 | 0 | 0 | 0 | 0 |  |
-| func_001ac000 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001ac000 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
 | func_001ac020 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_secondary_init.c |
+| func_001ac0a0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ac0c0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001ac0d0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001ac0f0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ac100 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_secondary_init.c |
 | func_001ac220 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ac8e0 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/display_brightness.c |
@@ -161,10 +167,12 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001ae0b0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ae120 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ae1b0 | 0 | 0 | 0 | 0 | 0 | 0 | src/audio/adx_stream.c |
+| func_001ae2f0 | 0 | 0 | 0 | 0 | 0 | 0 | src/audio/adx_stream.c |
 | func_001ae380 | 0 | 0 | 0 | 0 | 0 | 0 | src/audio/adx_stream.c |
 | func_001ae540 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ae570 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001ae5a0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_sequence.c |
+| func_001ae5c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001ae690 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/settings_buffer.c |
 | func_001ae770 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/validate_state.c |
 | func_001ae830 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_init.c, src/game/game_state_init.h |
@@ -172,7 +180,10 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001ae910 | 0 | 0 | 0 | 0 | 0 | 0 | src/core/timing.c, src/game/frame_update.c |
 | func_001ae950 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/boot_init.c |
 | func_001aea70 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001aece0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001aed20 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001aedf0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001aee00 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001aee10 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001aee20 | 0 | 0 | 0 | 0 | 0 | 0 | src/compression/lz77_decompress.c, src/compression/lz77_decompress.h |
 | func_001aeef0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/boot_init.c |
@@ -187,6 +198,10 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001af280 | 0 | 0 | 0 | 0 | 0 | 0 | src/core/utility/array.c |
 | func_001af2f0 | 0 | 0 | 0 | 0 | 0 | 0 | src/core/utility/array.c |
 | func_001af3a0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
+| func_001af400 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001af4e0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001af5c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001afb10 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001afb40 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c |
 | func_001afe50 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_init.c, src/game/game_state_init.h |
 | func_001aff00 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_init.c, src/game/game_state_init.h |
@@ -194,13 +209,26 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001b06a0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/pad_blocks.c |
 | func_001b0720 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/entity_check.c, src/game/entity_check.h |
 | func_001b07d0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001b07e0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b0800 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b0ae0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/pad_blocks.c |
 | func_001b0ce0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/entity_ready_check.c, src/game/entity_ready_check.h |
+| func_001b0d20 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b0df0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b0ec0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b0f40 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b1e70 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b1e80 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b1e90 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001b1ea0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b2010 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/sort_table.c |
 | func_001b2080 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/sort_table.c |
+| func_001b25c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b3430 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001b3830 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/boot_init.c |
+| func_001b38a0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b44c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/boot_init.c |
+| func_001b4550 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b45a0 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/game_font.c |
 | func_001b4fd0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001b5010 | 0 | 0 | 0 | 0 | 0 | 0 |  |
@@ -216,12 +244,15 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001b7790 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
 | func_001b7890 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
 | func_001b78b0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c, src/game/resource_queue.h |
+| func_001b7910 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b7940 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c, src/game/resource_queue.h |
 | func_001b7970 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c |
 | func_001b79d0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/resource_queue.c |
+| func_001b7a10 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b7a60 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001b7a70 | 0 | 0 | 0 | 0 | 0 | 0 | src/system/debug_flags.c |
 | func_001b7a80 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001b7a90 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001b7aa0 | 0 | 0 | 0 | 0 | 0 | 0 | src/system/debug_flags.c |
 | func_001b7ab0 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/display_brightness.c |
 | func_001b7e60 | 0 | 0 | 0 | 0 | 0 | 0 | src/audio/audio_mode.c |
@@ -230,6 +261,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001b7f80 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_secondary_init.c |
 | func_001b8000 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001b8ff0 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/display_brightness.c |
+| func_001b9c10 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001b9e60 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/menu_controller.c, src/game/menu_controller.h |
 | func_001b9ef0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/menu_state.c, src/game/menu_state.h |
 | func_001b9f10 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/menu_state.c, src/game/menu_state.h |
@@ -251,8 +283,12 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001ba9c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_sequence.c, src/game/game_state_sequence.h |
 | func_001baa30 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001babf0 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/screen_fade.c |
+| func_001badc0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001bb060 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001bb0a0 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/screen_fade.c |
 | func_001bb230 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/screen_fade.c |
+| func_001bb280 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
+| func_001bb2c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001bb710 | 0 | 0 | 0 | 0 | 0 | 0 | src/graphics/fade_control.c |
 | func_001bb740 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_state_manager.c |
 | func_001bb890 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/frame_update.c |
@@ -307,6 +343,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001d3ae0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001d3cb0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001d3d20 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_001d51f0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/game_mode.c |
 | func_001dac50 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/boot_init.c |
 | func_001dac60 | 0 | 0 | 0 | 0 | 0 | 0 | src/audio/sound_bank.c |
 | func_001daca0 | 0 | 0 | 0 | 0 | 0 | 0 | src/audio/sound_bank.c |
@@ -322,6 +359,8 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001dd810 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001dd9a0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001dd9c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/install_check.c |
+| func_00344bc0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00344c40 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034c200 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034cd90 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034d560 | – | | | | | | no longer a function start (merged into a neighbour) |
@@ -332,9 +371,12 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0034e220 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e310 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e3e0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0034e4b0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e4f0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e530 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00350ce0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00351ef0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_003527b0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00543080 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_005430d0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00543230 | – | | | | | | no longer a function start (merged into a neighbour) |
@@ -432,6 +474,38 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0055b870 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0055baa0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0055bae0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005be900 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005be9e0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005bebf0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005beda0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005bee20 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005bee40 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005beec0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005bef00 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005befe0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005bfee0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ce690 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ce6f0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ce780 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ce8c0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ce900 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ce9a0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ce9b0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ceb00 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ceb70 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005cece0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ced80 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005ceed0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005cf2f0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005cf300 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005cf310 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005cfa60 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005d3d80 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005d42b0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00660530 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_007d21d0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_007d2200 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_007d2820 | – | | | | | | no longer a function start (merged into a neighbour) |
 
 ## Details (functions with anything beyond ld/sd register saves)
 

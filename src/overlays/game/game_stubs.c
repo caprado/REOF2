@@ -1,23 +1,109 @@
-#include <stdint.h>
+#include "game_stubs.h"
 #include <stdio.h>
 
 /*
- * game.bin (BIN/2.DAT, loads at 0x543040) — not ported yet (chunk 3).
- * Overlay functions are prefixed with the overlay name because several overlays share load
- * addresses. Pseudo-C: overlays/game/extracted/func_XXXXXXXX.c
+ * game.bin (BIN/2.DAT, loads at 0x543040) — functions not ported yet. Pseudo-C:
+ * overlays/game/extracted/func_XXXXXXXX.c. The entry chain, the mode machine and the session init
+ * are ported in game_entry.c / game_session.c; the room loaders, the world tick and the HUD below
+ * are stubs that leave the watched state untouched (chunks 4-6).
  */
 
-/* Frame entry 4 callback installed by handOffToGame (func_001b7970). The real entry runs the game
- * mode machine; the stub only moves the lifecycle byte 0 -> 1 so entry traces stay comparable. */
-void game_func_005ce690(void* entry) {
-    uint8_t* e = (uint8_t*)entry;
-    static int32_t s_reported = 0;
-    if (!s_reported) {
-        s_reported = 1;
-        printf("[game] game.bin entry (0x5ce690) is not ported yet\n");
-        fflush(stdout);
+static void reportUnported(const char* what, uint32_t address) {
+    static uint32_t s_reported[64];
+    static int32_t s_count = 0;
+    int32_t i;
+    for (i = 0; i < s_count; i++) {
+        if (s_reported[i] == address) {
+            return;
+        }
     }
-    if (e[8] == 0) {
-        e[8] = 1;
+    if (s_count < 64) {
+        s_reported[s_count++] = address;
     }
+    printf("[game] %s (0x%x) is not ported yet\n", what, address);
+    fflush(stdout);
 }
+
+/* mode handlers */
+void game_func_005cf3d0(void) { reportUnported("mode 3 event", 0x5cf3d0); }
+void game_func_005cf640(void) { reportUnported("mode 4 transition", 0x5cf640); }
+void game_func_005cfa90(void) { reportUnported("mode 5", 0x5cfa90); }
+void game_func_005cfb30(void) { reportUnported("mode 6", 0x5cfb30); }
+void game_func_005cfc50(void) { reportUnported("mode 7", 0x5cfc50); }
+void game_func_005cfff0(void) { reportUnported("mode 12 results", 0x5cfff0); }
+void game_func_005d3a00(void) { reportUnported("mode 13 save", 0x5d3a00); }
+
+/* room loads and the world tick: the PS2 loads complete within the frame, so "done" is a no-op */
+void game_func_005bf1d0(void) { reportUnported("room geometry load", 0x5bf1d0); }
+void game_func_005bf280(void) { reportUnported("room data load", 0x5bf280); }
+void game_func_005cf190(void) { reportUnported("world tick", 0x5cf190); }
+int32_t game_func_005cee50(void) { return 0; }        // pause allowed
+void game_func_005ced20(void) {}
+void game_func_00660f70(void) {}
+void game_func_005905b0(void) {}
+
+/* HUD */
+void game_func_006bde70(int32_t a0, int32_t player) { (void)a0; (void)player; }
+void game_func_006bbdc0(void) {}
+void game_func_006be350(void) {}
+void game_func_006bc190(void) {}
+
+/* session / room data init callees */
+void game_func_00692aa0(void) {}
+void game_func_0065fdb0(void) {}
+void game_func_00695fb0(void) {}
+void game_func_005bfc40(uint8_t* player) { (void)player; }
+void game_func_0063fba0(void) {}
+void game_func_00565a20(void) {}
+void game_func_00688bc0(void) {}
+void game_func_0066bd00(void) {}
+void game_func_00578f40(void) {}
+void game_func_006ba8c0(void) {}
+void game_func_006bad50(void) {}
+void game_func_006c9550(void) {}
+void game_func_0063f400(void) {}
+void game_func_00661ed0(void) {}
+void game_func_00695820(void) {}
+void game_func_005649b0(void) {}
+void game_func_00551760(void) {}
+void game_func_005abb80(void) {}
+void game_func_005973a0(void) {}
+void game_func_005a88f0(void) {}
+void game_func_006bbac0(void) {}
+void game_func_00626500(void) {}
+void game_func_00545690(void) {}
+void game_func_0058ddb0(void) {}
+void game_func_00545ad0(void) {}
+void game_func_0068c820(void) {}
+void game_func_00610030(void) {}
+void game_func_00545b50(void) {}
+void game_func_00688d70(void) {}
+void game_func_006743a0(void) {}
+void game_func_00662cc0(void) {}
+void game_func_00662ce0(void) {}
+void game_func_005c0820(void) {}
+void game_func_0065fd20(void) {}
+void game_func_0065fa00(void) {}
+
+/* single.bin / submain.bin */
+void single_func_007d5cf0(void) {}
+void submain_func_003529a0(void) {}
+void submain_func_00348800(void) {}
+void submain_func_00352e50(void) {}
+void submain_func_0034e5a0(void) {}
+int32_t submain_func_0034a630(uint8_t* player, int32_t a1, int32_t costume) { (void)player; (void)a1; (void)costume; return 0; }
+void submain_func_0034a870(uint8_t* player, int32_t index) { (void)player; (void)index; }
+void submain_func_0034ac30(void) {}
+void submain_func_0034ac40(void) {}
+void submain_func_00344cb0(void) {}                     // session draw callback (registered by 0x344bc0)
+
+/* intro (mode 14) callees */
+void game_func_005d3ce0(void) {}
+void game_func_005c3ef0(void) {}                        // runs one queued event
+void game_func_005c2500(void) {}
+void game_func_005c2560(void) {}
+void game_func_0066bcc0(void) {}
+void game_func_00660fd0(int32_t a0) { (void)a0; }       // network play skip request
+void submain_func_0034d440(int32_t a0) { (void)a0; }   // intro movie start
+void submain_func_0034d220(void) {}
+void submain_func_00344c10(void) {}                     // intro draw callback

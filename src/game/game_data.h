@@ -38,6 +38,98 @@ struct MenuSequenceEntry;
  *              This enables proper Windows compilation and eliminates hardcoded
  *              memory addresses.
  */
+/* Game mode block 0x4912a0 (0xd4 bytes, cleared by clearGameModeBlocks / func_001aece0). game.bin
+ * runs its mode machine on it; the ELF, submain.bin and single.bin read parts of it. Unknown bytes
+ * are named by address until the code that uses them is ported. */
+typedef struct GameModeBlock {
+    int8_t   mode;                      // +0x00 0x4912a0 game mode (jump table 0x752380)
+    int8_t   subMode;                   // +0x01 0x4912a1
+    uint8_t  b4912a2;                   // +0x02
+    uint8_t  b4912a3;                   // +0x03
+    uint8_t  pad04[4];
+    int16_t  h4912a8;                   // +0x08 intro: frames to wait after the movie
+    int16_t  h4912aa;                   // +0x0a
+    int16_t  h4912ac;                   // +0x0c intro: skip request / fade-out timer
+    uint8_t  pad0e[0xa];
+    int32_t  frameCount;                // +0x18 0x4912b8 in-play frame counter
+    uint8_t  entityActiveFlag;          // +0x1c 0x4912bc
+    uint8_t  localPlayer;               // +0x1d 0x4912bd
+    uint8_t  b4912be;                   // +0x1e
+    uint8_t  pad1f;
+    uint8_t  b4912c0;                   // +0x20
+    uint8_t  pad21[7];
+    int8_t   b4912c8;                   // +0x28
+    int8_t   returnFlag;                // +0x29 0x4912c9 set when the game hands a result back
+    uint8_t  b4912ca;                   // +0x2a
+    int8_t   b4912cb;                   // +0x2b
+    uint8_t  pad2c[3];
+    uint8_t  b4912cf;                   // +0x2f
+    uint8_t  clockHours;                // +0x30 0x4912d0 (mod 100)
+    uint8_t  clockMinutes;              // +0x31 0x4912d1
+    uint8_t  clockSeconds;              // +0x32 0x4912d2
+    uint8_t  clockFrames;               // +0x33 0x4912d3
+    uint8_t  pad34;
+    uint8_t  b4912d5, b4912d6, b4912d7, b4912d8, b4912d9, b4912da, b4912db;   // +0x35..+0x3b
+    uint8_t  movieStopped;              // +0x3c 0x4912dc set when the movie player is stopped (func_0034d560)
+    uint8_t  pad3d;
+    uint8_t  b4912de, b4912df;          // +0x3e, +0x3f
+    uint8_t  pad40[0x14];
+    int32_t  w4912f4, w4912f8, w4912fc; // +0x54..+0x5c (-1 at session init)
+    uint8_t  b491300, b491301, b491302, b491303;   // +0x60..+0x63
+    uint8_t  loadingFlag;               // +0x64 0x491304 set while a room loads
+    int8_t   b491305;                   // +0x65
+    uint8_t  b491306[9];                // +0x66..+0x6e
+    uint8_t  pad6f[0x31];
+    uint8_t  b491340;                   // +0xa0
+    uint8_t  voiceBank[5];              // +0xa1 0x491341.. voice bank per slot (setVoiceBankSlot)
+    int8_t   b491346;                   // +0xa6
+    int8_t   b491347;                   // +0xa7
+    uint8_t  pada8[2];
+    int8_t   b49134a;                   // +0xaa
+    uint8_t  padab;
+    uint8_t  b49134c, b49134d, b49134e; // +0xac..+0xae
+    uint8_t  padaf;
+    uint8_t  b491350, b491351;          // +0xb0, +0xb1
+    uint8_t  padb2[2];
+    uint8_t  b491354, b491355, b491356, b491357;   // +0xb4..+0xb7
+    uint8_t  padb8;
+    uint8_t  b491359, b49135a, b49135b, b49135c, b49135d, b49135e, b49135f;   // +0xb9..+0xbf
+    uint32_t menuInputWord;             // +0xc0 0x491360 merged presses with square/cross/circle remapped
+    uint8_t  pauseFlag;                 // +0xc4 0x491364
+    uint8_t  padc5;
+    uint8_t  b491366, b491367;          // +0xc6, +0xc7
+    int32_t  w491368;                   // +0xc8
+    uint8_t  padcc;
+    int8_t   b49136d;                   // +0xcd
+    uint8_t  b49136e;                   // +0xce intro: skip votes, first movie (one bit per player)
+    uint8_t  b49136f;                   // +0xcf intro: skip votes, second movie
+    int8_t   b491370;                   // +0xd0
+    uint8_t  b491371;                   // +0xd1
+    uint8_t  padd2[2];
+} GameModeBlock;                        // 0xd4 bytes
+
+/* Screen rectangle block 0x308000 (0x18 bytes, func_001bb2c0). */
+typedef struct ScreenRect {
+    uint8_t  pad00[0xc];
+    int16_t  h0c;                       // +0x0c 0x30800c
+    int16_t  h0e;                       // +0x0e 0x30800e
+    int16_t  width;                     // +0x10 0x308010 = 0x280
+    int16_t  height;                    // +0x12 0x308012 = 0x1e0
+    int32_t  arg;                       // +0x14 0x308014
+} ScreenRect;
+
+/* Object manager block 0x2aa900 (0x33c bytes, func_001b25c0 / func_001d51f0). */
+typedef struct ObjectManager {
+    uint8_t  pad00[8];
+    uint16_t count;                     // +0x08 0x2aa908 records requested
+    uint16_t h0a;                       // +0x0a
+    uint16_t h0c;                       // +0x0c
+    uint8_t  pad0e[2];
+    void*    heapBase;                  // +0x10 0x2aa910 count * 0x98 + 0x2b680 bytes
+    void*    heapRecords;               // +0x14 0x2aa914 heapBase + count * 0x98
+    uint8_t  pad18[0x33c - 0x18];
+} ObjectManager;
+
 typedef struct GameData {
     // --- Menu controller state ---
     uint32_t menuFlag1;              // Original: gp-0x638c
@@ -231,7 +323,6 @@ typedef struct GameData {
     uint8_t state37d8;               // Original: 0x003137d8 - Stored resource slot 1 value
     uint8_t state37d9;               // Original: 0x003137d9 - Stored resource slot 2 value
     uint8_t sceneLoadedFlag;         // Original: 0x003135b0 - Scene loaded / processing flag
-    uint8_t entityActiveFlag;        // Original: 0x004912bc - Entity system active flag
 
     // --- Callback array system (from func_001af3a0) ---
     int32_t callbackCount;           // Original: gp-0x63b4 - Number of registered callbacks
@@ -293,16 +384,36 @@ typedef struct GameData {
     PadBlock       padMerged;                         // Original: 0x003135f0 - Merged pad block (memory-card and menu UIs)
     PadBlock       padBlockAlt[PAD_PORT_COUNT];       // Original: 0x00313620 - Alternate pad blocks
     PadBlock       padBlock[PAD_PORT_COUNT];          // Original: 0x003136e0 - Pad blocks the game code reads
-    uint32_t       menuInputWord;                     // Original: 0x00491360 - Merged presses with square/cross/circle remapped by 0x3137cc
+    GameModeBlock  gm;                                // Original: 0x004912a0 - game mode block (0xd4 bytes) by 0x3137cc
 
     // --- Demo overlay / menu hand-off globals (src/overlays/demo) ---
     uint8_t  selectBlock[0x36];      // Original: 0x00308070 - Selection block; [0x2a] (0x30809a) = chosen main-menu item
     uint8_t  byte313878;             // Original: 0x00313878 - Cleared by the character select start
     uint8_t  demoReturnCode;         // Original: 0x00313879 - Code left for the demo overlay on return (1 font 6 + title menu, 3 sub-menu)
     int16_t  menuSeqWord6348;        // Original: gp-0x6348 (0x0024ada8) - Cleared by the main-menu hand-off
-    uint8_t  state4912dc;            // Original: 0x004912dc - Set to 1 when the movie player is stopped (func_0034d560)
     int32_t  word249690;             // Original: gp-0x7a60 (0x00249690) - Set to -1 when the movie player is stopped
     int32_t  word24b05c;             // Original: gp-0x6094 (0x0024b05c) - Cleared when the movie player is stopped
+    ScreenRect    screenRect;        // Original: 0x00308000 - screen rectangle block (func_001bb2c0)
+    ObjectManager objMgr;            // Original: 0x002aa900 - object manager block (func_001b25c0)
+    void*    objMgrEntries;          // Original: gp-0x622c (0x0024aec4) - object manager record list (func_001d51f0)
+    int16_t  word24ada4;             // Original: gp-0x634c (0x0024ada4) - cleared by the game.bin init
+    int32_t  word24b0e4;             // Original: gp-0x600c (0x0024b0e4) - cleared by game mode 0 in network play
+    int32_t  playerCount;            // Original: gp-0x6124 (0x0024afcc) - players in the session
+    int8_t   padCount;               // Original: gp-0x6350 (0x0024ada0) - pad ports to scan (assignPlayerPads)
+    int8_t   padByPlayer[8];         // Original: gp-0x63b0 (0x0024ad40) - pad port per player index
+    void**   freePtrTop;             // Original: gp-0x6120 (0x0024afd0) - top of the object free pointer stack
+    int16_t  freePtrCount;           // Original: gp-0x611c (0x0024afd4) - entries on the stack (0x480)
+    uint8_t  bytes24af3c[3];         // Original: gp-0x61b4 (0x0024af3c) - cleared by the room data init
+    uint8_t  b24afd8, b24afd9, b24afe0, b24afe1;   // Original: gp-0x6118/-0x6117/-0x6110/-0x610f - cleared by the session init
+    int32_t  word24aefc;             // Original: gp-0x61f4 (0x0024aefc) - cleared by initScreenRect
+    uint8_t  sessionSave[0x7800];    // Original: 0x0030a530 - session save block (+4 room id, +0x224 table, +0x1de4 player entries)
+    uint16_t word24adb0;             // Original: gp-0x6340 (0x0024adb0) - from the save block +6
+    uint16_t word24adac;             // Original: gp-0x6344 (0x0024adac) - difficulty mapping seed (mapDifficulty)
+    int16_t  word24af34;             // Original: gp-0x61bc (0x0024af34) - event queue head
+    int16_t  word24af30;             // Original: gp-0x61c0 (0x0024af30) - event queue tail
+    uint8_t  byte24ad30;             // Original: gp-0x63c0 (0x0024ad30) - from the save block +8
+    int32_t  word24b510;             // Original: gp-0x5be0 (0x0024b510) - single.bin: highest 0x8054e8 seen
+    float    float24b514;            // Original: gp-0x5bdc (0x0024b514) - single.bin: frame accumulator
 } GameData;
 
 /**

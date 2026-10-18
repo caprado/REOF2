@@ -28,6 +28,7 @@ extern void* g_adxHandle[ADX_CHANNEL_COUNT];               // 0x002aa878 library
 
 void openAdxStream(int32_t channel, int32_t mode, const char* path, int32_t arg);  // func_001ae1b0
 void playAdxStream(int32_t channel);                                               // func_001ae380
+int32_t isAdxStreamReady(int32_t channel);                                         // func_001ae2f0
 void fadeAdxStreamVolume(int32_t channel, int32_t target, int32_t frames);         // func_001addd0
 void stopAllAdxStreams(void);                                                      // func_001adbe0
 void closeAdxStream(int32_t channel);                                              // func_001adb80

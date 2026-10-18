@@ -5,7 +5,7 @@
 #include <stdio.h>
 
 /* Overlay entry callbacks that replace the demo overlay in frame entry 4 (not ported yet) */
-extern void game_func_005ce690(void* entry);    // game.bin entry (src/overlays/game/game_stubs.c)
+#include "../overlays/game/game_entry.h"           // gameEntryCallback (game.bin 0x5ce690)
 extern void netwk_func_00594050(void* entry);   // netwk.bin entry (src/overlays/netwk/netwk_stubs.c)
 
 /**
@@ -74,7 +74,7 @@ uint8_t getNetworkMode(void) {
  */
 void handOffToGame(void) {
     uint8_t mode = getNetworkMode();                             // 0x1b7978 jal 0x1afb40
-    replaceFrameEntry((uintptr_t)game_func_005ce690, 4);         // 0x1b798c jal 0x1b7720
+    replaceFrameEntry((uintptr_t)gameEntryCallback, 4);         // 0x1b798c jal 0x1b7720
     if (mode == 1) {
         queueResourceLoad(2, 9);                                 // 0x1b79a0
     } else if (mode == 0) {

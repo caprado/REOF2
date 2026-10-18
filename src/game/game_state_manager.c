@@ -32,6 +32,19 @@ static uint32_t s_frameTimingValue = 0;     // Original: 0x003137d4 - result fro
 static uint32_t s_frameSyncValue = 0;       // Original: gp-0x64d4 - cleared when flag is set
 static int32_t s_frameTimingSyncValue = 0;  // Original: gp-0x64d8 - returned by func_001ac000
 
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001ac000
+ * @address 0x001ac000
+ * @description Returns the frame timing sync value gp-0x64d8.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t getFrameTimingSyncValue(void) {
+    return s_frameTimingSyncValue;
+}
+
 // Forward declarations for unrefactored functions
 extern void func_001aed20(void);  // Conditional update
 #include "../io/resource_loader.h"
@@ -635,7 +648,7 @@ void finalizeFrame(void) {
         s2 = 0x10;
         if (g_game.systemStateBuffer[0] == 0) {
             s1 = -1;
-        } else if (g_game.entityActiveFlag != 0) {
+        } else if (g_game.gm.entityActiveFlag != 0) {
             s2 = 4;
             s1 = 0xc;
         } else {

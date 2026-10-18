@@ -26,7 +26,7 @@ typedef struct ScreenFade {
     uint8_t  f00_state;      // +0x00 (0x308050): 1 fade in, 2 fade out, 0x63 done
     uint8_t  pad01[3];
     int32_t  f04;            // +0x04 (0x308054): completion marker (0x63)
-    uint8_t  pad08[4];
+    uint32_t f08_color;      // +0x08 (0x308058) colour of the fade (startScreenFade)
     float    f0c_alpha;      // +0x0c (0x30805c)
     float    f10_step;       // +0x10 (0x308060)
     int16_t  f14_x;          // +0x14 (0x308064)

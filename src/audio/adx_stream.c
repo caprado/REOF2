@@ -201,3 +201,27 @@ void closeAdxStream(int32_t channel) {
     libStop(channel);
     libRelease(channel);
 }
+
+/**
+ * @category audio/playback
+ * @status complete
+ * @original func_001ae2f0
+ * @address 0x001ae2f0
+ * @description 1 when the channel can be played: debug feature 0xe on, no library handle, not opened,
+ *              or the library status query 0x132ae0 says the data is in. The Windows decoder has the
+ *              stream as soon as openAdxStream returns, so an opened channel is always ready.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t isAdxStreamReady(int32_t channel) {
+    if (isDebugFeatureEnabled(0xe) != 0) {
+        return 1;
+    }
+    if (g_adxHandle[channel] == NULL) {
+        return 1;
+    }
+    if (g_adxChannel[channel].opened == 0) {
+        return 1;
+    }
+    return 1;                                                      // 0x1ae364 jal 0x132ae0 (ADXT status)
+}
