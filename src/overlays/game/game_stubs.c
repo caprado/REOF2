@@ -52,7 +52,7 @@ void game_func_006bc190(void) {}
 void game_func_00692aa0(void) {}
 void game_func_0065fdb0(void) {}
 void game_func_00695fb0(void) {}
-void game_func_005bfc40(int32_t index, uint8_t* player) { (void)index; (void)player; }
+void game_func_005bfac0(int32_t index, uint8_t* player) { (void)index; (void)player; reportUnported("loose-file player model load", 0x5bfac0); }
 void game_func_0063fba0(void) {}
 void game_func_00688bc0(void) {}
 void game_func_00578f40(void) {}
@@ -112,3 +112,8 @@ void game_func_00564b20(uint32_t handle) { (void)handle; reportUnported("item mo
 void game_func_005974f0(uint32_t handle) { (void)handle; reportUnported("item effect release", 0x5974f0); }
 void game_func_00601ab0(uint8_t* player) { (void)player; reportUnported("player start placement", 0x601ab0); }
 void game_func_0066be60(void) { reportUnported("event block skip", 0x66be60); }
+
+/* player object init callees */
+void    game_func_0063d860(uint8_t* player) { (void)player; reportUnported("scenario record setup", 0x63d860); }
+int32_t game_func_005c5b30(uint8_t* player) { (void)player; reportUnported("weapon model byte", 0x5c5b30); return 0; }
+void    game_func_005a6660(uint8_t* player) { (void)player; reportUnported("player matrices", 0x5a6660); }

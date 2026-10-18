@@ -13,6 +13,7 @@
 #include "../../io/rom_file.h"
 #include "../../io/room_loader.h"
 #include "../../audio/sound_bank.h"
+#include "game_player.h"
 #include <string.h>
 
 /* Not ported yet (ELF loaders and hooks) */
@@ -242,7 +243,7 @@ void loadPlayerResources(void) {
     int32_t i;
     for (i = 0; i < g_game.playerCount; i++) {                     // 0x5bef20
         uint8_t* player = g_pools.players[i];
-        game_func_005bfc40(i, player);                             // 0x5bef20 (index, record)
+        loadPlayerModel(i, player);                                // 0x5bef20 (index, record)
         if (g_game.systemStateBuffer[0x17] == 0) {                 // 0x3137b7
             if (submain_func_0034a630(player, 0, player[0xbb0]) != 0) {
                 submain_func_0034a870(player, player[3]);

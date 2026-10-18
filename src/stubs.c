@@ -119,6 +119,15 @@ void func_001dad60(uint8_t* player) { (void)player; }        // player motion lo
 void func_001db700(void) {}                                   // rtp data
 void func_001dbba0(void) {}                                   // epp data
 void func_001d3ae0(int32_t size, int32_t count) { (void)size; (void)count; }   // texture slot release
+// Player model load (func_001a9e60 / func_005bfc40): texture slot upload and the model / motion tables (chunk 5c).
+int32_t func_001d3a30(void* texture, int32_t slot) { (void)texture; (void)slot; return 0; }   // texture upload to a slot
+void    func_001d71b0(uint8_t* player, int32_t character, int32_t variant) { (void)player; (void)character; (void)variant; }   // model table setup (0x484530 entry)
+int32_t func_001d61c0(uint8_t* entry, int32_t a1, const uint8_t* model, const uint8_t* motion, int32_t a4) { (void)entry; (void)a1; (void)model; (void)motion; (void)a4; return 0; }   // model / motion registration
+void    func_001d7340(uint8_t* player, int32_t character) { (void)player; (void)character; }   // 0x3bf590 entry setup
+void    func_001b10e0(uint8_t* entry) { (void)entry; }          // model entry release
+void    func_001b1fd0(uint8_t* entry) { (void)entry; }          // 0x3bf590 entry release
+void    func_001b18f0(uint8_t* record) { (void)record; }        // entity record clear
+void    func_001d89c0(int32_t character) { (void)character; }   // per-character extra data (0x2476e0)
 void func_001d8ec0(void) {}                                   // sii tm2 textures
 void func_001d93d0(void) {}                                   // room texture set A
 void func_001d9430(void) {}                                   // room texture set B

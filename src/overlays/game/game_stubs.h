@@ -34,7 +34,7 @@ void game_func_006bc190(void);
 void game_func_00692aa0(void);
 void game_func_0065fdb0(void);
 void game_func_00695fb0(void);
-void game_func_005bfc40(int32_t index, uint8_t* player);
+void game_func_005bfac0(int32_t index, uint8_t* player);   // loose-file player model load
 void game_func_0063fba0(void);
 void game_func_00688bc0(void);
 void game_func_00578f40(void);
@@ -81,5 +81,10 @@ void game_func_00564b20(uint32_t handle);      // item model release
 void game_func_005974f0(uint32_t handle);      // item effect release
 void game_func_00601ab0(uint8_t* player);      // place a player at its start position
 void game_func_0066be60(void);                 // skip to the end of an event block
+
+/* player object init callees (game_player.c) */
+void    game_func_0063d860(uint8_t* player);     // scenario record setup
+int32_t game_func_005c5b30(uint8_t* player);     // weapon model byte (continue path)
+void    game_func_005a6660(uint8_t* player);     // player matrices (0x5a5de0)
 
 #endif

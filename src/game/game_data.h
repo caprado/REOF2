@@ -438,6 +438,7 @@ typedef struct GameData {
     int32_t  word24b274;             // Original: gp-0x5e7c (0x0024b274) - single-play event run: player index + 1
     int32_t  itemCount24b0b8;        // Original: gp-0x6038 (0x0024b0b8) - items allocated in the pool
     int32_t  itemDefCount24b1c0;     // Original: gp-0x5f30 (0x0024b1c0) - item definitions loaded
+    void*    animPlayerBuffer24affc; // Original: gp-0x60f4 (0x0024affc) - animation buffer base for the player blocks (0x1324 each)
 } GameData;
 
 /**
