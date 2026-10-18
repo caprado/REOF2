@@ -113,8 +113,8 @@ void initSkeletonNode(SkeletonNode* node, const uint8_t* layout, int32_t index) 
         node->position[j] = *(const float*)(e + 0x30 + j * 4);
         node->position2[j] = node->position[j];
     }
-    node->w0d8 = 0;
-    node->w0d4 = 0;
+    node->curveTableOffset = 0;
+    node->keyframeHandle = 0;
 }
 
 /**
@@ -351,8 +351,8 @@ int32_t buildSkeletonFromList(uint32_t* refs, uint32_t handle, int32_t unused, i
         node->childIndex = -1;
         node->sibling = 0;
         node->child = 0;
-        node->w0d4 = 0;
-        node->w0d8 = 0;
+        node->keyframeHandle = 0;
+        node->curveTableOffset = 0;
         node->w178 = 0;
         node->w17c = 0;
         identityMatrix(node->local);
@@ -390,8 +390,8 @@ int32_t buildSkeletonArray(SkeletonNode* base, uint32_t handle, int32_t unused, 
         node->childIndex = -1;
         node->sibling = 0;
         node->child = 0;
-        node->w0d4 = 0;
-        node->w0d8 = 0;
+        node->keyframeHandle = 0;
+        node->curveTableOffset = 0;
         node->w178 = 0;
         identityMatrix(node->local);
         node->w17c = 0;

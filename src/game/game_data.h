@@ -224,6 +224,15 @@ typedef struct GameData {
     uint32_t menuState3;             // Original: 0x00307fa0 - Vibration sequence: PS2 address of the sequence table (0x21ca00..), 0 = none
     uint8_t  timerShift;             // Original: 0x003137ac - Vibration sequence countdown shift (frames per tick = 1 << timerShift)
 
+    // --- Keyframe library (ELF 0x18e210.., 0x192200..; src/graphics/keyframe.c) ---
+    const uint8_t* keyframeSetBase;  // Original: gp-0x64dc (0x0024ac14) - base of the keyframe set being evaluated (func_00192200)
+    const uint8_t* keyframeKeyBase;  // Original: gp-0x64e0 (0x0024ac10) - base the key arrays are relative to (func_0018e210)
+    uint8_t* keyframeBuildBase;      // Original: gp-0x6428 (0x0024acc8) - base of the set under construction (func_001a1c30)
+    const uint8_t* keyframeTimeBase; // Original: gp-0x641c (0x0024acd4) - base for the first / last key time queries (func_001a49c0)
+    uint32_t keyframeBindHandle;     // Original: gp-0x7d70 (0x00249380) - handle being bound to a group (func_001929a0)
+    struct { uint8_t* start; uint8_t* alignedStart; uint8_t* alignedEnd; uint8_t* low; uint8_t* high; uint32_t align; } keyframePool;   // Original: 0x002a0500 - bump allocator of the set build (func_00189860)
+    int32_t  word490c1c;             // Original: 0x00490c1c - cleared after the player motion file loads (func_001b29f0)
+
     // --- Menu sequence system ---
     uint8_t sequenceActive;          // Original: 0x00307f90 - 1 if sequence is running, 0 otherwise
     uint8_t systemStateBuffer[256];  // Original: 0x003137a0 - System state buffer (cleared on init)

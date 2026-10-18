@@ -113,8 +113,6 @@ void func_001dbba0(void) {}                                   // epp data
 // Player model load (func_001a9e60 / func_005bfc40): texture slot upload and the model / motion tables (chunk 5c).
 void    func_001d7340(uint8_t* player, int32_t character) { (void)player; (void)character; }   // 0x3bf590 entry setup
 void    func_001b1fd0(uint8_t* entry) { (void)entry; }          // 0x3bf590 entry release
-void    func_001b18f0(uint8_t* record) { (void)record; }        // entity record clear
-void    func_001d89c0(int32_t character) { (void)character; }   // per-character extra data (0x2476e0)
 // Mode 1 room load (game_room.c / loadRoomNbd): model lists, room effects, collision, RDT, speaker set (chunk 5c).
 void     func_001d8da0(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room textures
 void     func_001d7800(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room NBD
@@ -137,8 +135,6 @@ void     func_001af7d0(void) {}
 void func_001d8ec0(void) {}                                   // sii tm2 textures
 void func_001d93d0(void) {}                                   // room texture set A
 void func_001d9430(void) {}                                   // room texture set B
-void func_001d88c0(void) {}                                   // motion data A
-void func_001d8a50(int32_t roomId) { (void)roomId; }         // motion data B
 void func_001d7e00(void) {}                                   // object data
 void func_001d9390(int32_t roomId) { (void)roomId; }         // room texture set C
 void func_001d7900(int32_t roomId) { (void)roomId; }         // objs material data

@@ -1,6 +1,7 @@
 #include "game_player_update.h"
 #include "game_stubs.h"
 #include "game_player_idle.h"
+#include "game_player_motion.h"
 #include "../../game/player_pad.h"
 #include "../submain/submain_entity.h"
 #include "../../game/game_data.h"
@@ -196,14 +197,14 @@ void playerStateNop(uint8_t* player) {
  * @overlay game.bin (BIN/2.DAT, slot 2)
  * @description Clears flag 0x400 of +0xbb8 and dispatches on the sub-state byte 9 through the 0x71fbc0
  *              table: 0 / 12..14 -> 0x6408a0, 1..2 -> 0x640a30, 3..5 -> 0x641080, 6..8 -> 0x6413b0,
- *              9..11 -> 0x641790, 15 -> 0x641a80 (all still stubs).
+ *              9..11 -> 0x641790, 15 -> 0x641a80 (0x6408a0 ported, the others stubs).
  * @windows_compatibility high
  * @author caprado
  */
 void playerSubStateDispatch(uint8_t* player) {
     *(uint32_t*)(player + 0xbb8) &= ~0x400u;
     switch (player[9]) {
-        case 0: case 12: case 13: case 14: game_func_006408a0(player); break;
+        case 0: case 12: case 13: case 14: playerMotionIdle(player); break;
         case 1: case 2:                    game_func_00640a30(player); break;
         case 3: case 4: case 5:            game_func_00641080(player); break;
         case 6: case 7: case 8:            game_func_006413b0(player); break;

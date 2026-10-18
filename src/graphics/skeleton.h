@@ -20,7 +20,8 @@ typedef struct SkeletonNode {
     uint32_t parent;           // +0x0c8 node ref
     uint32_t sibling;          // +0x0cc node ref
     uint32_t child;            // +0x0d0 node ref
-    uint32_t w0d4, w0d8;       // +0x0d4, +0x0d8
+    uint32_t keyframeHandle;   // +0x0d4 keyframe set heap handle bound by func_001929a0
+    uint32_t curveTableOffset; // +0x0d8 offset of this node's curve table inside the set
     float    scale[3];         // +0x0dc
     float    rotation[3];      // +0x0e8 radians, applied X, Y, Z
     float    position[3];      // +0x0f4
@@ -28,7 +29,9 @@ typedef struct SkeletonNode {
     float    scale2[3];        // +0x104 working copies (the evaluation copies +0xdc..+0x100 here)
     float    rotation2[3];     // +0x110
     float    position2[3];     // +0x11c
-    uint8_t  bytes128[0x4c];   // +0x128
+    uint8_t  bytes128[0x34];   // +0x128
+    uint16_t keyCache[10];     // +0x15c last key index per parameter (func_00192b90 / func_00193d00)
+    uint8_t  bytes170[4];      // +0x170
     int32_t  part;             // +0x174 mesh part driven by the node, -1 for a group node
     uint32_t w178, w17c;       // +0x178, +0x17c
     int16_t  siblingIndex;     // +0x180 layout-relative

@@ -1,4 +1,6 @@
+#include "../../io/motion_loader.h"
 #include "game_player.h"
+#include "../../game/motion_records.h"
 #include "game_player_tables.h"
 #include "game_stubs.h"
 #include "../../game/game_data.h"
@@ -11,8 +13,6 @@
 #include <string.h>
 
 extern void func_001b1fd0(uint8_t* entry);                       // 0x3bf590 entry release
-extern void func_001b18f0(uint8_t* record);                      // entity record clear
-extern void func_001d89c0(int32_t character);                    // per-character data load (0x2476e0)
 
 uint8_t* playerModelEntry(const uint8_t* player) {
     return g_pools.region484530 + (*(const uint32_t*)&player[0x34] - PS2_MODEL_ENTRY_BASE);
@@ -58,7 +58,7 @@ static void releasePlayerModel(int32_t index, uint8_t* player, int32_t variant) 
  * @author caprado
  */
 static void clearCharacterEntity(int32_t character) {
-    func_001b18f0(&g_pools.entityPool499c30[0][0] + (PS2_ENTITY_RECORD_BASE - 0x499c30) + character * 0x1f48);
+    clearMotionRecord(&g_pools.entityPool499c30[0][0] + (PS2_ENTITY_RECORD_BASE - 0x499c30) + character * 0x1f48);
 }
 
 /**
@@ -67,13 +67,13 @@ static void clearCharacterEntity(int32_t character) {
  * @original func_005bfb20
  * @address 0x005bfb20
  * @overlay game.bin (BIN/2.DAT, slot 2)
- * @description Unless game flag 0x4912c8 is set, loads the character's extra data (func_001d89c0).
+ * @description Unless game flag 0x4912c8 is set, loads the character's motion file (func_001d89c0).
  * @windows_compatibility high
  * @author caprado
  */
 static void loadCharacterExtraData(uint8_t* player) {
     if (g_game.gm.b4912c8 == 0) {
-        func_001d89c0(player[0xbb0]);
+        loadCharacterMotionSet(player[0xbb0]);                       /* 0x1d89c0 */
     }
 }
 

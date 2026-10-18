@@ -1,4 +1,5 @@
 #include "game_room.h"
+#include "../../io/motion_loader.h"
 #include "game_event.h"
 #include "game_player.h"
 #include "game_entry.h"
@@ -18,7 +19,6 @@ extern void     func_001d8da0(int32_t room, int32_t position, int32_t variant); 
 extern void     func_001d7800(int32_t room, int32_t position, int32_t variant);   // loose-file room NBD
 extern void     func_001d7a60(int32_t room, int32_t position, int32_t variant);   // room effects
 extern void     func_001d5070(int32_t room, int32_t position, int32_t variant);   // ST_HIT collision (via 0x1d9480)
-extern void     func_001d88c0(void);                                      // motion data A
 extern void     func_001db2e0(void);                                      // speaker / voice set (spk)
 extern void     func_001b2a00(void);
 extern void     func_001b2b20(void);
@@ -87,7 +87,7 @@ void loadRoomGeometryStage(void) {
     resetStreamLoader();                                           /* 0x1ad120 */
     (void)getFrameTimingSyncValue();
     showLoadingFrame();                                            /* 0x5bfee0 */
-    func_001d88c0();
+    loadPlayerMotionSet();                                         /* 0x1d88c0 */
     resetFrameEventChannels();                                     /* 0x66b980 */
     loadRoomGeometry(g_game.state37ba & 0xff, g_game.state37bc & 0xff, g_game.state37be & 0xff);
     func_001db2e0();

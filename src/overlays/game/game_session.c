@@ -1,3 +1,4 @@
+#include "../../io/motion_loader.h"
 #include "game_entry.h"
 #include "game_stubs.h"
 #include "game_room.h"
@@ -31,8 +32,6 @@ extern void    func_001dbba0(void);               // epp data
 extern void    func_001d8ec0(void);               // sii tm2 textures
 extern void    func_001d93d0(void);               // room texture set A
 extern void    func_001d9430(void);               // room texture set B
-extern void    func_001d88c0(void);               // motion data A
-extern void    func_001d8a50(int32_t roomId);     // motion data B
 extern void    func_001d7e00(void);               // object data
 extern void    func_001d9390(int32_t roomId);     // room texture set C
 extern void    func_001d7900(int32_t roomId);     // objs material data
@@ -252,8 +251,8 @@ void loadPlayerResources(void) {
         }
     }
     syncGraphicsHardware();
-    func_001d88c0();
-    func_001d8a50(g_game.state37ba);
+    loadPlayerMotionSet();                                         /* 0x1d88c0 */
+    loadRoomNpcMotionTable(g_game.state37ba);                      /* 0x1d8a50 */
     syncGraphicsHardware();
     func_001d7e00();
     syncGraphicsHardware();

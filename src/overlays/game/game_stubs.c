@@ -214,7 +214,6 @@ void game_func_0059d250(uint8_t* player) { (void)player; }
 void game_func_006173e0(uint8_t* player) { (void)player; }
 void game_func_00652900(uint8_t* player) { (void)player; }
 void game_func_00652ca0(uint8_t* player) { (void)player; }
-void game_func_006408a0(uint8_t* player) { (void)player; }
 void game_func_00640a30(uint8_t* player) { (void)player; }
 void game_func_00641080(uint8_t* player) { (void)player; }
 void game_func_006413b0(uint8_t* player) { (void)player; }
@@ -245,3 +244,6 @@ int32_t game_func_00623e60(uint8_t* player) { (void)player; return 0; }
 uint32_t game_func_00632760(uint8_t* player) { (void)player; return 0; }
 int32_t game_func_00557010(uint8_t* player, uint8_t item) { (void)player; (void)item; return 0; }
 int32_t game_func_00624020(uint8_t* player) { (void)player; return 0; }
+
+/* animation event hooks of func_0055eb00 (func_00545530 -> 0x56a7f0 / 0x56a910 / 0x57d760); silent */
+void game_func_00545530(uint8_t* record) { (void)record; }
