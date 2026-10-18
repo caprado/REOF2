@@ -66011,6 +66011,16 @@
    "data_refs": []
   },
   {
+   "name": "func_001d6fc0",
+   "start": "0x001d6fc0",
+   "end": "0x001d6fe0",
+   "size": 32,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
    "name": "func_001d6fe0",
    "start": "0x001d6fe0",
    "end": "0x001d712c",

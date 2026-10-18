@@ -71,7 +71,6 @@ void func_001bc740(void) {}       // entry 0 destructor -> func_001d9130 (textur
 void func_001dd810(int32_t a0) { (void)a0; }
 
 /* demo.bin title flow (src/overlays/demo) */
-int32_t func_001d6fc0(void* buffer) { (void)buffer; return 0; }        // size of the item message data (spitem2.dat) in the additional buffer: nothing loaded yet
 int32_t func_001d6fa0(void* buffer) { (void)buffer; return 0; }                      // loads a scene data file into 0x313870
 int32_t func_001b9800(int32_t index, int32_t value, int32_t a2) { (void)index; (void)value; (void)a2; return 0; }   // game variable 0x4912f4[index] with BGM fade handling
 void func_0019d440(int32_t a0, int32_t* handle) { (void)a0; (void)handle; }   // sprite texture bind
@@ -117,7 +116,6 @@ void    func_001b1fd0(uint8_t* entry) { (void)entry; }          // 0x3bf590 entr
 void     func_001d8da0(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room textures
 void     func_001d7800(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room NBD
 void     func_001d7a60(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // room effects
-void     func_001d5070(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // ST_HIT collision (0x1d9480)
 void     func_001db2e0(void) {}                                   // speaker / voice set (spk)
 // Model registry callees still pending (model_registry.c): object record release, motion registration, loose files.
 void     func_001b17c0(uint8_t* entry) { (void)entry; }                          // object record release of an entry

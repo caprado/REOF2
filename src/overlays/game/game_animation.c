@@ -16,6 +16,17 @@
 #define LIST_B(e)     ((uint32_t*)modelEntryArea(*(uint32_t*)((e) + 4)))
 #define NODE_COUNT(e) (*(uint16_t*)((e) + 0x816))
 
+/* The per-character {table, count} list of a 0x730a50 entry (game.bin data dumped into the tables). */
+static const PhaseRemapList* phaseRemapList(uint32_t address) {
+    if (address == 0x007308b0u) {
+        return s_phaseRemapList7308b0;
+    }
+    if (address == 0x00730a10u) {
+        return s_phaseRemapList730a10;
+    }
+    return NULL;
+}
+
 /* Byte 4 of a 0x726f94 weapon row (0x44 bytes each). */
 uint8_t weaponAnimClass(uint16_t weapon) {
     return (weapon < 72) ? s_weaponClass726f94[weapon] : 0;
@@ -1003,4 +1014,257 @@ void clearMotionCounters(uint8_t* record) {
     *(uint16_t*)(record + 0xbea) = 0;
     *(uint16_t*)(record + 0xc40) = 0;
     *(uint32_t*)(record + 0xbf8) = 0;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_005a4270
+ * @address 0x005a4270
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Copies the keyframe binding (+0xd4 set, +0xd8 curve table, the ten key cache halfwords
+ *              +0x15c) of every track node of the first node list to the parallel node of the second
+ *              list. Nothing happens without a second list.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void copyGroupKeyframes(uint8_t* record, uint16_t track) {
+    uint8_t* entry = ENTRY(record);
+    uint32_t* listB = LIST_B(entry);
+    uint32_t* listA;
+    uint32_t i;
+    if (listB[0] == 0) {
+        return;
+    }
+    listA = LIST_A(entry);
+    for (i = 0; i < NODE_COUNT(entry); i++) {
+        SkeletonNode* a = skeletonNodeFromRef(listA[i]);
+        if (a->node44 == track) {
+            SkeletonNode* b = skeletonNodeFromRef(listB[i]);
+            int32_t k;
+            b->keyframeHandle = a->keyframeHandle;
+            b->curveTableOffset = a->curveTableOffset;
+            for (k = 0; k < 10; k++) {
+                b->keyCache[k] = a->keyCache[k];
+            }
+        }
+    }
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_005a47e0
+ * @address 0x005a47e0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description End time of the keyframe set an animation id would play on a track (entry decode, the
+ *              track's id: track 1 the first id, track 0 the second, slot base + track in the slot's
+ *              motion record); 0 without motion data.
+ * @windows_compatibility high
+ * @author caprado
+ */
+float motionSetEnd(uint8_t* record, uint16_t id, uint16_t track) {
+    uint8_t out[12];
+    uint8_t* data;
+    uint16_t motion;
+    uint32_t slot;
+    memset(out, 0, sizeof(out));
+    decodeMotionEntry(record, out, getMotionEntry(record, id));
+    motion = (track == 1) ? *(uint16_t*)(out + 8) : *(uint16_t*)(out + 0xa);
+    data = getMotionData(record, out[0]);
+    if (data == NULL) {
+        return 0.0f;
+    }
+    slot = (*(const uint16_t*)(data + 0xfa4 + (motion & 0x7fff) * 2) & 0x7fff) + track;
+    return keyframeSetEnd(*(const uint16_t*)(data + 4 + slot * 2));
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_005a48c0
+ * @address 0x005a48c0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Loop start (clamped at 0) of the keyframe set an animation id would play on a track;
+ *              0 without motion data.
+ * @windows_compatibility high
+ * @author caprado
+ */
+float motionSetLoopStart(uint8_t* record, uint16_t id, uint16_t track) {
+    uint8_t out[12];
+    uint8_t* data;
+    uint16_t motion;
+    uint32_t slot;
+    float start = 0.0f;
+    memset(out, 0, sizeof(out));
+    decodeMotionEntry(record, out, getMotionEntry(record, id));
+    motion = (track == 1) ? *(uint16_t*)(out + 8) : *(uint16_t*)(out + 0xa);
+    data = getMotionData(record, out[0]);
+    if (data == NULL) {
+        return 0.0f;
+    }
+    slot = (*(const uint16_t*)(data + 0xfa4 + (motion & 0x7fff) * 2) & 0x7fff) + track;
+    keyframeSetLoopStart(*(const uint16_t*)(data + 4 + slot * 2), &start);
+    if (start < 0.0f) {
+        start = 0.0f;
+    }
+    return start;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_005a49d0
+ * @address 0x005a49d0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Carries a track's phase into a new animation: with the track's time past its loop start
+ *              and a positive loop span (end - loop start), the result is new end + (time - loop
+ *              start) * (new loop start - new end) / span; otherwise 0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+float motionPhaseTime(uint8_t* record, uint16_t id, uint16_t track) {
+    AnimTrack* trk = ANIM_TRACK(record, track);
+    float loopStart = trk->loopStart;
+    float elapsed = (trk->time < loopStart) ? 0.0f : trk->time - loopStart;
+    float end = trk->end;
+    float newStart = motionSetLoopStart(record, id, track);
+    float newEnd = motionSetEnd(record, id, track);
+    float span = end - loopStart;
+    if (span <= 0.0f) {
+        return 0.0f;
+    }
+    return newEnd + (elapsed * (newStart - newEnd)) / span;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_005a7ec0
+ * @address 0x005a7ec0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Start time of a walk animation from the current one: with a weapon of a non-zero class,
+ *              a current or new id outside 0x2003 / 0x2005 / 0x2010 / 0x2013, a stance of 3 or a missing
+ *              table the phase carries over (func_005a49d0). Otherwise the per-character remap list of
+ *              0x730a50 (stances 0 / 1) or 0x760500 (stance 2) at (current, new) is searched for the
+ *              range holding track 0's time and the time is mapped linearly into the entry's target
+ *              range; a 0 result or one past the new end (func_005a47e0) falls back to func_005a49d0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+float walkStartTime(uint8_t* record, uint16_t id) {
+    uint16_t weapon = *(uint16_t*)(record + 0xcb8);
+    int32_t current, next;
+    uint32_t address;
+    const PhaseRemapList* list;
+    float result = 0.0f;
+    uint32_t i;
+    if (weapon != 0 && weaponAnimClass(weapon) != 0) {
+        return motionPhaseTime(record, id, 0);
+    }
+    switch (*(int16_t*)(record + 0x520)) {
+        case 0x2013: current = 3; break;
+        case 0x2010: current = 2; break;
+        case 0x2005: current = 1; break;
+        case 0x2003: current = 0; break;
+        default: return motionPhaseTime(record, id, 0);
+    }
+    switch (id) {
+        case 0x2013: next = 3; break;
+        case 0x2010: next = 2; break;
+        case 0x2005: next = 1; break;
+        case 0x2003: next = 0; break;
+        default: return motionPhaseTime(record, id, 0);
+    }
+    if (record[0xbb2] == 0 || record[0xbb2] == 1) {
+        address = s_phaseRemap730a50[current * 4 + next];
+    } else if (record[0xbb2] == 2) {
+        address = 0;                                                 /* 0x760500: outside the overlay data, not dumped */
+    } else {
+        return motionPhaseTime(record, id, 0);
+    }
+    if (address == 0) {
+        return motionPhaseTime(record, id, 0);
+    }
+    list = phaseRemapList(address);
+    if (list == NULL || list[record[0xbb0] & 7].entries == NULL) {
+        return motionPhaseTime(record, id, 0);
+    }
+    list = &list[record[0xbb0] & 7];
+    for (i = 0; i < list->count; i += 2) {
+        const int16_t* e = &list->entries[i * 2];
+        float time = ANIM_TRACK(record, 0)->time;
+        if (!(time < (float)e[0]) && time < (float)e[1]) {
+            result = (float)e[2] + ((time - (float)e[0]) / (float)(e[1] - e[0])) * (float)(e[3] - e[2]);
+        }
+    }
+    if (result == 0.0f) {
+        return motionPhaseTime(record, id, 0);
+    }
+    if (!(result <= motionSetEnd(record, id, 0))) {
+        return motionPhaseTime(record, id, 0);
+    }
+    return result;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_005a81f0
+ * @address 0x005a81f0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Root step clamp. Characters other than 0 cap the root delta z (+0x4ec) at 10. Character
+ *              0 with track 0 on motion 0x67 (not looped, time at or before the loop start): below 3 -
+ *              (1 or 2 frames) +0xcec takes node 2's translation z; unless the track blends (flag 2)
+ *              that translation replaces +0xcec, node 2's z clears and the difference adds to +0x4ec,
+ *              which is then kept within 0..10.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void clampRootStep(uint8_t* record) {
+    uint8_t* entry = ENTRY(record);
+    uint32_t* listA = LIST_A(entry);
+    SkeletonNode* node2 = skeletonNodeFromRef(listA[2]);
+    float z = node2->local[14];
+    AnimTrack* track0 = ANIM_TRACK(record, 0);
+    float limit;
+    if (record[0xbb0] != 0) {
+        if (*(float*)(record + 0x4ec) < 10.0f) {
+            return;
+        }
+        *(float*)(record + 0x4ec) = 10.0f;
+        return;
+    }
+    if (track0->motionId != 0x67) {
+        return;
+    }
+    if (track0->flags & 0x20) {
+        return;
+    }
+    if (!(track0->time <= track0->loopStart)) {
+        return;
+    }
+    limit = 3.0f - (float)((g_game.timerShift != 0) ? 1 : 2);
+    if (track0->time < limit) {
+        *(float*)(record + 0xcec) = z;
+    }
+    if (track0->flags & 2) {
+        return;
+    }
+    {
+        float previous = *(float*)(record + 0xcec);
+        float step;
+        *(float*)(record + 0xcec) = node2->local[14];
+        node2->local[14] = 0.0f;
+        step = z - previous;
+        step = *(float*)(record + 0x4ec) + step;
+        if (step < 10.0f) {
+            *(float*)(record + 0x4ec) = step;
+        } else {
+            *(float*)(record + 0x4ec) = 10.0f;
+        }
+        if (*(float*)(record + 0x4ec) < 0.0f) {
+            *(float*)(record + 0x4ec) = 0.0f;
+        }
+    }
 }

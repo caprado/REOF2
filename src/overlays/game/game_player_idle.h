@@ -21,4 +21,10 @@ int32_t  checkAction530(uint8_t* player);                    // func_00623530
 int32_t  checkAction330(uint8_t* player);                    // func_00624330
 uint32_t weaponFlags(uint16_t weapon);                       // word 0 of the 0x726f90 weapon rows
 
+int32_t  checkMoveD(uint8_t* player, uint8_t row);           // func_00623200
+int32_t  checkWalkRelease(uint8_t* player);                  // func_006251d0
+int32_t  checkWalkTurn(uint8_t* player);                     // func_00624d90
+int32_t  playerControlWalkStart(uint8_t* player);            // func_006204e0
+int32_t  playerControlWalking(uint8_t* player);              // func_006206d0
+
 #endif

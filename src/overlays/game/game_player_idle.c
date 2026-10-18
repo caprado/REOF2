@@ -1,4 +1,5 @@
 #include "game_player_idle.h"
+#include "game_player_motion.h"
 #include "game_player_update.h"
 #include "game_stubs.h"
 #include "../../game/game_data.h"
@@ -482,8 +483,8 @@ void playerControlState1(uint8_t* player) {
     game_func_00631ce0(player);
     switch (player[9]) {
         case 0: playerIdleState(player); break;
-        case 1: case 2: game_func_006204e0(player); break;
-        case 3: game_func_006206d0(player); break;
+        case 1: case 2: playerControlWalkStart(player); break;
+        case 3: playerControlWalking(player); break;
         case 4: case 5: game_func_006208c0(player); break;
         case 6: game_func_00620ad0(player); break;
         case 7: case 8: game_func_00620c80(player); break;
@@ -492,4 +493,149 @@ void playerControlState1(uint8_t* player) {
         case 15: game_func_006215a0(player); break;
         default: break;                                              /* 12..14: func_00620110 */
     }
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_00623200
+ * @address 0x00623200
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Pad bit 8 pressed -> column 1 of row `row`, bit 4 pressed -> column 2 (walk start by
+ *              a new press).
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t checkMoveD(uint8_t* player, uint8_t row) {
+    uint32_t pressed = PAD_PRESSED(player);
+    if (pressed & 8) {
+        enterMoveState(player, s_moveSubStates[row][1], 0);
+        return 1;
+    }
+    if (pressed & 4) {
+        enterMoveState(player, s_moveSubStates[row][2], 0);
+        return 1;
+    }
+    return 0;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_006251d0
+ * @address 0x006251d0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Neither forward nor back held (bits 0xc of +0xf90) -> the step byte becomes 0xff (stop)
+ *              and 1.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t checkWalkRelease(uint8_t* player) {
+    if (PAD_HELD(player) & 0xc) {
+        return 0;
+    }
+    player[0xa] = 0xff;
+    return 1;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_00624d90
+ * @address 0x00624d90
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Walk continuation: pad bit 1 held -> 0. The pose picks the row (0x22 / 0x23 / 0x24 ->
+ *              1, 0x2e / 0x2f -> 2, else 0). Under flag 0x800000 the walk start check (func_00622be0,
+ *              kind 0 only) runs, else the step becomes 0xff. Otherwise bit 8 held -> column 1, bit 4
+ *              -> column 2, neither -> step 0xff. Returns 1 in every case but the bit 1 one.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t checkWalkTurn(uint8_t* player) {
+    uint32_t held = PAD_HELD(player);
+    uint8_t pose = player[0x54b];
+    uint8_t row;
+    if (held & 1) {
+        return 0;
+    }
+    if (pose == 0x23 || pose == 0x24 || pose == 0x22) {
+        row = 1;
+    } else if (pose == 0x2f || pose == 0x2e) {
+        row = 2;
+    } else {
+        row = 0;
+    }
+    if (FLAGS(player) & 0x800000) {
+        if (player[2] == 0 && checkWalkStart(player, 0)) {
+            return 1;
+        }
+        player[0xa] = 0xff;
+        return 1;
+    }
+    if (held & 8) {
+        enterMoveState(player, s_moveSubStates[row][1], 0);
+        return 1;
+    }
+    if (held & 4) {
+        enterMoveState(player, s_moveSubStates[row][2], 0);
+        return 1;
+    }
+    player[0xa] = 0xff;
+    return 1;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_006204e0
+ * @address 0x006204e0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Control phase of state 1 sub-states 1..2 (walk start): the stance change check runs for
+ *              every record; kind 0 records run, in order, 0x6235c0, 0x623710 (empty), 0x623720,
+ *              0x624330, 0x623e60, 0x623380, 0x622b00 (empty), 0x622a70, 0x622a10, 0x622b10, 0x623200
+ *              and 0x6251d0 with row 0; the first success ends the check.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t playerControlWalkStart(uint8_t* player) {
+    if (player[2] == 0 && checkAction5c0(player)) return 1;
+    if (checkStanceChange(player)) return 1;
+    if (player[2] == 0 && game_func_00623720(player)) return 1;
+    if (player[2] == 0 && checkAction330(player)) return 1;
+    if (player[2] == 0 && game_func_00623e60(player)) return 1;
+    if (player[2] == 0 && checkAction380(player)) return 1;
+    if (player[2] == 0 && checkMoveB(player, 0)) return 1;
+    if (player[2] == 0 && checkMoveA(player, 0)) return 1;
+    if (player[2] == 0 && checkMoveC(player, 0)) return 1;
+    if (player[2] == 0 && checkMoveD(player, 0)) return 1;
+    if (player[2] == 0 && checkWalkRelease(player)) return 1;
+    return 0;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_006206d0
+ * @address 0x006206d0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Control phase of state 1 sub-state 3 (walking): the stance change check runs for every
+ *              record; kind 0 records run 0x6235c0, 0x623710 (empty), 0x623720, 0x624330, 0x623e60,
+ *              0x623380, 0x623470, 0x622a70, 0x622b00 (empty), 0x622b10, 0x622be0 and 0x624d90 with row
+ *              0; the first success ends the check.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t playerControlWalking(uint8_t* player) {
+    if (player[2] == 0 && checkAction5c0(player)) return 1;
+    if (checkStanceChange(player)) return 1;
+    if (player[2] == 0 && game_func_00623720(player)) return 1;
+    if (player[2] == 0 && checkAction330(player)) return 1;
+    if (player[2] == 0 && game_func_00623e60(player)) return 1;
+    if (player[2] == 0 && checkAction380(player)) return 1;
+    if (player[2] == 0 && checkAction470(player)) return 1;
+    if (player[2] == 0 && checkMoveB(player, 0)) return 1;
+    if (player[2] == 0 && checkMoveC(player, 0)) return 1;
+    if (player[2] == 0 && checkWalkStart(player, 0)) return 1;
+    if (player[2] == 0 && checkWalkTurn(player)) return 1;
+    return 0;
 }

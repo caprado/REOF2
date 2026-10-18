@@ -29,4 +29,7 @@ void  invertScaledMatrix(float* out, const float* m);                           
 void  copyTranslation(float* out, const float* m);                              // func_0018fe90
 void  addTranslation(float* m, const float* v);                                 // func_0018fe50  m[12..14] += v
 
+float floatAbs(float x);                                                        // func_00191e50
+void  rotateVectorXZ(float* v, float angle);                                  // func_00191970  x / z rotated about y
+
 #endif

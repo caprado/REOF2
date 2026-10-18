@@ -194,15 +194,12 @@ void game_func_006173e0(uint8_t* player);
 void game_func_00652900(uint8_t* player);
 void game_func_00652ca0(uint8_t* player);
 void game_func_00640a30(uint8_t* player);
-void game_func_00641080(uint8_t* player);
 void game_func_006413b0(uint8_t* player);
 void game_func_00641790(uint8_t* player);
 void game_func_00641a80(uint8_t* player);
 
 /* state 1 callees (src/overlays/game/game_player_idle.c) */
 void game_func_00631ce0(uint8_t* player);                    // weapon flag 8 animation reset
-void game_func_006204e0(uint8_t* player);                    // state 1 sub-states 1..2
-void game_func_006206d0(uint8_t* player);                    // 3
 void game_func_006208c0(uint8_t* player);                    // 4..5
 void game_func_00620ad0(uint8_t* player);                    // 6
 void game_func_00620c80(uint8_t* player);                    // 7..8

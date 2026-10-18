@@ -437,3 +437,38 @@ void addTranslation(float* m, const float* v) {
     m[13] = v[1] + m[13];
     m[14] = m[14] + v[2];
 }
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00191e50
+ * @address 0x00191e50
+ * @description Absolute value of a float (negated when below 0).
+ * @windows_compatibility high
+ * @author caprado
+ */
+float floatAbs(float x) {
+    if (x < 0.0f) {
+        return -x;
+    }
+    return x;
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00191970
+ * @address 0x00191970
+ * @description Rotates a vector's x / z about y by the angle (func_00191f60 sin / cos): x' = cos x +
+ *              sin z, z' = -sin x + cos z.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void rotateVectorXZ(float* v, float angle) {
+    float x = v[0];
+    float z = v[2];
+    float s, c;
+    sinCosPair(&s, &c, angle);
+    v[0] = c * x + s * z;
+    v[2] = (-s) * x + c * z;
+}

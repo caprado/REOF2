@@ -212,6 +212,8 @@ typedef struct ObjectManager {
     uint8_t  pad2d8[0x33c - 0x2d8];
 } ObjectManager;
 
+#include "../overlays/game/game_collision.h"
+
 typedef struct GameData {
     // --- Menu controller state ---
     uint32_t menuFlag1;              // Original: gp-0x638c
@@ -223,6 +225,12 @@ typedef struct GameData {
     int16_t  menuState2;             // Original: 0x00307f9e - Vibration sequence: step index
     uint32_t menuState3;             // Original: 0x00307fa0 - Vibration sequence: PS2 address of the sequence table (0x21ca00..), 0 = none
     uint8_t  timerShift;             // Original: 0x003137ac - Vibration sequence countdown shift (frames per tick = 1 << timerShift)
+
+    // --- ST_HIT room collision (game.bin 0x5f1e20 / 0x5f1f50; src/overlays/game/game_collision.c) ---
+    struct CollisionGrid collisionWalls;    // Original: 0x00394f98..0x00394fb4 + 0x00394fd8 - wall grid
+    struct CollisionGrid collisionGround;   // Original: 0x00394fb8..0x00394fd4 + 0x00394fdc - ground grid
+    int32_t  word24b110;             // Original: gp-0x5fe0 (0x0024b110) - cleared when the wall collision loads (func_005f5690)
+    int32_t  word755dc0;             // Original: 0x00755dc0 (game.bin) - -1 when the wall collision loads (func_005f5690)
 
     // --- Keyframe library (ELF 0x18e210.., 0x192200..; src/graphics/keyframe.c) ---
     const uint8_t* keyframeSetBase;  // Original: gp-0x64dc (0x0024ac14) - base of the keyframe set being evaluated (func_00192200)
@@ -369,6 +377,7 @@ typedef struct GameData {
     void* auxBuffer2;                // Original: 0x00313838 - Auxiliary buffer 2 (48 KB)
     void* workBuffer1;               // Original: 0x00313814 - Work buffer (96 KB)
     void* additionalBuffer;          // Original: 0x0031381c - Additional buffer (128 KB)
+    void* itemMessages;              // Original: 0x00313874 - spitem2.dat item messages (func_001d6fc0)
     void* modelBuffer;               // Original: 0x0031384c - Model data buffer (64 KB)
     void* textureBuffer;             // Original: 0x0031385c - Texture data buffer (64 KB)
     void* largeAuxBuffer;            // Original: 0x0031382c - Large auxiliary buffer (512 KB)

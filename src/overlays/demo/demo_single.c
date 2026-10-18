@@ -1,3 +1,4 @@
+#include "../../io/item_messages.h"
 #include "demo_single.h"
 #include "demo_select.h"
 #include "demo_loader.h"
@@ -18,7 +19,6 @@
 #include <string.h>
 
 /* ELF functions not ported yet (stubs in src/stubs.c) */
-extern int32_t func_001d6fc0(void* buffer);                              // size of the data already in the buffer
 extern int32_t func_001d6fa0(void* buffer);                              // loads data\rom\scene\... into the buffer (0x313870)
 extern int32_t func_001b9800(int32_t index, int32_t value, int32_t a2);  // game variable 0x4912f4[index] with BGM handling
 
@@ -137,7 +137,7 @@ void initCharacterSelect(DemoMenuWork* work) {
     CharSelectWork* cs;
 
     setBackgroundColorIndex(0);                                   // 0x551854 jal 0x1aeef0
-    base += func_001d6fc0(g_game.additionalBuffer);               // 0x551864
+    base += loadItemMessages(g_game.additionalBuffer);            // 0x551864
     p = ((uintptr_t)base + 0x3f) & ~(uintptr_t)0x3f;
     cs = (CharSelectWork*)p;
     memset(cs, 0, 0xad00);                                        // 0x551884

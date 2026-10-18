@@ -1,5 +1,6 @@
 #include "game_room.h"
 #include "../../io/motion_loader.h"
+#include "../../io/collision_loader.h"
 #include "game_event.h"
 #include "game_player.h"
 #include "game_entry.h"
@@ -18,7 +19,6 @@
 extern void     func_001d8da0(int32_t room, int32_t position, int32_t variant);   // loose-file room textures
 extern void     func_001d7800(int32_t room, int32_t position, int32_t variant);   // loose-file room NBD
 extern void     func_001d7a60(int32_t room, int32_t position, int32_t variant);   // room effects
-extern void     func_001d5070(int32_t room, int32_t position, int32_t variant);   // ST_HIT collision (via 0x1d9480)
 extern void     func_001db2e0(void);                                      // speaker / voice set (spk)
 extern void     func_001b2a00(void);
 extern void     func_001b2b20(void);
@@ -67,7 +67,7 @@ void loadRoomGeometry(int32_t room, int32_t position, int32_t variant) {
         func_001d7a60(room, position, variant);
         syncGraphicsHardware();
     }
-    func_001d5070(room, position, variant);                        /* 0x1d9480 */
+    loadRoomCollisionFiles(room, position, variant);               /* 0x1d9480 */
 }
 
 /**

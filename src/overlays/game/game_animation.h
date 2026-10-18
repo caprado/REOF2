@@ -52,4 +52,11 @@ void     markTrackPending(uint8_t* record);                                     
 void     clearMotionCounters(uint8_t* record);                                            // func_00635240
 uint8_t  weaponAnimClass(uint16_t weapon);                                                /* 0x726f94 row byte 4 */
 
+void     copyGroupKeyframes(uint8_t* record, uint16_t track);                             // func_005a4270
+float    motionSetEnd(uint8_t* record, uint16_t id, uint16_t track);                      // func_005a47e0
+float    motionSetLoopStart(uint8_t* record, uint16_t id, uint16_t track);                // func_005a48c0
+float    motionPhaseTime(uint8_t* record, uint16_t id, uint16_t track);                   // func_005a49d0
+float    walkStartTime(uint8_t* record, uint16_t id);                                     // func_005a7ec0
+void     clampRootStep(uint8_t* record);                                                  // func_005a81f0
+
 #endif
