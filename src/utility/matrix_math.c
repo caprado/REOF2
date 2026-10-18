@@ -422,3 +422,18 @@ void copyTranslation(float* out, const float* m) {
     out[1] = m[13];
     out[2] = m[14];
 }
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_0018fe50
+ * @address 0x0018fe50
+ * @description Adds a three-float vector to the translation row of m.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void addTranslation(float* m, const float* v) {
+    m[12] = m[12] + v[0];
+    m[13] = v[1] + m[13];
+    m[14] = m[14] + v[2];
+}

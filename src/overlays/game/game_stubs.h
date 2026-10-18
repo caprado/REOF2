@@ -71,7 +71,6 @@ void game_func_005649b0(void);
 void game_func_00551760(void);
 void game_func_005abb80(void);
 void game_func_005973a0(void);
-void game_func_005a88f0(void);
 void game_func_006bbac0(void);
 void game_func_00626500(void);
 void game_func_00545690(void);
@@ -136,5 +135,23 @@ void game_func_005975c0(uint8_t* section, uint32_t size);   // section 0xa
 void game_func_00688da0(uint8_t* section, uint32_t size);   // section 0xe
 void game_func_006100b0(uint8_t* section, uint32_t size);   // section 0xf
 void game_func_00545b90(uint8_t* section, uint32_t size);   // section 0x10
+
+/* session draw callback callees (src/overlays/submain/submain_render.c) */
+void game_func_0068eb50(float* translation, uint8_t param);   // model draw params
+void game_func_0068fd80(uint8_t* record);
+void game_func_0068f0a0(uint8_t* record);
+void game_func_00674840(uint8_t* record);
+void game_func_00674430(uint8_t* record);
+void game_func_0065b660(uint8_t* record);
+void game_func_0068e710(float* position, uint8_t scale);     // light set choice for a room node group
+void game_func_00662600(void);
+void game_func_00695990(void);
+void game_func_00564ca0(void);
+void game_func_005519e0(void);
+void game_func_00545970(void);
+void game_func_00626b80(int32_t a0);
+void game_func_0068ce10(void);                               // render environment mode 0 (GS registers)
+void game_func_0068d1b0(void);                               // mode 1
+void game_func_0068d350(void);                               // mode 2
 
 #endif

@@ -143,3 +143,7 @@ void func_001d8a50(int32_t roomId) { (void)roomId; }         // motion data B
 void func_001d7e00(void) {}                                   // object data
 void func_001d9390(int32_t roomId) { (void)roomId; }         // room texture set C
 void func_001d7900(int32_t roomId) { (void)roomId; }         // objs material data
+void     func_00196dd0(int32_t id) { (void)id; }                                  // render state query by id (0x69..0x6d switch), session draw callback
+void     func_001b2470(void) { }                                                  // session draw callback tail
+void     func_001bbda0(void) { }                                                  // HUD draw unless 0x3137b5
+void     func_001b3120(uint8_t* record) { (void)record; }                         // debug feature 0x38 object draw

@@ -49,6 +49,7 @@
 #include "platform/windows/input.h"
 #include "platform/windows/trace.h"
 #include "platform/windows/room_debug_render.h"
+#include "graphics/mesh_render.h"
 
 
 static bool g_isRunning = false;
@@ -248,9 +249,12 @@ static void renderFrame(void) {
 
     // Fade overlays (was drawn inside updateRenderState on the tick)
     // Harness: room mesh view while game.bin is in a room (REOF2_ROOM_VIEW=1)
+    renderDrawList();                 // the session draw callback's packets (src/graphics/mesh_render.c)
     renderRoomDebugView();
 
-    renderFadeOverlays();
+    if (getenv("REOF2_NO_OVERLAY") == NULL) {   /* harness switch */
+        renderFadeOverlays();
+    }
 
     // Movies (Sofdec on the PS2): submain's movie player starts and stops the stream on the tick;
     // the media player decodes frames at their own rate here.

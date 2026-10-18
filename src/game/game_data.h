@@ -485,6 +485,13 @@ typedef struct GameData {
     int16_t  half24af40;             // Original: gp-0x61b0 (0x0024af40) - 0x80 disables the per-frame node callbacks (func_00550da0)
     uint8_t* listHead24af48;         // Original: gp-0x61a8 (0x0024af48) - head of the node list walked by func_00550da0 (+0x28 next)
     int32_t  word24b1b0, word24b1b4;   // Original: gp-0x5f40, gp-0x5f3c (0x0024b1b0, 0x0024b1b4) - cleared by the light-state reset (func_0068d570)
+    uint8_t* listBuffer24aff0;       // Original: gp-0x6100 (0x0024aff0) - 0x6000-byte draw list area at secondary buffer + 0x2cf000 (func_00344cb0)
+    int32_t  word24aff4;             // Original: gp-0x60fc (0x0024aff4) - cleared by the session draw callback
+    int32_t  word24afec;             // Original: gp-0x6104 (0x0024afec) - cleared by the session draw callback
+    uint8_t* listHead24afbc;         // Original: gp-0x6134 (0x0024afbc) - enemy record list (+0x1c next; func_00349b60 / func_00344cb0)
+    uint8_t* listHead24afac;         // Original: gp-0x6144 (0x0024afac) - object record list (+0x1c next; func_00349bf0 / func_00344cb0)
+    uint8_t* listHead361914;         // Original: 0x00361914 (submain.bin) - 16 drawable records of 0x11a0 bytes drawn while leaving a room
+    int32_t  words491178[4];         // Original: 0x00491178..0x00491184 - cleared by the room block init (func_005a88f0)
     uint8_t  byte24b1b8, byte24b1bc;   // Original: gp-0x5f38, gp-0x5f34 - idem (byte stores)
     int32_t  word24b0e4;             // Original: gp-0x600c (0x0024b0e4) - cleared by game mode 0 in network play
     int32_t  playerCount;            // Original: gp-0x6124 (0x0024afcc) - players in the session

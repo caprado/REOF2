@@ -8,5 +8,6 @@ void loadRoomGeometryStage(void);                                        // func
 void loadRoomGeometry(int32_t room, int32_t position, int32_t variant);  // func_005bf970
 void loadRoomDataStage(void);                                            // func_005bf280
 void placePlayersAtStart(uint8_t* section, uint32_t size);              // func_00636b90  RDT section 7 handler
+void initRoomBlock(void);                                                // func_005a88f0  room block 0x4747e0 defaults
 
 #endif

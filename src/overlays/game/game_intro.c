@@ -1,5 +1,6 @@
 #include "game_entry.h"
 #include "game_stubs.h"
+#include "game_room.h"
 #include "../submain/submain_movie.h"            // getMovieStatus, isMoviePlaying, stopMovie
 #include "../submain/submain_select.h"           // isSpecialCharacter
 #include "../../game/game_data.h"
@@ -26,7 +27,6 @@ extern void game_func_005c3ef0(void);            // runs one queued event (gp-0x
 extern void game_func_005c2500(void);
 extern void game_func_005c2560(void);
 extern void game_func_00660fd0(int32_t a0);      // network play: skip request
-extern void game_func_005a88f0(void);
 extern void game_func_00626500(void);
 
 /**
@@ -136,7 +136,7 @@ void registerIntroDrawCallbacks(void) {
  */
 void finishIntro(void) {
     int32_t i;
-    game_func_005a88f0();
+    initRoomBlock();                                               // 0x5a88f0
     game_func_00626500();
     initRoomData();                                                // 0x5d42c8 jal 0x5befe0
     if (g_game.menuSeqWord6348 == 0) {                             // gp-0x6348

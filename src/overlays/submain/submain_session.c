@@ -1,5 +1,6 @@
 #include "submain_session.h"
 #include "submain_camera.h"
+#include "submain_render.h"
 #include "../demo/demo_select_tables.h"          // s_characterInfoPairs
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
@@ -10,7 +11,6 @@
 /* Not ported yet (submain.bin) */
 extern void submain_func_0034ac30(void);
 extern void submain_func_0034ac40(void);
-extern void submain_func_00344cb0(void);         // session draw callback
 
 /**
  * @category game/state
@@ -76,7 +76,7 @@ void registerSessionDrawCallbacks(void) {
     clearPointerArray();                                           // 0x344bc8 jal 0x1af240
     submain_func_0034ac30();
     submain_func_0034ac40();
-    addToPointerArray(submain_func_00344cb0);                      // 0x344be4 jal 0x1af280
+    addToPointerArray(renderSession);                              // 0x344be4 jal 0x1af280 (func_00344cb0)
     initTextSystem();                                              // 0x344bec jal 0x1b44c0
     resetCameraGlobals();
 }

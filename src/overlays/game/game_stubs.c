@@ -89,7 +89,6 @@ void game_func_005649b0(void) {}
 void game_func_00551760(void) {}
 void game_func_005abb80(void) {}
 void game_func_005973a0(void) {}
-void game_func_005a88f0(void) {}
 void game_func_006bbac0(void) {}
 void game_func_00626500(void) {}
 void game_func_00545690(void) {}
@@ -114,7 +113,6 @@ int32_t submain_func_0034a630(uint8_t* player, int32_t a1, int32_t costume) { (v
 void submain_func_0034a870(uint8_t* player, int32_t index) { (void)player; (void)index; }
 void submain_func_0034ac30(void) {}
 void submain_func_0034ac40(void) {}
-void submain_func_00344cb0(void) {}                     // session draw callback (registered by 0x344bc0)
 
 /* intro (mode 14) callees */
 void game_func_005d3ce0(void) {}
@@ -167,3 +165,21 @@ void game_func_005975c0(uint8_t* section, uint32_t size) { (void)section; (void)
 void game_func_00688da0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xe", 0x688da0); }
 void game_func_006100b0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xf", 0x6100b0); }
 void game_func_00545b90(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0x10", 0x545b90); }
+
+/* session draw callback callees (submain_render.c); silent: they run every rendered tick */
+void game_func_0068eb50(float* translation, uint8_t param) { (void)translation; (void)param; }
+void game_func_0068fd80(uint8_t* record) { (void)record; }
+void game_func_0068f0a0(uint8_t* record) { (void)record; }
+void game_func_00674840(uint8_t* record) { (void)record; }
+void game_func_00674430(uint8_t* record) { (void)record; }
+void game_func_0065b660(uint8_t* record) { (void)record; }
+void game_func_0068e710(float* position, uint8_t scale) { (void)position; (void)scale; }
+void game_func_00662600(void) { }
+void game_func_00695990(void) { }
+void game_func_00564ca0(void) { }
+void game_func_005519e0(void) { }
+void game_func_00545970(void) { }
+void game_func_00626b80(int32_t a0) { (void)a0; }
+void game_func_0068ce10(void) { }
+void game_func_0068d1b0(void) { }
+void game_func_0068d350(void) { }

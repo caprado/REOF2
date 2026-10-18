@@ -8,6 +8,7 @@
 #include "../../game/game_mode.h"
 #include "../../game/game_state_manager.h"
 #include "../../io/nbd_loader.h"
+#include <string.h>
 #include "../../graphics/texture_slot_table.h"
 #include "../../graphics/model_registry.h"
 #include "../../io/rdt_loader.h"
@@ -242,4 +243,55 @@ void placePlayersAtStart(uint8_t* section, uint32_t size) {
         *(uint32_t*)&player[0xbbc] |= 1;
         resetPlayerPose(player);                                   /* 0x63b170 */
     }
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_005a88f0
+ * @address 0x005a88f0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Room block 0x4747e0 init at session start: bytes 0 / 1 = 1, kind 2 = 4, word 0x1c = 0,
+ *              the eight bytes 0x7545 cleared, 0x894 = -1, 0x880..0x888 = 0, the four 0x2c70 mask
+ *              words cleared, for the 128 objects: override pointer 0x2c80 = 0, the 0x479d20 matrix
+ *              copied to 0x475300 and the 0x920 word = -1; the sixteen 0x60-byte entries at 0x4f40
+ *              cleared; 0x491178..0x491184, 0x49010a and 0x4912da cleared and the camera timer /
+ *              mode / byte 0x3b31f7 reset (func_00594bb0).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void initRoomBlock(void) {
+    uint8_t* block = g_pools.region4747e0;
+    int32_t i;
+    *(uint32_t*)(block + 0x1c) = 0;                                    /* 0x4747fc */
+    block[0] = 1;
+    block[1] = 1;
+    block[2] = 4;
+    for (i = 0; i < 8; i++) {
+        block[0x7545 + i] = 0;
+    }
+    *(int32_t*)(block + 0x894) = -1;
+    *(uint32_t*)(block + 0x888) = 0;
+    *(uint32_t*)(block + 0x884) = 0;
+    *(uint32_t*)(block + 0x880) = 0;
+    for (i = 0; i < 4; i++) {
+        *(uint32_t*)(block + 0x2c70 + i * 4) = 0;
+    }
+    for (i = 0; i < 0x80; i++) {
+        *(uint32_t*)(block + 0x2c80 + i * 4) = 0;
+        memcpy(block + 0xb20 + i * 0x40, block + 0x5540 + i * 0x40, 0x40);
+        *(int32_t*)(block + 0x920 + i * 4) = -1;
+    }
+    for (i = 0; i < 0x10; i++) {
+        memset(block + 0x4f40 + i * 0x60, 0, 0x60);
+    }
+    g_game.words491178[0] = 0;
+    g_game.words491178[1] = 0;
+    g_game.words491178[2] = 0;
+    g_game.words491178[3] = 0;
+    g_pools.sessionBlock[0x29a] = 0;                                   /* 0x49010a */
+    g_pools.cameraTable3b31d0.timer = 0;                               /* func_00594bb0 */
+    g_pools.cameraTable3b31d0.mode = 0;
+    g_pools.cameraTable3b31d0.pad27 = 0;                               /* 0x3b31f7 */
+    g_game.gm.b4912da = 0;
 }

@@ -38,6 +38,8 @@ typedef enum RenderStateMode {
  */
 void applyRenderState(uint8_t stateId, uint32_t value);
 uint32_t getRenderStateValue(uint8_t stateId);
+void applyRenderStatePointer(uint8_t stateId, const void* pointer);   // states whose PS2 value is an address (matrices 0x19 / 0x1a)
+const void* getRenderStatePointer(uint8_t stateId);
 
 /**
  * @brief Initialize the render state manager and set default OpenGL state

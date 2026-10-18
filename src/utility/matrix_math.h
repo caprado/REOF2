@@ -27,5 +27,6 @@ void  multiplyMatrixInPlace(float* m, const float* b);                          
 void  multiplyMatrix3InPlace(float* m, const float* b);                         // func_00191190  rows 0..2 xyz = row * b (3x3)
 void  invertScaledMatrix(float* out, const float* m);                           // func_001911e0
 void  copyTranslation(float* out, const float* m);                              // func_0018fe90
+void  addTranslation(float* m, const float* v);                                 // func_0018fe50  m[12..14] += v
 
 #endif

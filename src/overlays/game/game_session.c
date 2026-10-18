@@ -1,5 +1,6 @@
 #include "game_entry.h"
 #include "game_stubs.h"
+#include "game_room.h"
 #include "game_lighting.h"
 #include "../submain/submain_session.h"
 #include "../../game/game_data.h"
@@ -112,7 +113,7 @@ void initGameSubsystems(void) {
     game_func_00551760();
     game_func_005abb80();
     game_func_005973a0();
-    game_func_005a88f0();
+    initRoomBlock();                                               // 0x5a88f0
     game_func_006bbac0();
     game_func_00626500();
     game_func_00545690();

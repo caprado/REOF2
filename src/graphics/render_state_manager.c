@@ -179,3 +179,14 @@ bool isBlendingEnabled(void) {
 bool isTexturingEnabled(void) {
     return g_renderState.texturingEnabled;
 }
+
+static const void* s_renderStatePointers[256];   // pointer-valued states (the PS2 stores addresses in a1)
+
+void applyRenderStatePointer(uint8_t stateId, const void* pointer) {
+    s_renderStatePointers[stateId] = pointer;
+    s_renderStateValues[stateId] = (uint32_t)(pointer != NULL);
+}
+
+const void* getRenderStatePointer(uint8_t stateId) {
+    return s_renderStatePointers[stateId];
+}

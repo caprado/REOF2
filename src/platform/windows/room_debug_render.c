@@ -6,6 +6,7 @@
 #include "../../graphics/texture_slot_table.h"
 #include "../../graphics/model_registry.h"
 #include "../../graphics/skeleton.h"
+#include "../../graphics/mesh_render.h"
 #include "../../utility/matrix_math.h"
 #include <math.h>
 #include <stdio.h>
@@ -249,18 +250,66 @@ static void saveScreenshot(const char* path) {
     free(pixels);
 }
 
+/* REOF2_SCREENSHOT=<file.bmp> REOF2_SCREENSHOT_FRAME=<tick>: saves the frame buffer once, with or without the orbit view. */
+static void captureScreenshot(void) {
+    const char* shot = getenv("REOF2_SCREENSHOT");
+    if (shot != NULL && !s_shotDone) {
+        const char* frameText = getenv("REOF2_SCREENSHOT_FRAME");
+        int32_t frame = frameText ? atoi(frameText) : 0;
+        if ((int32_t)g_game.counter1 >= frame) {
+            glFinish();
+            saveScreenshot(shot);
+            s_shotDone = 1;
+        }
+    }
+}
+
+/* REOF2_PACKET_DUMP=1: prints the first room packets (descriptor, first vertices and index words) once. */
+static void dumpPacketsOnce(void) {
+    static int32_t done = 0;
+    const uint8_t* entry = &g_pools.region4747e0[0x60];
+    const uint8_t* list;
+    int32_t i, k;
+    if (done || getenv("REOF2_PACKET_DUMP") == NULL || g_game.gm.mode < 2) {
+        return;
+    }
+    list = objectHeapPointer(*(const uint32_t*)&entry[0x808]);
+    if (list == NULL) {
+        return;
+    }
+    done = 1;
+    for (i = 0; i < 12 && i < *(const uint16_t*)&entry[0x812]; i++) {
+        int32_t handle = *(const int32_t*)(list + i * 0x98);
+        const MeshPacket* p;
+        uint32_t stride;
+        if (handle <= 0 || handle > MESH_PACKET_COUNT) continue;
+        p = &g_meshPackets[handle - 1];
+        stride = meshPacketStride(p);
+        printf("[PacketDump] part %d handle %d descFlags %x vifMode %x strips %u verts %u vbytes %u ibytes %u stride %u textures %u\n", i, handle, p->descFlags, p->vifMode, p->stripCount, p->vertexCount, p->vertexBytes, p->indexBytes, stride, p->textureCount);
+        for (k = 0; k < 4 && k < (int32_t)p->vertexCount; k++) {
+            const uint8_t* v = p->vertices + k * stride;
+            printf("  v%d pos %.1f %.1f %.1f nrm %.3f %.3f %.3f col %08x uv %.3f %.3f\n", k, *(const float*)v, *(const float*)(v + 4), *(const float*)(v + 8), *(const float*)(v + 12), *(const float*)(v + 16), *(const float*)(v + 20), *(const uint32_t*)(v + 0x18), stride > 0x1c ? *(const float*)(v + 0x1c) : 0.0f, stride > 0x1c ? *(const float*)(v + 0x20) : 0.0f);
+        }
+        printf("  rec88: %02x %02x %02x %02x %02x %02x %02x %02x  word920 %08x\n", list[i * 0x98 + 0x88], list[i * 0x98 + 0x89], list[i * 0x98 + 0x8a], list[i * 0x98 + 0x8b], list[i * 0x98 + 0x8c], list[i * 0x98 + 0x8d], list[i * 0x98 + 0x8e], list[i * 0x98 + 0x8f], *(const uint32_t*)&g_pools.region4747e0[0x920 + i * 4]);
+        printf("  idx:");
+        for (k = 0; k < 16 && k < (int32_t)(p->indexBytes / 2); k++) printf(" %04x", p->indices[k]);
+        printf("\n");
+    }
+}
+
 void renderRoomDebugView(void) {
     Bounds b;
     float center[3], extent, dist;
     float angle;
     GLint vp[4];
     float aspect;
-    const char* shot;
 
     if (s_enabled < 0) {
         s_enabled = (getenv("REOF2_ROOM_VIEW") != NULL) ? 1 : 0;
     }
+    dumpPacketsOnce();
     if (!s_enabled || g_game.gm.mode < 1) {
+        captureScreenshot();
         return;
     }
     memset(&b, 0, sizeof(b));
@@ -318,14 +367,5 @@ void renderRoomDebugView(void) {
     glMatrixMode(GL_MODELVIEW);
     glPopMatrix();
 
-    shot = getenv("REOF2_SCREENSHOT");
-    if (shot != NULL && !s_shotDone) {
-        const char* frameText = getenv("REOF2_SCREENSHOT_FRAME");
-        int32_t frame = frameText ? atoi(frameText) : 0;
-        if ((int32_t)g_game.counter1 >= frame) {
-            glFinish();
-            saveScreenshot(shot);
-            s_shotDone = 1;
-        }
-    }
+    captureScreenshot();
 }

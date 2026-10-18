@@ -4,6 +4,7 @@
 #include "../../utility/matrix_math.h"
 #include "../../graphics/render_state_manager.h"
 #include "../submain/submain_camera.h"
+#include "game_stubs.h"
 #include <string.h>
 
 /**
@@ -295,4 +296,30 @@ void initRenderEnvironment(void) {
     light->bytes34e8[2] = 0;
     light->bytes34e8[1] = 0;
     light->bytes34e8[0] = 0;
+}
+
+/**
+ * @category graphics/render
+ * @status complete
+ * @original func_0068cd80
+ * @address 0x0068cd80
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Switches the render environment mode 0x3134cc: when it changes, mode 0 runs
+ *              func_0068ce10, 1 func_0068d1b0, 2 func_0068d350 (the GS light / fog register
+ *              setups, stubs), then the mode is remembered.
+ * @windows_compatibility medium
+ * @author caprado
+ */
+void selectRenderEnvironment(int32_t mode) {
+    if (g_game.light.b34cc == mode) {
+        return;
+    }
+    if (mode == 0) {
+        game_func_0068ce10();
+    } else if (mode == 1) {
+        game_func_0068d1b0();
+    } else if (mode == 2) {
+        game_func_0068d350();
+    }
+    g_game.light.b34cc = (uint8_t)mode;
 }
