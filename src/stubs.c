@@ -147,3 +147,4 @@ void     func_00196dd0(int32_t id) { (void)id; }                                
 void     func_001b2470(void) { }                                                  // session draw callback tail
 void     func_001bbda0(void) { }                                                  // HUD draw unless 0x3137b5
 void     func_001b3120(uint8_t* record) { (void)record; }                         // debug feature 0x38 object draw
+void     func_001af800(int32_t player) { (void)player; }                          // player state notification by network mode (0x7d3980 in single play)

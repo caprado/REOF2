@@ -26,6 +26,8 @@ void    setBarOverlayTimer(int32_t frames, int32_t fadeOut);   // func_001bb280
 void    returnToNetwork(void);                           // func_001b7a10
 void    returnToDemo(void);                              // func_001b7910
 int32_t isNetworkModeZero(void);                         // func_001afb10
+int32_t isSessionMode1or2(void);                         // func_001afb50  0x3137db is 1 or 2
+int32_t isLocallyControlled(const uint8_t* player);      // func_001afb80
 void    syncGraphicsHardware(void);                      // func_0018db10 (GS/VIF sync: no-op on Windows)
 void    clearDmaBuffers(void);                           // func_0019f420 (DMA packet clear: no-op on Windows)
 void    initTable53fdb0(void);                           // func_001b0d20

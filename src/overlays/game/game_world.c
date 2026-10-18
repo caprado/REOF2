@@ -2,6 +2,7 @@
 #include "game_camera.h"
 #include "game_entry.h"                  // getGameFlag4912c8
 #include "game_stubs.h"
+#include "game_player_update.h"
 #include "game_event.h"
 #include "../../game/game_pools.h"
 #include <stddef.h>
@@ -77,7 +78,7 @@ void updateWorld(void) {
         return;
     }
     game_func_006b3800();
-    game_func_0063eaf0();
+    updatePlayers();                                               // 0x63eaf0
     game_func_006621d0();
     game_func_006973f0();
     game_func_006cbe40();

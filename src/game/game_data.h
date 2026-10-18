@@ -492,6 +492,9 @@ typedef struct GameData {
     uint8_t* listHead24afac;         // Original: gp-0x6144 (0x0024afac) - object record list (+0x1c next; func_00349bf0 / func_00344cb0)
     uint8_t* listHead361914;         // Original: 0x00361914 (submain.bin) - 16 drawable records of 0x11a0 bytes drawn while leaving a room
     int32_t  words491178[4];         // Original: 0x00491178..0x00491184 - cleared by the room block init (func_005a88f0)
+    int16_t  half24b164;             // Original: gp-0x5f8c (0x0024b164) - cleared per player by the world tick (func_0063eaf0)
+    uint8_t  byte24b16c;             // Original: gp-0x5f84 (0x0024b16c) - state byte 8 before the control phase (func_00640410)
+    uint8_t  byte24b168;             // Original: gp-0x5f88 (0x0024b168) - sub-state byte 9 before the control phase
     uint8_t  byte24b1b8, byte24b1bc;   // Original: gp-0x5f38, gp-0x5f34 - idem (byte stores)
     int32_t  word24b0e4;             // Original: gp-0x600c (0x0024b0e4) - cleared by game mode 0 in network play
     int32_t  playerCount;            // Original: gp-0x6124 (0x0024afcc) - players in the session

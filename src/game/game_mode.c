@@ -754,3 +754,36 @@ int32_t mapDifficulty(int32_t difficulty) {
     }
     return 0;
 }
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001afb50
+ * @address 0x001afb50
+ * @description 1 when the session mode byte 0x3137db is 1 or 2, else 0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t isSessionMode1or2(void) {
+    return (g_game.state37db == 1 || g_game.state37db == 2) ? 1 : 0;
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_001afb80
+ * @address 0x001afb80
+ * @description 0 for a record whose kind byte 2 is not 0. Single play: 1 for player index 0, else the
+ *              index itself; network: 1 when the index is the local player 0x4912bd, else 0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t isLocallyControlled(const uint8_t* player) {
+    if (player[2] != 0) {
+        return 0;
+    }
+    if (isNetworkModeZero() == 1) {
+        return (player[3] != 0) ? player[3] : 1;
+    }
+    return (player[3] == g_game.gm.localPlayer) ? 1 : 0;
+}

@@ -15,3 +15,5 @@ void single_func_007d3db0(void) {}             // network-mode update
 void single_func_007d4860(void) {}             // network-mode draw
 void single_func_007d62d0(void) {}             // sgl data loaded (func_001db050)
 void single_func_007d5d30(int32_t a0) { (void)a0; }   // per-player event channel run (0x6d6ee0)
+void single_func_007e9620(void) {}                       // world tick player pre-step (single play)
+void single_func_007e99d0(uint8_t* player) { (void)player; }   // per-player single-play step (+0xbb4 set)

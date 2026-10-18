@@ -3,6 +3,7 @@
 #include "game_player.h"
 #include "game_entry.h"
 #include "game_stubs.h"
+#include "game_player_update.h"
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
 #include "../../game/game_mode.h"
@@ -161,7 +162,7 @@ void loadRoomDataStage(void) {
     game_func_005656f0();
     game_func_00688ae0();
     game_func_006621d0();
-    game_func_0063eaf0();
+    updatePlayers();                                               // 0x63eaf0
     submain_func_00349a70();
     submain_func_00349b60();
     submain_func_00349bf0();

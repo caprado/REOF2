@@ -117,7 +117,6 @@ void game_func_006402b0(void);
 void game_func_005656f0(void);                 // room items
 void game_func_00688ae0(void);
 void game_func_006621d0(void);
-void game_func_0063eaf0(void);
 void game_func_0063f040(void);
 void game_func_00662530(void);
 void game_func_005467f0(void);
@@ -153,5 +152,55 @@ void game_func_00626b80(int32_t a0);
 void game_func_0068ce10(void);                               // render environment mode 0 (GS registers)
 void game_func_0068d1b0(void);                               // mode 1
 void game_func_0068d350(void);                               // mode 2
+
+/* player update callees (src/overlays/game/game_player_update.c); silent per-frame stubs */
+void game_func_005f6330(uint8_t* player);
+int32_t game_func_00638990(uint8_t* player);
+void game_func_006319e0(uint8_t* player);
+void game_func_006318e0(uint8_t* player);
+void game_func_00631b00(uint8_t* player);
+void game_func_0063e970(uint8_t* player);
+int32_t game_func_0068b150(uint8_t* out, float* position);   // floor object under a position
+void game_func_0065f360(uint8_t* player, int32_t a1, int32_t a2);
+void game_func_00639340(uint8_t* player);
+void game_func_0065d140(uint8_t* player, int32_t set);        // animation set
+void game_func_0063a380(uint8_t* player);
+void game_func_0063a290(uint8_t* player);
+void game_func_0063aab0(uint8_t* player);
+void game_func_0063ab00(uint8_t* player);
+void game_func_005c8a00(uint8_t* player);
+void game_func_00633c30(uint8_t* player);
+void game_func_00634350(uint8_t* player);
+void game_func_00634720(uint8_t* player);
+void game_func_0063b1f0(uint8_t* player);
+void game_func_0063c750(uint8_t* player);
+void game_func_0063c7b0(uint8_t* player);
+void game_func_0061ff40(uint8_t* player);
+void game_func_00636040(uint8_t* player);
+int32_t game_func_006244f0(uint8_t* player);
+void game_func_00623e60(uint8_t* player);
+void game_func_0063b140(uint8_t* player);
+int32_t game_func_00638f60(uint8_t* player, int32_t state, int32_t subState);
+void game_func_00638ee0(uint8_t* player);
+void game_func_005a6860(uint8_t* player, float scale);
+void game_func_005a6cd0(uint8_t* player, int32_t a1);
+void game_func_005ca1f0(uint8_t* player, int32_t a1);
+void game_func_005f62b0(uint8_t* player);
+void game_func_006200b0(uint8_t* player);                    // state handlers (0x71fb40 / 0x71fb80 / 0x71fbc0)
+void game_func_00554c20(uint8_t* player);
+void game_func_00567840(uint8_t* player);
+void game_func_00567d90(uint8_t* player);
+void game_func_0064d5c0(uint8_t* player);
+void game_func_0059cc00(uint8_t* player);
+void game_func_0059d250(uint8_t* player);
+void game_func_006173e0(uint8_t* player);
+void game_func_00652900(uint8_t* player);
+void game_func_00652ca0(uint8_t* player);
+void game_func_006408a0(uint8_t* player);
+void game_func_00640a30(uint8_t* player);
+void game_func_00641080(uint8_t* player);
+void game_func_006413b0(uint8_t* player);
+void game_func_00641790(uint8_t* player);
+void game_func_00641a80(uint8_t* player);
 
 #endif
