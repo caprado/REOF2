@@ -7,6 +7,7 @@
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
 #include "../../game/game_mode.h"
+#include "../../game/player_pad.h"
 #include "../../game/game_state_manager.h"       // setFrameEntryDestructor, resetGameStateManager
 #include "../../game/resource_queue.h"           // getNetworkMode
 #include "../../game/boot_init.h"                // setBackgroundColorIndex, loadTextFont
@@ -22,7 +23,6 @@ extern void    func_001aeb00(void);               // end of a single game: same,
 extern int32_t func_001d6fa0(void* buffer);       // scene data load into a buffer, returns its size
 extern void    func_001d6fe0(void* buffer);       // releases the scene data after it
 extern void    func_001c6940(void);               // room entry hook after the first room load
-extern void    func_001b08b0(uint8_t* player);    // per-player pad word remap
 extern void    func_001a7520(void);               // sound: stop the current effect (through func_001ac990)
 
 /**
@@ -443,7 +443,7 @@ void gameModePlay(void) {
     }
     if (gm->pauseFlag != 0) {                                      // 0x5cef38
         for (i = 0; i < 8; i++) {
-            func_001b08b0(g_pools.players[i]);
+            remapPlayerPad(g_pools.players[i]);                    /* 0x1b08b0 */
         }
         game_func_006bde70(4, gm->localPlayer);
         game_func_006bbdc0();

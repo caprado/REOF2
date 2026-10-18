@@ -203,11 +203,8 @@ void game_func_0063c750(uint8_t* player) { (void)player; }
 void game_func_0063c7b0(uint8_t* player) { (void)player; }
 void game_func_0061ff40(uint8_t* player) { (void)player; }
 void game_func_00636040(uint8_t* player) { (void)player; }
-void game_func_00623e60(uint8_t* player) { (void)player; }
-void game_func_0063b140(uint8_t* player) { (void)player; }
 void game_func_00638ee0(uint8_t* player) { (void)player; }
 void game_func_005f62b0(uint8_t* player) { (void)player; }
-void game_func_006200b0(uint8_t* player) { (void)player; }
 void game_func_00554c20(uint8_t* player) { (void)player; }
 void game_func_00567840(uint8_t* player) { (void)player; }
 void game_func_00567d90(uint8_t* player) { (void)player; }
@@ -232,3 +229,19 @@ int32_t game_func_00638f60(uint8_t* player, int32_t state, int32_t subState) { (
 void game_func_005a6860(uint8_t* player, float scale) { (void)player; (void)scale; }
 void game_func_005a6cd0(uint8_t* player, int32_t a1) { (void)player; (void)a1; }
 void game_func_005ca1f0(uint8_t* player, int32_t a1) { (void)player; (void)a1; }
+
+/* state 1 callees (game_player_idle.c); silent */
+void game_func_00631ce0(uint8_t* player) { (void)player; }
+void game_func_006204e0(uint8_t* player) { (void)player; }
+void game_func_006206d0(uint8_t* player) { (void)player; }
+void game_func_006208c0(uint8_t* player) { (void)player; }
+void game_func_00620ad0(uint8_t* player) { (void)player; }
+void game_func_00620c80(uint8_t* player) { (void)player; }
+void game_func_00620e30(uint8_t* player) { (void)player; }
+void game_func_00620f70(uint8_t* player) { (void)player; }
+void game_func_006215a0(uint8_t* player) { (void)player; }
+int32_t game_func_00623720(uint8_t* player) { (void)player; return 0; }
+int32_t game_func_00623e60(uint8_t* player) { (void)player; return 0; }
+uint32_t game_func_00632760(uint8_t* player) { (void)player; return 0; }
+int32_t game_func_00557010(uint8_t* player, uint8_t item) { (void)player; (void)item; return 0; }
+int32_t game_func_00624020(uint8_t* player) { (void)player; return 0; }

@@ -14,5 +14,6 @@
  */
 void     inputScriptInit(void);
 uint16_t inputScriptTick(void);   // raw libpad mask to OR into this tick's buttons
+int32_t  inputScriptActive(void); // 1 when a script is loaded: the keyboard is ignored so the run is deterministic
 
 #endif

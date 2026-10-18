@@ -1,5 +1,7 @@
 #include "game_player_update.h"
 #include "game_stubs.h"
+#include "game_player_idle.h"
+#include "../../game/player_pad.h"
 #include "../submain/submain_entity.h"
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
@@ -7,7 +9,6 @@
 #include "../../system/debug_flags.h"         // isDebugFeatureEnabled
 #include <string.h>
 
-extern void func_001b08b0(uint8_t* player);                          // per-player pad word remap (stubs.c)
 extern void func_001af800(int32_t player);                           // player state notification (stubs.c)
 extern void single_func_007e9620(void);                              // single.bin (single_stubs.c)
 extern void single_func_007e99d0(uint8_t* player);
@@ -149,7 +150,7 @@ void applyPendingRespawn(uint8_t* player) {
     player[8] = 4;
     player[9] = 1;
     player[0xa] = 0;
-    game_func_0063b140(player);
+    savePlayerPose(player);
     player[0xb] = 0;
 }
 
@@ -239,7 +240,7 @@ void playerStateBegin(uint8_t* player) {
 /* game.bin 0x71fb40: state handlers of the control phase, by state byte 8. */
 static void runStateHandler1(uint8_t* player) {
     switch (player[8]) {
-        case 1: game_func_006200b0(player); break;
+        case 1: playerControlState1(player); break;
         case 2: game_func_00554c20(player); break;
         case 3: game_func_00567840(player); break;
         case 5: game_func_00567d90(player); break;
@@ -319,7 +320,7 @@ void updatePlayerMain(uint8_t* player) {
             }
             if (player[8] != g_game.byte24b16c || player[9] != g_game.byte24b168 || player[0xa] == 0xff) {
                 if (player[0xa] == 0xff) {
-                    game_func_0063b140(player);
+                    savePlayerPose(player);
                 }
                 if (player[8] == 5 || player[8] == 4 || player[8] == 3) {
                     game_func_0065d140(player, 5);
@@ -426,7 +427,7 @@ void updatePlayers(void) {
             }
         }
         game_func_005f6330(p);
-        func_001b08b0(p);
+        remapPlayerPad(p);                                             /* 0x1b08b0 */
         *(uint32_t*)(p + 0xbbc) &= 0xfa9dffffu;
         if (isSessionMode1or2() == 1 && p[3] != g_game.gm.localPlayer) {
             memset(p + 0xf88, 0, 0x30);

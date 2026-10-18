@@ -495,6 +495,7 @@ typedef struct GameData {
     int16_t  half24b164;             // Original: gp-0x5f8c (0x0024b164) - cleared per player by the world tick (func_0063eaf0)
     uint8_t  byte24b16c;             // Original: gp-0x5f84 (0x0024b16c) - state byte 8 before the control phase (func_00640410)
     uint8_t  byte24b168;             // Original: gp-0x5f88 (0x0024b168) - sub-state byte 9 before the control phase
+    uint8_t  byte767254;             // Original: 0x00767254 (game.bin) - input lock owner compared with 0x491303 (func_006bbc50)
     uint8_t  byte24b1b8, byte24b1bc;   // Original: gp-0x5f38, gp-0x5f34 - idem (byte stores)
     int32_t  word24b0e4;             // Original: gp-0x600c (0x0024b0e4) - cleared by game mode 0 in network play
     int32_t  playerCount;            // Original: gp-0x6124 (0x0024afcc) - players in the session

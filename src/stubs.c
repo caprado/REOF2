@@ -100,7 +100,6 @@ void func_001aec20(void) {}                                   // end of a networ
 void func_001aeb00(void) {}                                   // end of a single game
 void func_001d6fe0(void* buffer) { (void)buffer; }           // releases the scene data block
 void func_001c6940(void) {}                                   // room entry hook after the first room load
-void func_001b08b0(uint8_t* player) { (void)player; }        // per-player pad word remap
 void func_001a7520(void) {}                                   // sound: stop the current effect
 void func_001b8ff0(void) {}                                   // session hook after the subsystem inits
 void func_001ac090(void) {}                                   // room resource list reset

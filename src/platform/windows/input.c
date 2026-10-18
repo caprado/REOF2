@@ -25,7 +25,7 @@ void updateInput(void) {
     HWND foreground = GetForegroundWindow();
     HWND ourWindow = FindWindowA("REOF2Window", NULL);
 
-    if (foreground == ourWindow) {
+    if (foreground == ourWindow && !inputScriptActive()) {         // scripted runs take no keyboard input
         if (GetAsyncKeyState(VK_UP) & 0x8000)     raw |= PAD_RAW_UP;
         if (GetAsyncKeyState(VK_DOWN) & 0x8000)   raw |= PAD_RAW_DOWN;
         if (GetAsyncKeyState(VK_LEFT) & 0x8000)   raw |= PAD_RAW_LEFT;

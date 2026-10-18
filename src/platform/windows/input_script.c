@@ -77,3 +77,7 @@ uint16_t inputScriptTick(void) {
     }
     return raw;
 }
+
+int32_t inputScriptActive(void) {
+    return s_count > 0;
+}

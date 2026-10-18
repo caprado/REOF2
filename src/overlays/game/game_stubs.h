@@ -178,15 +178,12 @@ void game_func_0063c7b0(uint8_t* player);
 void game_func_0061ff40(uint8_t* player);
 void game_func_00636040(uint8_t* player);
 int32_t game_func_006244f0(uint8_t* player);
-void game_func_00623e60(uint8_t* player);
-void game_func_0063b140(uint8_t* player);
 int32_t game_func_00638f60(uint8_t* player, int32_t state, int32_t subState);
 void game_func_00638ee0(uint8_t* player);
 void game_func_005a6860(uint8_t* player, float scale);
 void game_func_005a6cd0(uint8_t* player, int32_t a1);
 void game_func_005ca1f0(uint8_t* player, int32_t a1);
 void game_func_005f62b0(uint8_t* player);
-void game_func_006200b0(uint8_t* player);                    // state handlers (0x71fb40 / 0x71fb80 / 0x71fbc0)
 void game_func_00554c20(uint8_t* player);
 void game_func_00567840(uint8_t* player);
 void game_func_00567d90(uint8_t* player);
@@ -202,5 +199,21 @@ void game_func_00641080(uint8_t* player);
 void game_func_006413b0(uint8_t* player);
 void game_func_00641790(uint8_t* player);
 void game_func_00641a80(uint8_t* player);
+
+/* state 1 callees (src/overlays/game/game_player_idle.c) */
+void game_func_00631ce0(uint8_t* player);                    // weapon flag 8 animation reset
+void game_func_006204e0(uint8_t* player);                    // state 1 sub-states 1..2
+void game_func_006206d0(uint8_t* player);                    // 3
+void game_func_006208c0(uint8_t* player);                    // 4..5
+void game_func_00620ad0(uint8_t* player);                    // 6
+void game_func_00620c80(uint8_t* player);                    // 7..8
+void game_func_00620e30(uint8_t* player);                    // 9
+void game_func_00620f70(uint8_t* player);                    // 10..11
+void game_func_006215a0(uint8_t* player);                    // 15
+int32_t game_func_00623720(uint8_t* player);                 // idle action check
+int32_t game_func_00623e60(uint8_t* player);                 // idle action check
+uint32_t game_func_00632760(uint8_t* player);                // aim target for +0x24
+int32_t game_func_00557010(uint8_t* player, uint8_t item);   // item usable here
+int32_t game_func_00624020(uint8_t* player);                 // interaction check
 
 #endif
