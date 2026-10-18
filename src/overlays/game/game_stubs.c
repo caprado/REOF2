@@ -95,7 +95,6 @@ void game_func_00626500(void) {}
 void game_func_00545690(void) {}
 void game_func_0058ddb0(void) {}
 void game_func_00545ad0(void) {}
-void game_func_0068c820(void) {}
 void game_func_00610030(void) {}
 void game_func_00545b50(void) {}
 void game_func_00688d70(void) {}

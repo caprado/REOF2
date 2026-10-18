@@ -1,5 +1,6 @@
 #include "game_entry.h"
 #include "game_stubs.h"
+#include "game_lighting.h"
 #include "../submain/submain_session.h"
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
@@ -117,7 +118,7 @@ void initGameSubsystems(void) {
     game_func_00545690();
     game_func_0058ddb0();
     game_func_00545ad0();
-    game_func_0068c820();
+    initRenderEnvironment();                                       // 0x68c820
     game_func_00610030();
     game_func_00545b50();
     game_func_00688d70();

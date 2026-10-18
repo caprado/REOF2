@@ -60,13 +60,25 @@ typedef struct CameraGlobals {
     int32_t  angleX, angleY, roll;      // 0x313594, 0x313598, 0x31359c (1/65536 turns)
 } CameraGlobals;
 
-/* Light globals 0x3132ec..0x3134de written by the camera light-set switch (game.bin func_0068d9d0). */
+/* Light source record (0x68 bytes): six of them at 0x3131b0 (game.bin func_0068c820 defaults, source 3
+ * overwritten by the camera light sets through func_0068d9d0). */
+typedef struct LightSource {
+    int32_t  w0;                        // +0
+    float    colour[4];                 // +0x04 (set bytes +0x24 for source 3)
+    float    f14[4];                    // +0x14 (set bytes +0x44)
+    float    f24[4];                    // +0x24 (set bytes +0x34)
+    float    direction[3];              // +0x34 (0, 0, -1)
+    float    f40[3];                    // +0x40
+    float    f4c, f50, f54;             // +0x4c, +0x50 (range), +0x54
+    int32_t  w58[4];                    // +0x58..+0x64
+} LightSource;
+
+/* Light globals 0x3131b0..0x3134eb (game.bin func_0068c820 init, func_0068d570 reset, func_0068d9d0 set switch). */
 typedef struct LightState {
-    uint8_t  block32ec[0x10];           // 0x3132ec
-    uint8_t  block32fc[0x10];           // 0x3132fc
-    uint8_t  block330c[0x10];           // 0x31330c
-    float    f3420, f3424;              // 0x313420, 0x313424
-    uint8_t  rgb3428[3];                // 0x313428..0x31342a
+    LightSource sources[6];             // 0x3131b0..0x31341f
+    float    f3420, f3424;              // 0x313420, 0x313424 (fog range 100 / 4300)
+    uint8_t  rgba3428[4];               // 0x313428..0x31342b (fog colour)
+    uint16_t h3490[6];                  // 0x313490..0x31349b
     uint8_t  rgba349c[4];               // 0x31349c..0x31349f
     uint8_t  bytes34a0[8];              // 0x3134a0
     uint8_t  rgba34a8[4];               // 0x3134a8..0x3134ab
@@ -74,12 +86,14 @@ typedef struct LightState {
     uint8_t  bytes34b4[0xc];            // 0x3134b4
     uint8_t  bytes34c0[0xc];            // 0x3134c0
     int32_t  w345c, w3460;              // 0x31345c, 0x313460
+    uint8_t  b34cc;                     // 0x3134cc
     uint8_t  index;                     // 0x3134cd current light set
     uint8_t  b34ce;                     // 0x3134ce
     uint8_t  b34cf;                     // 0x3134cf
     float    direction[3];              // 0x3134d0 (0, 0, -1) rotated by the set's angles
-    uint8_t  b34dc;                     // 0x3134dc
-    uint8_t  b34de;                     // 0x3134de
+    uint16_t h34dc;                     // 0x3134dc
+    uint16_t h34de;                     // 0x3134de
+    uint8_t  bytes34e0[4];              // 0x3134e0
     uint8_t  bytes34e4[4];              // 0x3134e4..0x3134e7 (0xff after the reset)
     uint8_t  bytes34e8[4];              // 0x3134e8..0x3134eb
 } LightState;
@@ -360,7 +374,7 @@ typedef struct GameData {
     void* resourceBuffer;            // Original: 0x0031383c - Resource buffer
     void* renderBuffer;              // Original: 0x00313810 - Render buffer
     CameraGlobals cam;               // Original: 0x003134f0..0x0031359c - camera globals (submain.bin 0x348800)
-    LightState light;                // Original: 0x003132ec..0x003134de - light globals (game.bin 0x68d9d0)
+    LightState light;                // Original: 0x003131b0..0x003134eb - light globals (game.bin 0x68c820 / 0x68d570 / 0x68d9d0)
     float projectionMatrix[16];      // Original: scratchpad slot 0x20 of func_0018f4c0 - perspective matrix (GS screen scaling replaced by the OpenGL viewport)
     void* workPointer;               // Original: 0x00313824 - Work pointer (aligned)
     void* finalBuffer;               // Original: 0x00313820 - Final buffer
@@ -470,7 +484,8 @@ typedef struct GameData {
     int16_t  word24ada4;             // Original: gp-0x634c (0x0024ada4) - cleared by the game.bin init
     int16_t  half24af40;             // Original: gp-0x61b0 (0x0024af40) - 0x80 disables the per-frame node callbacks (func_00550da0)
     uint8_t* listHead24af48;         // Original: gp-0x61a8 (0x0024af48) - head of the node list walked by func_00550da0 (+0x28 next)
-    int32_t  word24b1b0, word24b1b4, word24b1b8, word24b1bc;   // Original: gp-0x5f40..gp-0x5f34 (0x0024b1b0..) - cleared by the light-state reset (func_0068d570)
+    int32_t  word24b1b0, word24b1b4;   // Original: gp-0x5f40, gp-0x5f3c (0x0024b1b0, 0x0024b1b4) - cleared by the light-state reset (func_0068d570)
+    uint8_t  byte24b1b8, byte24b1bc;   // Original: gp-0x5f38, gp-0x5f34 - idem (byte stores)
     int32_t  word24b0e4;             // Original: gp-0x600c (0x0024b0e4) - cleared by game mode 0 in network play
     int32_t  playerCount;            // Original: gp-0x6124 (0x0024afcc) - players in the session
     int8_t   padCount;               // Original: gp-0x6350 (0x0024ada0) - pad ports to scan (assignPlayerPads)
