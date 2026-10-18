@@ -8,6 +8,54 @@
  * game.bin address them as fixed memory; on Windows each region is its own array, named by its PS2
  * address until the code that reads it is ported and gives it a type (chunks 4-6).
  */
+/* Fixed-camera record (game.bin 0x594610): 0x198 bytes on the PS2, offsets in the comments are the
+ * PS2 ones; the two pointer fields are 4 bytes there. */
+typedef struct CameraRecord {
+    uint8_t  active;                    // +0
+    uint8_t  type;                      // +1   camera block type 1..9
+    uint8_t  pad2;
+    uint8_t  byte3;                     // +3   section +0xf4
+    int32_t  word4, word8, wordC, word10;   // +4..+0x10  section +0xc..+0x18
+    float    float14, float18;          // +0x14, +0x18  section +0x1c, +0x20
+    float    pos1c[3];                  // +0x1c  float of section +0x9c..+0xa4
+    int32_t  points[8][3];              // +0x28  section +0x24 (corner points)
+    int32_t  edges[4][6];               // +0x88  section +0x84 (four point pairs)
+    float    length0;                   // +0xe8  |edges[0] pair|
+    float    length1;                   // +0xec  |edges[3] pair|
+    uint32_t flags;                     // +0xf0  section +8
+    float    frame[2][2][3];            // +0xf4  zone frame corners A and D (0x596530)
+    float    normals[2][2][3];          // +0x124 zone frame unit vectors
+    uint32_t mask154[4];                // +0x154 section +0xe4 (object visibility bits, 0x594f00)
+    uint8_t  byte164, byte165, byte166, byte167;   // +0x164..+0x167  section +0xf8, +0xfc, +0x100, +0x12c
+    float    float168[3];               // +0x168 section +0x104
+    float    float174[3];               // +0x174 section +0x110
+    float    float180;                  // +0x180 chain pass
+    struct CameraRecord* head184;       // +0x184 chain head
+    uint8_t  bytes188[8];               // +0x188 section +0x11c
+    int32_t  word190, word194;          // +0x190, +0x194  section +0x124, +0x128
+} CameraRecord;
+
+/* Fixed-camera table 0x3b31d0 (0x3330 bytes): header then 32 records at +0x30. */
+typedef struct CameraTable {
+    int8_t   flag;                      // 0x3b31d0 = 1 once a room's cameras are loaded
+    int8_t   count;                     // 0x3b31d1 camera blocks in the section
+    uint8_t  state;                     // 0x3b31d2
+    uint8_t  current;                   // 0x3b31d3 current camera index, 0xff = none
+    uint8_t  byte4;                     // 0x3b31d4
+    uint8_t  previous;                  // 0x3b31d5 previous camera index, 0xff = none
+    uint16_t timer;                     // 0x3b31d6
+    float    blend8, blendC, blend10, blend14;   // 0x3b31d8..0x3b31e4
+    CameraRecord* currentRecord;        // 0x3b31e8
+    uint8_t  bytes1c[8];                // 0x3b31ec
+    uint8_t  player;                    // 0x3b31f4 local player (0x4912bd)
+    uint8_t  mode;                      // 0x3b31f5
+    uint8_t  counter;                   // 0x3b31f6
+    uint8_t  pad27;
+    float    float28;                   // 0x3b31f8 = 80.0
+    uint32_t word2c;                    // 0x3b31fc
+    CameraRecord records[32];           // 0x3b3200
+} CameraTable;
+
 typedef struct GamePools {
     uint8_t  players[8][0x1100];        // 0x47bd30 per-player records (+3 index, +0xbb0, +0xbb4, +0xbc8 u16, +0xbd0, +0xf88..)
     uint8_t  region484530[0xa340];      // 0x484530
@@ -49,6 +97,10 @@ typedef struct GamePools {
     uint32_t masks76ac20[3][32];        // 0x76ac20 (game.bin, per-player event run: flags set)
     uint32_t mask76ada0[32];            // 0x76ada0 (game.bin, saved 0x48fff0 / 0x490030 flag words)
     uint8_t  singleData80aa80[0x4a000]; // 0x80aa80 (single.bin, r%03d.sgl; the largest is 0x49800 bytes)
+    CameraTable cameraTable3b31d0;      // 0x3b31d0 fixed cameras of the current room (game.bin 0x594610)
+    uint8_t  lightTable3b11b0[0x10][0x60];   // 0x3b11b0 light sets of the current room (RDT section 0xd, game.bin 0x68dbb0 / 0x68d9d0)
+    uint8_t  lightTable3b17b0[4][0x688];     // 0x3b17b0 room lights (RDT section 0xb, game.bin 0x68d6b0: u16 id, u16 count, 0x34-byte records)
+    uint8_t  lightWork758b60[0x1d00];        // 0x758b60 (game.bin) light work areas cleared by 0x68d570: +0 32 words, +0x80 0x80 bytes, +0x100 / +0xf00 0xe00 bytes
 } GamePools;
 
 extern GamePools g_pools;

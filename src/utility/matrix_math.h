@@ -1,0 +1,26 @@
+#ifndef MATRIX_MATH_H
+#define MATRIX_MATH_H
+
+#include <stdint.h>
+
+/*
+ * ELF VU0 macro-mode matrix helpers. A matrix is 16 floats in four rows of four (the PS2 quadwords);
+ * vectors multiply from the left (v' = v * M), which is the same memory layout OpenGL loads with
+ * glLoadMatrixf.
+ */
+void  computeSinCos(float* out, float angle);                                   // func_0018f3a0  out[0] = sin, out[1] = cos
+void  sinCosPair(float* sinOut, float* cosOut, float angle);                    // func_00191f60
+void  identityMatrix(float* m);                                                 // func_0018fba0
+void  identityMatrix3(float* m);                                                // func_0018fbd0  xyz of rows 0..2 only
+void  rotateMatrixXyz(float* m, float rx, float ry, float rz);                  // func_001907c0  m = m * Rx * Ry * Rz
+void  buildRotationMatrixXyz(float* m, float rx, float ry, float rz);           // func_00190080
+void  transformVector3(float* out, const float* v, const float* m);             // func_00191780  out = v * M (3x3)
+void  multiplyMatrices(float* out, const float* a, const float* b);             // func_00191030  out = a * b
+void  transposeMatrix3(float* m);                                               // func_00190f80
+void  invertRigidMatrix(float* m);                                              // func_00190fd0
+void  buildLookAtMatrix(float* out, const float* direction, const float* up);   // func_001915d0  rows 0..2, row 3 xyz untouched
+float angleToRadians(int32_t angle);                                            // func_00191d30  1/65536 turn units
+void  buildPerspectiveMatrix(float* m, float farPlane, float nearPlane, float fov, float aspect);   // func_0018f530
+float fractionalPart(float x);                                                  // func_00191fb0
+
+#endif

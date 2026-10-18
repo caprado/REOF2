@@ -38,6 +38,52 @@ struct MenuSequenceEntry;
  *              This enables proper Windows compilation and eliminates hardcoded
  *              memory addresses.
  */
+/* Camera globals 0x3134f0..0x31359c (submain.bin func_00348800 / func_003489a0 / func_00348ad0 and the
+ * game.bin fixed-camera code). 0x313530 is the block registered as render state 0x18 and 0x3134f0 the
+ * view matrix registered as render state 0x16. */
+typedef struct CameraGlobals {
+    float    viewMatrix[16];            // 0x3134f0 world -> view (rows of four, v' = v * M)
+    uint32_t w313530, w313534;          // 0x313530
+    int32_t  width;                     // 0x313538 0x280, or 0x200 when 0x3137af is set
+    int32_t  height;                    // 0x31353c 0x1c0
+    uint32_t w313540;                   // 0x313540
+    float    f313544;                   // 0x313544 1.0
+    float    eye[3];                    // 0x313548
+    float    target[3];                 // 0x313554
+    float    f313560[3];                // 0x313560
+    float    up[3];                     // 0x31356c (0, 1, 0)
+    float    f313578[3];                // 0x313578 (0, 1, 0)
+    float    distance584;               // 0x313584 500.0 (tracking camera reach)
+    float    farPlane;                  // 0x313588 50000.0
+    float    nearPlane;                 // 0x31358c 1.0
+    float    fov;                       // 0x313590 degrees, 27.0
+    int32_t  angleX, angleY, roll;      // 0x313594, 0x313598, 0x31359c (1/65536 turns)
+} CameraGlobals;
+
+/* Light globals 0x3132ec..0x3134de written by the camera light-set switch (game.bin func_0068d9d0). */
+typedef struct LightState {
+    uint8_t  block32ec[0x10];           // 0x3132ec
+    uint8_t  block32fc[0x10];           // 0x3132fc
+    uint8_t  block330c[0x10];           // 0x31330c
+    float    f3420, f3424;              // 0x313420, 0x313424
+    uint8_t  rgb3428[3];                // 0x313428..0x31342a
+    uint8_t  rgba349c[4];               // 0x31349c..0x31349f
+    uint8_t  bytes34a0[8];              // 0x3134a0
+    uint8_t  rgba34a8[4];               // 0x3134a8..0x3134ab
+    uint8_t  bytes34ac[8];              // 0x3134ac
+    uint8_t  bytes34b4[0xc];            // 0x3134b4
+    uint8_t  bytes34c0[0xc];            // 0x3134c0
+    int32_t  w345c, w3460;              // 0x31345c, 0x313460
+    uint8_t  index;                     // 0x3134cd current light set
+    uint8_t  b34ce;                     // 0x3134ce
+    uint8_t  b34cf;                     // 0x3134cf
+    float    direction[3];              // 0x3134d0 (0, 0, -1) rotated by the set's angles
+    uint8_t  b34dc;                     // 0x3134dc
+    uint8_t  b34de;                     // 0x3134de
+    uint8_t  bytes34e4[4];              // 0x3134e4..0x3134e7 (0xff after the reset)
+    uint8_t  bytes34e8[4];              // 0x3134e8..0x3134eb
+} LightState;
+
 /* Game mode block 0x4912a0 (0xd4 bytes, cleared by clearGameModeBlocks / func_001aece0). game.bin
  * runs its mode machine on it; the ELF, submain.bin and single.bin read parts of it. Unknown bytes
  * are named by address until the code that uses them is ported. */
@@ -313,6 +359,9 @@ typedef struct GameData {
     uint32_t resourceBufferSize;     // Original: 0x00313840 - Resource buffer size
     void* resourceBuffer;            // Original: 0x0031383c - Resource buffer
     void* renderBuffer;              // Original: 0x00313810 - Render buffer
+    CameraGlobals cam;               // Original: 0x003134f0..0x0031359c - camera globals (submain.bin 0x348800)
+    LightState light;                // Original: 0x003132ec..0x003134de - light globals (game.bin 0x68d9d0)
+    float projectionMatrix[16];      // Original: scratchpad slot 0x20 of func_0018f4c0 - perspective matrix (GS screen scaling replaced by the OpenGL viewport)
     void* workPointer;               // Original: 0x00313824 - Work pointer (aligned)
     void* finalBuffer;               // Original: 0x00313820 - Final buffer
     void* alignedBuffer;             // Original: 0x00313850 - 64-byte aligned buffer
@@ -419,6 +468,9 @@ typedef struct GameData {
     ObjectManager objMgr;            // Original: 0x002aa900 - object manager block (func_001b25c0)
     void*    objMgrEntries;          // Original: gp-0x622c (0x0024aec4) - object manager record list (func_001d51f0)
     int16_t  word24ada4;             // Original: gp-0x634c (0x0024ada4) - cleared by the game.bin init
+    int16_t  half24af40;             // Original: gp-0x61b0 (0x0024af40) - 0x80 disables the per-frame node callbacks (func_00550da0)
+    uint8_t* listHead24af48;         // Original: gp-0x61a8 (0x0024af48) - head of the node list walked by func_00550da0 (+0x28 next)
+    int32_t  word24b1b0, word24b1b4, word24b1b8, word24b1bc;   // Original: gp-0x5f40..gp-0x5f34 (0x0024b1b0..) - cleared by the light-state reset (func_0068d570)
     int32_t  word24b0e4;             // Original: gp-0x600c (0x0024b0e4) - cleared by game mode 0 in network play
     int32_t  playerCount;            // Original: gp-0x6124 (0x0024afcc) - players in the session
     int8_t   padCount;               // Original: gp-0x6350 (0x0024ada0) - pad ports to scan (assignPlayerPads)

@@ -11,3 +11,10 @@
  * 0x313808) and when 0x3137a0 is set (0x34ac40). Both flags are 0 during the title flow. */
 void submain_func_0034c320(void) {
 }
+
+/* World tick (game.bin func_005cf190): submain per-frame pre-step and post-step. */
+void submain_func_00344b80(void) {
+}
+
+void submain_func_0034e700(void) {
+}

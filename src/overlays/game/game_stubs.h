@@ -16,7 +16,32 @@ void game_func_005cfff0(void);                 // mode 12 results
 void game_func_005d3a00(void);                 // mode 13 save
 
 /* room loads and the world tick */
-void game_func_005cf190(void);                 // world tick (mode 2)
+/* world tick callees (func_005cf190 / game_world.c) */
+void game_func_006609f0(void);
+void game_func_005433f0(uint32_t id, int32_t a1);               // event timer expiry (id bit 15 clear)
+void game_func_00543620(uint32_t id, int32_t a1, int32_t a2);   // event timer expiry (id bit 15 set)
+void game_func_0063afa0(int32_t a0);                            // play-time limit reached
+void game_func_00692940(int32_t a0);                            // type-11 node callback (func_00550da0)
+void game_func_006cbe40(void);
+void game_func_005ac160(void);
+void game_func_005ae150(void);
+void game_func_005ae1d0(void);
+void game_func_005ae210(void);
+void game_func_0058dfa0(void);
+void game_func_005a8d00(void);
+void game_func_00564c20(void);
+void game_func_005519a0(void);
+void game_func_005458d0(void);
+void game_func_00626b00(void);
+void game_func_00545af0(void);
+void game_func_006933e0(void);
+void game_func_00689e90(void);
+void game_func_00610230(void);
+void game_func_005ac1e0(void);
+void game_func_006607e0(void);
+void game_func_00660d40(void);
+void game_func_005d43b0(void);
+uint8_t* game_func_00545910(int32_t a0, uint32_t callback);   // task lookup by callback address (0x5aa6c0 / 0x5aa550), NULL = none
 int32_t game_func_005cee50(void);              // pause gate
 void game_func_005ced20(void);                 // pause input when SELECT is not pressed
 void game_func_00660f70(void);                 // room exit (0x4912c8 path)
@@ -66,7 +91,6 @@ void game_func_0065fa00(void);
 /* single.bin / submain.bin callees of the session init that are not ported yet */
 void single_func_007d5cf0(void);
 void submain_func_003529a0(void);
-void submain_func_00348800(void);
 void submain_func_00352e50(void);
 void submain_func_0034e5a0(void);
 int32_t submain_func_0034a630(uint8_t* player, int32_t a1, int32_t costume);
@@ -107,10 +131,7 @@ void submain_func_00349b60(void);              // camera
 void submain_func_00349bf0(void);              // camera
 
 /* RDT section handlers (table 0x21fb40, rdt_loader.c): (section copy, size) */
-void game_func_00594610(uint8_t* section, uint32_t size);   // section 0: fixed cameras -> 0x3b31d0
-void game_func_0068d6b0(uint8_t* section, uint32_t size);   // section 0xb
 void game_func_00663cf0(uint8_t* section, uint32_t size);   // section 4
-void game_func_0068dbb0(uint8_t* section, uint32_t size);   // section 0xd
 void game_func_0066b9e0(uint8_t* section, uint32_t size);   // section 1
 void game_func_005975c0(uint8_t* section, uint32_t size);   // section 0xa
 void game_func_00688da0(uint8_t* section, uint32_t size);   // section 0xe

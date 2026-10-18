@@ -1,6 +1,8 @@
 #include "game_event.h"
 #include "game_event_tables.h"
 #include "game_items.h"
+#include "game_camera.h"
+#include "game_world.h"
 #include "game_stubs.h"
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
@@ -494,6 +496,50 @@ static int32_t eventOpSetPlayerByte10d0(const uint32_t* args) {
     return 0;
 }
 
+/**
+ * @category game/state
+ * @status complete
+ * @original func_0066c7f0
+ * @address 0x0066c7f0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Opcode 18: activates every record of the fixed-camera table 0x3b31d0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+static int32_t eventOpActivateCameras(const uint32_t* args) {
+    CameraTable* t = &g_pools.cameraTable3b31d0;
+    int32_t i;
+    (void)args;
+    for (i = 0; i < t->count; i++) {
+        t->records[i].active = 1;
+    }
+    return 0;
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_0066c9d0
+ * @address 0x0066c9d0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Opcode 23: counts the channel's wait counter and continues when the current fixed
+ *              camera 0x3b31d3 is <w0> (with <w1> = 1) or is not <w0> (with <w1> = 0); otherwise the
+ *              block is skipped (func_0066be60) and the interpreter moves on.
+ * @windows_compatibility high
+ * @author caprado
+ */
+static int32_t eventOpWaitCamera(const uint32_t* args) {
+    uint32_t camera = args[0];
+    uint32_t expect = args[1];
+    uint32_t current = g_pools.cameraTable3b31d0.current;
+    g_game.ev.counter[g_game.ev.channel]++;                            /* 0x491218 */
+    if ((current == camera && expect == 1) || (current != camera && expect == 0)) {
+        return 0;
+    }
+    game_func_0066be60();
+    return 2;
+}
+
 /* The handler tables 0x725540 (all modes) and 0x74cce0 (single play) as a switch. 0x66c200 is the
  * empty handler (func_0066c200, returns 0). */
 static int32_t runEventOpcode(uint32_t op, const uint32_t* args, int32_t singlePlay) {
@@ -507,6 +553,8 @@ static int32_t runEventOpcode(uint32_t op, const uint32_t* args, int32_t singleP
         case 0x66c210: return eventOpSetLoopPoint(args);
         case 0x66c520: return eventOpLoop(args);
         case 0x66c710: return eventOpEndScript(args);
+        case 0x66c7f0: return eventOpActivateCameras(args);
+        case 0x66c9d0: return eventOpWaitCamera(args);
         case 0x66cb90: return eventOpRetireItem(args);
         case 0x66ce20: return eventOpGivePlayerItem(args);
         case 0x66cf40: return eventOpGiveCharacterItem(args);
@@ -525,6 +573,66 @@ static int32_t runEventOpcode(uint32_t op, const uint32_t* args, int32_t singleP
             reportUnportedOpcode(op, address);
             return 0;
     }
+}
+
+/* game.bin 0x7251a0: play-time limit in frames by the time-limit setting 0x308097. */
+static const int32_t s_timeLimitFrames[8] = { 540000, 324000, 108000, 54000, 27000, 18000, 9000, 0 };
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_0066bc20
+ * @address 0x0066bc20
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Counts the eight event timers 0x491248 down; when one reaches zero its id 0x491258
+ *              (bit 15 set: func_00543620(id, 1, 0), else func_005433f0(id, 1)) fires.
+ * @windows_compatibility high
+ * @author caprado
+ */
+static void tickEventTimers(void) {
+    EventVm* ev = &g_game.ev;
+    uint16_t* ids = (uint16_t*)ev->words491258;                        /* 0x491258, one halfword per timer */
+    int32_t i;
+    for (i = 0; i < 8; i++) {
+        if (ev->halves[i] <= 0) {
+            continue;
+        }
+        ev->halves[i]--;
+        if (ev->halves[i] != 0) {
+            continue;
+        }
+        if (ids[i] & 0x8000) {
+            game_func_00543620(ids[i] & 0x7fff, 1, 0);
+        } else {
+            game_func_005433f0(ids[i] & 0x7fff, 1);
+        }
+    }
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_0066bd40
+ * @address 0x0066bd40
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Per-frame event step of the world tick: while the in-play frame counter 0x4912b8 is
+ *              below the time limit (0x7251a0 by 0x308097) or 0x491347 is set, the event timers tick,
+ *              channel 0 runs, the object frame flags are cleared, channel 1 runs (the frame script
+ *              that activates the cameras) and the type-11 node callbacks fire; otherwise the
+ *              time-up handler func_0063afa0(1) runs.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void runFrameEvents(void) {
+    if (g_game.gm.frameCount < s_timeLimitFrames[g_game.selectBlock[0x27]] || g_game.gm.b491347 != 0) {
+        tickEventTimers();
+        runEventChannel(0);
+        clearObjectFrameFlags();
+        runEventChannel(1);
+        updateType11ListNodes();
+        return;
+    }
+    game_func_0063afa0(1);
 }
 
 /* ---- evb parsing ----------------------------------------------------------------------------- */

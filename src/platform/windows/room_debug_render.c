@@ -360,6 +360,13 @@ void renderRoomDebugView(void) {
     aspect = (vp[3] > 0) ? (float)vp[2] / (float)vp[3] : 4.0f / 3.0f;
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
+    if (g_pools.cameraTable3b31d0.current != 0xff && getenv("REOF2_ORBIT_VIEW") == NULL) {
+        /* the game's fixed camera: projection of func_0018f4c0 slot 0x20 and the view matrix 0x3134f0 */
+        glLoadMatrixf(g_game.projectionMatrix);
+        glMatrixMode(GL_MODELVIEW);
+        glPushMatrix();
+        glLoadMatrixf(g_game.cam.viewMatrix);
+    } else {
     glLoadIdentity();
     {
         float n = extent * 0.01f, fz = extent * 6.0f, t = n * 0.5f;
@@ -369,6 +376,7 @@ void renderRoomDebugView(void) {
     glPushMatrix();
     glLoadIdentity();
     lookAt(center[0] + cosf(angle) * dist, center[1] + extent * 0.6f, center[2] + sinf(angle) * dist, center[0], center[1], center[2]);
+    }
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LEQUAL);
     glClear(GL_DEPTH_BUFFER_BIT);

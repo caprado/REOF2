@@ -1,7 +1,9 @@
 #include "game_entry.h"
 #include "game_stubs.h"
+#include "game_world.h"
 #include "../submain/submain_session.h"
 #include "../submain/submain_select.h"
+#include "../submain/submain_camera.h"
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
 #include "../../game/game_mode.h"
@@ -236,7 +238,7 @@ void gameModeReload(void) {
     g_game.gm.loadingFlag = 1;                                     // 0x491304
     loadRoomGeometryStage();
     loadRoomDataStage();
-    submain_func_00348800();
+    resetCameraGlobals();                                          // 0x348800
     g_game.gm.loadingFlag = 0;
     startScreenFade(0x10, 0xff000000u);                            // 0x5ceb38 jal 0x1badc0
     setGameMode(2);
@@ -270,7 +272,7 @@ void gameModeFirstRoom(void) {
     sel[0x22] = 0;                                                 // 0x308092 (delay slot)
     loadRoomDataStage();
     g_game.gm.loadingFlag = 0;                                     // delay slot
-    submain_func_00348800();
+    resetCameraGlobals();                                          // 0x348800
     submain_func_00352e50();
     startScreenFade(0x10, 0xff000000u);                            // 0x5cebcc jal 0x1badc0
     setGameMode(2);
@@ -450,7 +452,7 @@ void gameModePlay(void) {
         }
         return;
     }
-    game_func_005cf190();                                          // 0x5cefb8 world tick
+    updateWorld();                                                 // 0x5cefb8 world tick (func_005cf190)
     if (getGameFlag4912c8() != 0) {                                // 0x5cf11c
         setBackgroundColorIndex(0);
         game_func_00660f70();

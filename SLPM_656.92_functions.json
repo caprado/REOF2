@@ -46640,6 +46640,16 @@
    "data_refs": []
   },
   {
+   "name": "func_001915d0",
+   "start": "0x001915d0",
+   "end": "0x001915d4",
+   "size": 4,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
    "name": "func_001915d4",
    "start": "0x001915d4",
    "end": "0x001916a8",
@@ -46723,6 +46733,16 @@
    "call_refs": [
     "0x00191f60"
    ],
+   "data_refs": []
+  },
+  {
+   "name": "func_00191a70",
+   "start": "0x00191a70",
+   "end": "0x00191a74",
+   "size": 4,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
    "data_refs": []
   },
   {

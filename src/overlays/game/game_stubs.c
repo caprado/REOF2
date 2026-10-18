@@ -34,7 +34,32 @@ void game_func_005cfff0(void) { reportUnported("mode 12 results", 0x5cfff0); }
 void game_func_005d3a00(void) { reportUnported("mode 13 save", 0x5d3a00); }
 
 /* room loads and the world tick: the PS2 loads complete within the frame, so "done" is a no-op */
-void game_func_005cf190(void) { reportUnported("world tick", 0x5cf190); }
+/* world tick callees (game_world.c); silent: they run every in-play frame */
+void game_func_006609f0(void) { }
+void game_func_005433f0(uint32_t id, int32_t a1) { (void)id; (void)a1; reportUnported("event timer expiry", 0x5433f0); }
+void game_func_00543620(uint32_t id, int32_t a1, int32_t a2) { (void)id; (void)a1; (void)a2; reportUnported("event timer expiry (flagged)", 0x543620); }
+void game_func_0063afa0(int32_t a0) { (void)a0; reportUnported("time limit reached", 0x63afa0); }
+void game_func_00692940(int32_t a0) { (void)a0; reportUnported("type-11 node callback", 0x692940); }
+void game_func_006cbe40(void) { }
+void game_func_005ac160(void) { }
+void game_func_005ae150(void) { }
+void game_func_005ae1d0(void) { }
+void game_func_005ae210(void) { }
+void game_func_0058dfa0(void) { }
+void game_func_005a8d00(void) { }
+void game_func_00564c20(void) { }
+void game_func_005519a0(void) { }
+void game_func_005458d0(void) { }
+void game_func_00626b00(void) { }
+void game_func_00545af0(void) { }
+void game_func_006933e0(void) { }
+void game_func_00689e90(void) { }
+void game_func_00610230(void) { }
+void game_func_005ac1e0(void) { }
+void game_func_006607e0(void) { }
+void game_func_00660d40(void) { }
+void game_func_005d43b0(void) { }
+uint8_t* game_func_00545910(int32_t a0, uint32_t callback) { (void)a0; (void)callback; return NULL; }
 int32_t game_func_005cee50(void) { return 0; }        // pause allowed
 void game_func_005ced20(void) {}
 void game_func_00660f70(void) {}
@@ -84,7 +109,6 @@ void game_func_0065fa00(void) {}
 /* single.bin / submain.bin */
 void single_func_007d5cf0(void) {}
 void submain_func_003529a0(void) {}
-void submain_func_00348800(void) {}
 void submain_func_00352e50(void) {}
 void submain_func_0034e5a0(void) {}
 int32_t submain_func_0034a630(uint8_t* player, int32_t a1, int32_t costume) { (void)player; (void)a1; (void)costume; return 0; }
@@ -138,10 +162,7 @@ void submain_func_00349b60(void) { reportUnported("camera 0x349b60", 0x349b60); 
 void submain_func_00349bf0(void) { reportUnported("camera 0x349bf0", 0x349bf0); }
 
 /* RDT section handlers */
-void game_func_00594610(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT cameras (section 0)", 0x594610); }
-void game_func_0068d6b0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xb", 0x68d6b0); }
 void game_func_00663cf0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 4", 0x663cf0); }
-void game_func_0068dbb0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xd", 0x68dbb0); }
 void game_func_0066b9e0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 1", 0x66b9e0); }
 void game_func_005975c0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xa", 0x5975c0); }
 void game_func_00688da0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xe", 0x688da0); }

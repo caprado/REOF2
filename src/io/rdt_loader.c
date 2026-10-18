@@ -4,6 +4,8 @@
 #include "../game/game_data.h"
 #include "../audio/sound_bank.h"
 #include "../overlays/game/game_room.h"
+#include "../overlays/game/game_camera.h"
+#include "../overlays/game/game_lighting.h"
 #include "../overlays/game/game_stubs.h"
 #include <stdio.h>
 #include <string.h>
@@ -22,11 +24,11 @@ typedef struct RdtSectionRow {
 static const RdtSectionRow s_rdtSections[] = {
     { (RdtSectionHandler)parseRoomSoundBank3,      2,    0, 0 },   /* 0x1b9bf0 */
     { (RdtSectionHandler)parseRoomSoundBank2,      3,    0, 0 },   /* 0x1b9c00 */
-    { (RdtSectionHandler)game_func_00594610,       0,    0, 0 },   /* cameras */
-    { (RdtSectionHandler)game_func_0068d6b0,       0xb,  0, 0 },
+    { (RdtSectionHandler)loadRoomCameras,          0,    0, 0 },   /* 0x594610 */
+    { (RdtSectionHandler)loadRoomLights,           0xb,  0, 0 },   /* 0x68d6b0 */
     { (RdtSectionHandler)placePlayersAtStart,      7,    0, 0 },   /* 0x636b90 */
     { (RdtSectionHandler)game_func_00663cf0,       4,    0, 0 },
-    { (RdtSectionHandler)game_func_0068dbb0,       0xd,  0, 0 },
+    { (RdtSectionHandler)loadRoomLightSets,        0xd,  0, 0 },   /* 0x68dbb0 */
     { (RdtSectionHandler)game_func_0066b9e0,       1,    0, 0 },
     { (RdtSectionHandler)game_func_005975c0,       0xa,  0, 0 },
     { (RdtSectionHandler)game_func_00688da0,       0xe,  0, 0 },
