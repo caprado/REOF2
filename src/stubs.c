@@ -126,9 +126,6 @@ void     func_001db2e0(void) {}                                   // speaker / v
 void     func_001b17c0(uint8_t* entry) { (void)entry; }                          // object record release of an entry
 void     func_001b1700(uint8_t* entry) { (void)entry; }
 void     func_001b28a0(uint32_t listRef) { (void)listRef; }                      // object manager list release
-void     func_001b0e80(uint32_t ref) { (void)ref; }
-void     func_00192330(uint32_t ref) { (void)ref; }
-void     func_001d4c80(int32_t slot, uint8_t* entry, const uint8_t* motion) { (void)slot; (void)entry; (void)motion; }   // motion registration by slot range (0x1d9ac0 / 0x1d9b70 / ..)
 void     func_001b8f80(void) { }                                                  // ELF per-frame hook of the world tick (func_005cf190)
 void     func_001d4db0(uint32_t id, int32_t a1, uint8_t* entry, int32_t flags) { (void)id; (void)a1; (void)entry; (void)flags; }   // loose-file model load
 void     func_001b2a00(void) {}                                   // room object list A

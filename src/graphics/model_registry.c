@@ -6,16 +6,15 @@
 #include "../game/game_pools.h"
 #include "../game/game_mode.h"
 #include "../io/amo_format.h"
-#include "../platform/windows/room_debug_render.h"
+#include "motion_registry.h"
+#include "skeleton.h"
+#include "../game/object_records.h"
 #include <stdio.h>
 #include <string.h>
 
 extern void func_001b17c0(uint8_t* entry);                       // object record release of an entry
 extern void func_001b1700(uint8_t* entry);
 extern void func_001b28a0(uint32_t listRef);                     // object manager list release
-extern void func_001b0e80(uint32_t ref);
-extern void func_00192330(uint32_t ref);
-extern void func_001d4c80(int32_t slot, uint8_t* entry, const uint8_t* motion);   // motion registration by slot range
 extern void func_001d4db0(uint32_t id, int32_t a1, uint8_t* entry, int32_t flags);   // loose-file model load
 extern void func_001d7340(uint8_t* player, int32_t character);
 
@@ -688,8 +687,7 @@ int32_t registerModel(uint8_t* entry, int32_t kind, const uint8_t* amo, const ui
     if (motion == NULL) {
         return 1;
     }
-    rememberModelMotion(entry, motion);                          /* harness: node block copy until 0x1d4c80 is ported */
-    func_001d4c80(g_game.stateBufferIndex, entry, motion);         /* gp-0x7ae4 */
+    registerMotion(g_game.stateBufferIndex, entry, motion);        /* gp-0x7ae4 */
     return 3;
 }
 
@@ -754,8 +752,8 @@ void releaseModelEntry(uint8_t* entry) {
     func_001b17c0(entry);
     func_001b1700(entry);
     if (*(uint32_t*)&entry[0x80c] != 0) {
-        func_00192330(*(uint32_t*)&entry[0x80c]);
-        func_001b0e80(*(uint32_t*)&entry[0x80c]);
+        freeSkeletonCopy(*(uint32_t*)&entry[0x80c]);
+        unregisterSkeletonHandle(*(uint32_t*)&entry[0x80c]);
         *(uint32_t*)&entry[0x80c] = 0;
     }
     func_001b28a0(listRef);

@@ -5,6 +5,8 @@
 #include "../../graphics/mesh_packets.h"
 #include "../../graphics/texture_slot_table.h"
 #include "../../graphics/model_registry.h"
+#include "../../graphics/skeleton.h"
+#include "../../utility/matrix_math.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -13,100 +15,33 @@
 #include <GL/gl.h>
 
 
-/* AHI node block copies per model entry (header word 2 = block size; nodes are {id, parent, child,
- * sibling, scale[4], rotation[4], position[4], part index, ...} chunks of 0x10c bytes). */
-typedef struct MotionCopy {
-    const uint8_t* entry;
-    uint8_t* data;
-    uint32_t size;
-} MotionCopy;
-static MotionCopy s_motions[16];
-
-void rememberModelMotion(const uint8_t* entry, const uint8_t* motion) {
-    uint32_t size = ((const uint32_t*)motion)[2];
-    int32_t i, slot = -1;
-    for (i = 0; i < 16; i++) {
-        if (s_motions[i].entry == entry) { slot = i; break; }
-        if (slot < 0 && s_motions[i].entry == NULL) slot = i;
+/* World matrix of a mesh part after the game's motion registration (src/graphics/motion_registry.c):
+ * room entries read the 0x475300 table, room extras the 0x313818 buffer, player entries their node
+ * list (world matrices computed here from the nodes, as the per-frame player update would). */
+static const float* partWorldMatrix(const uint8_t* entry, int32_t part) {
+    if (entry >= g_pools.region4747e0 && entry < g_pools.region4747e0 + sizeof(g_pools.region4747e0)) {
+        return (const float*)&g_pools.region4747e0[0xb20 + part * 0x40];
     }
-    if (slot < 0 || size == 0 || size > 0x100000) {
-        return;
+    if (entry >= g_pools.region38ae40 && entry < g_pools.region38ae40 + sizeof(g_pools.region38ae40)) {
+        return g_game.entityBuffer ? (const float*)((const uint8_t*)g_game.entityBuffer + part * 0x40) : NULL;
     }
-    free(s_motions[slot].data);
-    s_motions[slot].data = (uint8_t*)malloc(size);
-    if (s_motions[slot].data == NULL) {
-        s_motions[slot].entry = NULL;
-        return;
-    }
-    memcpy(s_motions[slot].data, motion, size);
-    s_motions[slot].size = size;
-    s_motions[slot].entry = entry;
-    printf("[RoomView] motion block %u bytes for entry %p\n", size, (const void*)entry);
-}
-
-typedef struct NodeMatrices {
-    const MotionCopy* source;
-    float world[128][16];
-    int32_t partNode[128];      /* part index -> node index, -1 = none */
-    int32_t count;
-} NodeMatrices;
-
-static void matMul(float* out, const float* a, const float* b) {   /* column-major out = a * b */
-    float r[16];
-    int32_t i, j, k;
-    for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) {
-        float v = 0;
-        for (k = 0; k < 4; k++) v += a[k * 4 + j] * b[i * 4 + k];
-        r[i * 4 + j] = v;
-    }
-    memcpy(out, r, sizeof(r));
-}
-
-static void localMatrix(float* m, const float* scale, const float* rot, const float* pos) {
-    float cx = cosf(rot[0]), sx = sinf(rot[0]), cy = cosf(rot[1]), sy = sinf(rot[1]), cz = cosf(rot[2]), sz = sinf(rot[2]);
-    float rx[16] = { 1,0,0,0, 0,cx,sx,0, 0,-sx,cx,0, 0,0,0,1 };
-    float ry[16] = { cy,0,-sy,0, 0,1,0,0, sy,0,cy,0, 0,0,0,1 };
-    float rz[16] = { cz,sz,0,0, -sz,cz,0,0, 0,0,1,0, 0,0,0,1 };
-    float sc[16] = { scale[0],0,0,0, 0,scale[1],0,0, 0,0,scale[2],0, 0,0,0,1 };
-    float t[16] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, pos[0],pos[1],pos[2],1 };
-    float r[16];
-    matMul(r, ry, rx);          /* R = Ry * Rx * Rz (Euler order to be confirmed against the matrix library) */
-    matMul(r, r, rz);
-    matMul(r, r, sc);
-    matMul(m, t, r);
-}
-
-static void buildNodeMatrices(const MotionCopy* mc, NodeMatrices* nm) {
-    const uint8_t* p = mc->data + 12;                              /* the root chunk {0xc0000000, count, size} */
-    const uint8_t* end = mc->data + mc->size;
-    int32_t i;
-    memset(nm, 0, sizeof(*nm));
-    nm->source = mc;
-    for (i = 0; i < 128; i++) nm->partNode[i] = -1;
-    while (p + 12 <= end && nm->count < 128) {
-        uint32_t id = ((const uint32_t*)p)[0], size = ((const uint32_t*)p)[2];
-        if (size < 12) break;
-        if ((id & 0x40000000) && size >= 12 + 0x44) {
-            const int32_t* w = (const int32_t*)(p + 12);
-            const float* fl = (const float*)(p + 12 + 16);
-            int32_t parent = w[1], part = w[16];
-            float local[16];
-            int32_t n = nm->count++;
-            localMatrix(local, fl, fl + 4, fl + 8);
-            if (parent >= 0 && parent < n) {
-                matMul(nm->world[n], nm->world[parent], local);
-            } else {
-                memcpy(nm->world[n], local, sizeof(local));
-            }
-            if (part >= 0 && part < 128) nm->partNode[part] = n;
+    {
+        const uint32_t* list = (const uint32_t*)modelEntryArea(*(const uint32_t*)entry);
+        uint16_t count = *(const uint16_t*)(entry + 0x816);
+        float identity[16];
+        uint16_t i;
+        if (list == NULL || count == 0 || list[0] == 0) {
+            return NULL;
         }
-        p += size;
+        identityMatrix(identity);
+        computeWorldMatrices(skeletonNodeFromRef(list[0]), identity);
+        for (i = 0; i < count; i++) {
+            const SkeletonNode* node = skeletonNodeFromRef(list[i]);
+            if (node != NULL && node->part == part) {
+                return node->world;
+            }
+        }
     }
-}
-
-static const MotionCopy* motionOf(const uint8_t* entry) {
-    int32_t i;
-    for (i = 0; i < 16; i++) if (s_motions[i].entry == entry) return &s_motions[i];
     return NULL;
 }
 
@@ -235,21 +170,14 @@ static void boundsVisitor(const uint8_t* entry, const uint8_t* rec, const MeshPa
 }
 
 static void drawVisitor(const uint8_t* entry, const uint8_t* rec, const MeshPacket* p, const float* offset, int32_t part, void* ctx) {
-    const MotionCopy* mc = motionOf(entry);
-    NodeMatrices* nm = (NodeMatrices*)ctx;
-    int32_t node = -1;
-    if (mc != NULL && !(p->descFlags & 0x200000)) {
-        if (nm->source != mc) {
-            buildNodeMatrices(mc, nm);
-        }
-        node = (part < 128) ? nm->partNode[part] : -1;
-    }
+    const float* world = (p->descFlags & 0x200000) ? NULL : partWorldMatrix(entry, part);
+    (void)ctx;
     if (getenv("REOF2_ROOM_VIEW_LOG") != NULL && !s_shotDone) {
-        printf("[RoomView] entry %p part %d motion %p node %d pos (%.0f %.0f %.0f)\n", (const void*)entry, part, (const void*)mc, node, node >= 0 ? nm->world[node][12] : 0.0f, node >= 0 ? nm->world[node][13] : 0.0f, node >= 0 ? nm->world[node][14] : 0.0f);
+        printf("[RoomView] entry %p part %d pos (%.0f %.0f %.0f)\n", (const void*)entry, part, world ? world[12] : 0.0f, world ? world[13] : 0.0f, world ? world[14] : 0.0f);
     }
     glPushMatrix();
-    if (node >= 0) {
-        glMultMatrixf(nm->world[node]);
+    if (world != NULL) {
+        glMultMatrixf(world);
     }
     drawPacket(entry, rec, p, offset);
     glPopMatrix();
@@ -383,11 +311,7 @@ void renderRoomDebugView(void) {
     glDisable(GL_BLEND);
     glDisable(GL_CULL_FACE);
     glColor3ub(255, 255, 255);
-    {
-        static NodeMatrices s_nm;
-        s_nm.source = NULL;
-        visitScene(drawVisitor, &s_nm);
-    }
+    visitScene(drawVisitor, NULL);
     glDisable(GL_TEXTURE_2D);
     glMatrixMode(GL_PROJECTION);
     glPopMatrix();

@@ -7,6 +7,7 @@
 
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
+#include "../../graphics/model_registry.h"
 #include "../../io/memcard.h"
 #include "../../overlays/demo/demo_state.h"
 

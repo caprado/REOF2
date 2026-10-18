@@ -328,3 +328,97 @@ float fractionalPart(float x) {
     float integerPart;
     return modff(x, &integerPart);
 }
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_0018fc10
+ * @address 0x0018fc10
+ * @description m = the identity (0x285420) with sx, sy, sz on the diagonal.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void scaleMatrix(float* m, float sx, float sy, float sz) {
+    identityMatrix(m);
+    m[0] = sx;
+    m[5] = sy;
+    m[10] = sz;
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_001910b0
+ * @address 0x001910b0
+ * @description m = m * b for two 4x4 matrices in place.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void multiplyMatrixInPlace(float* m, const float* b) {
+    multiplyMatrices(m, m, b);
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00191190
+ * @address 0x00191190
+ * @description Rows 0..2 of m (xyz) multiplied by the 3x3 part of b; the w components and row 3 stay.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void multiplyMatrix3InPlace(float* m, const float* b) {
+    int32_t i;
+    for (i = 0; i < 3; i++) {
+        float* row = m + i * 4;
+        float x = row[0], y = row[1], z = row[2];
+        row[0] = (b[0] * x + b[4] * y) + b[8] * z;
+        row[1] = (b[1] * x + b[5] * y) + b[9] * z;
+        row[2] = (b[2] * x + b[6] * y) + b[10] * z;
+    }
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_001911e0
+ * @address 0x001911e0
+ * @description Inverse of a scaled rigid transform: q_i = 1 / |row i| (vrsqrt), out[i][j] =
+ *              m[j][i] * q_j^2 (the transposed rotation over the squared scales), translation =
+ *              -t rotated the same way; the w components come from the identity 0x285420.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void invertScaledMatrix(float* out, const float* m) {
+    float q0 = 1.0f / sqrtf((m[0] * m[0] + m[1] * m[1]) + m[2] * m[2]);
+    float q1 = 1.0f / sqrtf((m[4] * m[4] + m[5] * m[5]) + m[6] * m[6]);
+    float q2 = 1.0f / sqrtf((m[8] * m[8] + m[9] * m[9]) + m[10] * m[10]);
+    float n0[3] = { q0 * m[0], q0 * m[1], q0 * m[2] };
+    float n1[3] = { q1 * m[4], q1 * m[5], q1 * m[6] };
+    float n2[3] = { q2 * m[8], q2 * m[9], q2 * m[10] };
+    float tx = -m[12], ty = -m[13], tz = -m[14];
+    float r[16];
+    r[0] = n0[0] * q0; r[1] = n1[0] * q1; r[2] = n2[0] * q2; r[3] = 0.0f;
+    r[4] = n0[1] * q0; r[5] = n1[1] * q1; r[6] = n2[1] * q2; r[7] = 0.0f;
+    r[8] = n0[2] * q0; r[9] = n1[2] * q1; r[10] = n2[2] * q2; r[11] = 0.0f;
+    r[12] = ((n0[0] * tx + n0[1] * ty) + n0[2] * tz) * q0;
+    r[13] = ((n1[0] * tx + n1[1] * ty) + n1[2] * tz) * q1;
+    r[14] = ((n2[0] * tx + n2[1] * ty) + n2[2] * tz) * q2;
+    r[15] = 1.0f;
+    memcpy(out, r, sizeof(r));
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_0018fe90
+ * @address 0x0018fe90
+ * @description Copies the translation row (m[12..14]) into three floats.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void copyTranslation(float* out, const float* m) {
+    out[0] = m[12];
+    out[1] = m[13];
+    out[2] = m[14];
+}

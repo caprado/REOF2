@@ -8,6 +8,5 @@
  * (REOF2_SCREENSHOT=<path>, REOF2_SCREENSHOT_FRAME=<tick>). Not part of the game's own render path.
  */
 void renderRoomDebugView(void);
-void rememberModelMotion(const uint8_t* entry, const uint8_t* motion);   /* copy of a model's AHI node block */
 
 #endif

@@ -22,5 +22,10 @@ void  buildLookAtMatrix(float* out, const float* direction, const float* up);   
 float angleToRadians(int32_t angle);                                            // func_00191d30  1/65536 turn units
 void  buildPerspectiveMatrix(float* m, float farPlane, float nearPlane, float fov, float aspect);   // func_0018f530
 float fractionalPart(float x);                                                  // func_00191fb0
+void  scaleMatrix(float* m, float sx, float sy, float sz);                      // func_0018fc10  identity with the diagonal
+void  multiplyMatrixInPlace(float* m, const float* b);                          // func_001910b0  m = m * b
+void  multiplyMatrix3InPlace(float* m, const float* b);                         // func_00191190  rows 0..2 xyz = row * b (3x3)
+void  invertScaledMatrix(float* out, const float* m);                           // func_001911e0
+void  copyTranslation(float* out, const float* m);                              // func_0018fe90
 
 #endif
