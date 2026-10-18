@@ -439,6 +439,7 @@ typedef struct GameData {
     int32_t  itemCount24b0b8;        // Original: gp-0x6038 (0x0024b0b8) - items allocated in the pool
     int32_t  itemDefCount24b1c0;     // Original: gp-0x5f30 (0x0024b1c0) - item definitions loaded
     void*    animPlayerBuffer24affc; // Original: gp-0x60f4 (0x0024affc) - animation buffer base for the player blocks (0x1324 each)
+    int32_t  roomBufferIndex24afdc;  // Original: gp-0x6114 (0x0024afdc) - room texture / model double-buffer index (0/1)
 } GameData;
 
 /**

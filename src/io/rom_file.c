@@ -450,6 +450,20 @@ int32_t loadRoomFile(const char* name, void* buffer) {
 /**
  * @category io/filesystem
  * @status complete
+ * @original func_001a97d0
+ * @address 0x001a97d0
+ * @description Reads entry <index> of the current room archive into the buffer (ADXF_OpenAfs on the
+ *              context's partition, read to completion, pumping the network when slot 9 is active).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void readRoomEntryByIndex(int32_t index, void* buffer) {
+    (void)readContextEntry(s_roomCtx, (intptr_t)index, buffer, 1);
+}
+
+/**
+ * @category io/filesystem
+ * @status complete
  * @original func_001a9bd0
  * @address 0x001a9bd0
  * @description Reads the named romdata entry into the buffer; sector-rounded size or 0.

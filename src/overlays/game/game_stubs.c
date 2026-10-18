@@ -34,8 +34,6 @@ void game_func_005cfff0(void) { reportUnported("mode 12 results", 0x5cfff0); }
 void game_func_005d3a00(void) { reportUnported("mode 13 save", 0x5d3a00); }
 
 /* room loads and the world tick: the PS2 loads complete within the frame, so "done" is a no-op */
-void game_func_005bf1d0(void) { reportUnported("room geometry load", 0x5bf1d0); }
-void game_func_005bf280(void) { reportUnported("room data load", 0x5bf280); }
 void game_func_005cf190(void) { reportUnported("world tick", 0x5cf190); }
 int32_t game_func_005cee50(void) { return 0; }        // pause allowed
 void game_func_005ced20(void) {}
@@ -117,3 +115,24 @@ void game_func_0066be60(void) { reportUnported("event block skip", 0x66be60); }
 void    game_func_0063d860(uint8_t* player) { (void)player; reportUnported("scenario record setup", 0x63d860); }
 int32_t game_func_005c5b30(uint8_t* player) { (void)player; reportUnported("weapon model byte", 0x5c5b30); return 0; }
 void    game_func_005a6660(uint8_t* player) { (void)player; reportUnported("player matrices", 0x5a6660); }
+
+/* mode 1 room data stage callees */
+void game_func_006965e0(void) { reportUnported("enemy init", 0x6965e0); }
+void game_func_00662dc0(void) { reportUnported("room init 0x662dc0", 0x662dc0); }
+void game_func_006b3800(void) { reportUnported("room init 0x6b3800", 0x6b3800); }
+void game_func_005ac0b0(void) { reportUnported("room init 0x5ac0b0", 0x5ac0b0); }
+void game_func_006973f0(void) { reportUnported("enemy placement", 0x6973f0); }
+void game_func_006402b0(void) { reportUnported("room init 0x6402b0", 0x6402b0); }
+void game_func_005656f0(void) { reportUnported("room items", 0x5656f0); }
+void game_func_00688ae0(void) { reportUnported("room init 0x688ae0", 0x688ae0); }
+void game_func_006621d0(void) { reportUnported("room init 0x6621d0", 0x6621d0); }
+void game_func_0063eaf0(void) { reportUnported("room init 0x63eaf0", 0x63eaf0); }
+void game_func_0063f040(void) { reportUnported("room init 0x63f040", 0x63f040); }
+void game_func_00662530(void) { reportUnported("room init 0x662530", 0x662530); }
+void game_func_005467f0(void) { reportUnported("room init 0x5467f0", 0x5467f0); }
+void game_func_006baf10(int32_t position) { (void)position; reportUnported("HUD 0x6baf10", 0x6baf10); }
+void game_func_006bb0f0(int32_t a0) { (void)a0; reportUnported("HUD 0x6bb0f0", 0x6bb0f0); }
+void game_func_00550690(int32_t kind, int32_t a1, uint8_t* player) { (void)kind; (void)a1; (void)player; reportUnported("room entry scene", 0x550690); }
+void submain_func_00349a70(void) { reportUnported("camera 0x349a70", 0x349a70); }
+void submain_func_00349b60(void) { reportUnported("camera 0x349b60", 0x349b60); }
+void submain_func_00349bf0(void) { reportUnported("camera 0x349bf0", 0x349bf0); }

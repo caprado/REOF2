@@ -12,6 +12,7 @@
 void    initRomPartitions(void);                                       // func_001a90e0
 void    openRoomArchive(int32_t roomId);                               // func_001a9960
 int32_t loadRoomFile(const char* name, void* buffer);                  // func_001a9b30
+void    readRoomEntryByIndex(int32_t index, void* buffer);             // func_001a97d0
 int32_t loadRomdataFile(const char* name, void* buffer);               // func_001a9bd0
 int32_t loadFileByPath(const char* path, void* buffer, int32_t flags, int32_t unused);   // func_001d3390
 void    loadRoomEnvPartition(int32_t roomId);                          // func_001aace0

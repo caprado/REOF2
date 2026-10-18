@@ -5,6 +5,7 @@
 #include "../game/game_mode.h"
 #include "../compression/lz77_decompress.h"
 #include "../overlays/game/game_player.h"
+#include "../graphics/render_state_manager.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -13,6 +14,7 @@ extern int32_t func_001d3a30(void* texture, int32_t slot);                    //
 extern void    func_001d71b0(uint8_t* player, int32_t character, int32_t variant);   // model table setup
 extern int32_t func_001d61c0(uint8_t* entry, int32_t a1, const uint8_t* model, const uint8_t* motion, int32_t a4);   // model / motion registration
 extern void    func_001d7340(uint8_t* player, int32_t character);             // 0x3bf590 entry setup
+extern uint32_t func_001b2780(int32_t count, int32_t kind);                   // object manager list allocation (PS2 pointer)
 
 /**
  * @category memory/cache
@@ -129,4 +131,71 @@ void loadPlayerNbd(int32_t index, uint8_t* player) {
         }
         func_001d61c0(entry + 4, 2, file + header[0x15], NULL, 0);
     }
+}
+
+/**
+ * @category io/filesystem
+ * @status complete
+ * @original func_001a9bf0
+ * @address 0x001a9bf0
+ * @description Loads the room NBD "R%03d%02d%02d.NBD" (room, position, variant) from the room archive
+ *              into the secondary buffer and flips the room buffer index (gp-0x6114). Its texture list
+ *              names archive entries (+4 count, then indices) that are read to +0x180000, LZ77-unpacked
+ *              to +0x240000 and uploaded to slots from 0x1800 + index*128. The room model list
+ *              0x474840 gets an 0x80-entry object list and the model / motion blocks (header words 5
+ *              and 9); its parts are marked in 0x4750c0. With a header word 0xd the 0x38fe64 list is set
+ *              up the same way (slots from 0x2100 + index*48, render states, 0x400-entry list, words 0xd
+ *              and 0x11).
+ * @windows_compatibility medium
+ * @author caprado
+ */
+void loadRoomNbd(int32_t room, int32_t position, int32_t variant) {
+    char name[0x100];
+    uint32_t header[0x14];
+    uint8_t* file = (uint8_t*)g_game.secondaryBuffer;              /* 0x3137fc */
+    uint8_t* unpack = file + 0x180000;
+    uint8_t* texture = unpack + 0xc0000;
+    const uint32_t* list;
+    uint32_t count, i;
+    int32_t slot;
+
+    sprintf(name, "R%03d%02d%02d.NBD", room & 0xff, position & 0xff, variant & 0xff);
+    if (loadRoomFile(name, file) <= 0) {
+        return;
+    }
+    memcpy(header, file, 0x50);
+    g_game.roomBufferIndex24afdc ^= 1;                              /* gp-0x6114 */
+    list = (const uint32_t*)(file + header[1]);
+    count = list[0];
+    list++;
+    slot = (g_game.roomBufferIndex24afdc << 7) + 0x1800;
+    for (i = 0; i < count; i++) {                                  /* 0x1a9ca8 */
+        readRoomEntryByIndex((int32_t)list[i], unpack);
+        decompressLZ77Data((uint16_t*)unpack, (uint16_t*)texture);
+        func_001d3a30(texture, slot);
+        slot++;
+    }
+    syncGraphicsHardware();
+    func_001d3c20((g_game.roomBufferIndex24afdc << 7) + 0x1800);
+    *(uint32_t*)&g_pools.region4747e0[0x868] = func_001b2780(0x80, 6);   /* 0x475048 */
+    *(uint32_t*)&g_pools.region4747e0[0x878] = 0;                        /* 0x475058 */
+    func_001d61c0(&g_pools.region4747e0[0x60], 2, file + header[5], file + header[9], 0);   /* 0x474840 */
+    syncGraphicsHardware();
+    for (i = 0; i < *(uint16_t*)&g_pools.region4747e0[0x60 + 0x812]; i++) {
+        g_pools.region4747e0[0x8a0 + i] = 1;                       /* 0x4750c0 */
+    }
+    if (header[0xd] == 0) {
+        return;
+    }
+    func_001d3c20(g_game.roomBufferIndex24afdc * 48 + 0x2100);
+    applyRenderState(0x15, 0);                                     /* 0x1aefd0 */
+    applyRenderState(1, 0);
+    applyRenderState(0x12, 0);
+    applyRenderState(0x62, 0);
+    applyRenderState(0xc, 0);
+    applyRenderState(0x66, 1);
+    applyRenderState(2, 0);
+    *(uint32_t*)&g_pools.region38ae40[0x582c] = func_001b2780(0x400, 7);   /* 0x39066c */
+    *(uint32_t*)&g_pools.region38ae40[0x583c] = 0;                         /* 0x39067c */
+    func_001d61c0(&g_pools.region38ae40[0x5024], 2, file + header[0xd], file + header[0x11], 0);   /* 0x38fe64 */
 }

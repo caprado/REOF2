@@ -21,6 +21,13 @@ static const uint32_t s_defaultEventScript[8] = {
     0x00000001, 0x0000000a, 0xff0aff0a, 0x100a0c0a, 0x006760b0, 0x00676100, 0x006761b0, 0x00676230
 };
 
+/* game.bin 0x7251c0: the per-frame script of channels 1-3 (opcodes 18, 32 <0x21>, 33, 37, 1, 10). */
+static const uint32_t s_frameEventScript[24] = {
+    0x00000012, 0x01000020, 0x00000000, 0x00000021, 0x00000025, 0x00000001, 0x0000000a, 0x00000000,
+    0x00000000, 0x00000063, 0x00000000, 0x00000002, 0x000000ff, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0xc032b8c3, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000
+};
+
 static const uint32_t* scriptAt(const uint8_t* base, uint32_t offset) {
     return (offset != 0) ? (const uint32_t*)(base + offset) : NULL;
 }
@@ -862,4 +869,28 @@ void startIntroEventScript(void) {
     g_game.ev.scriptIndex[0] = 0;
     g_game.ev.pc[0] = scriptAt(evb, ((const uint32_t*)evb)[g_game.ev.scriptIndex[0]]);
     runEventChannel(0);
+}
+
+/**
+ * @category game/state
+ * @status complete
+ * @original func_0066b980
+ * @address 0x0066b980
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Mode 1 geometry stage: channels 1, 2 and 3 start the game.bin frame script 0x7251c0,
+ *              channel 5 the ELF default script, their waits are cleared and 0x3137c9 is set.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void resetFrameEventChannels(void) {
+    EventVm* ev = &g_game.ev;
+    ev->delay[1] = 0;                                              /* 0x4911bc */
+    ev->delay[2] = 0;                                              /* 0x4911c0 */
+    ev->pc[1] = s_frameEventScript;                                /* 0x4911a4 */
+    ev->pc[5] = s_defaultEventScript;                              /* 0x4911b4 */
+    g_game.state37c9 = 1;
+    ev->pc[2] = s_frameEventScript;                                /* 0x4911a8 */
+    ev->pc[3] = s_frameEventScript;                                /* 0x4911ac */
+    ev->delay[3] = 0;                                              /* 0x4911c4 */
+    ev->delay[5] = 0;                                              /* 0x4911cc */
 }

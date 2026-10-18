@@ -4,6 +4,7 @@
 #include "../memory/resource_pool.h"
 #include "../graphics/fade_control.h"
 #include "../io/rom_file.h"
+#include "game_mode.h"
 #include <string.h>
 
 // Static pointer table at 0x0021c950
@@ -52,6 +53,20 @@ static void initializeIOBuffers(void) {
  * @windows_compatibility high
  * @author caprado
  */
+/**
+ * @category io/filesystem
+ * @status complete
+ * @original func_001ad120
+ * @address 0x001ad120
+ * @description Closes the open ADXF stream handle (0x2a5404; no CRI handle exists on Windows) and
+ *              re-initialises the stream loader block 0x2a5240 (func_001acfe0).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void resetStreamLoader(void) {
+    initializeIOBuffers();
+}
+
 static void initializeIOSubsystem(void) {
     // Original: func_001a6d80 - PS2 semaphore/IOP init - not needed on Windows
     // Original: func_001a7970(0x10) - PS2 thread/DMA setup - not needed on Windows

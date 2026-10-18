@@ -37,5 +37,6 @@ void    clearRecord0x1f48(void* record);                 // func_001b1e80
 void    clearRecord0x3ec(void* record);                  // func_001b1e90
 void    clearEntityPools(void);                          // func_001b1ea0
 int32_t mapDifficulty(int32_t difficulty);               // func_001ae5c0
+void    resetStreamLoader(void);                         // func_001ad120 (game_secondary_init.c)
 
 #endif

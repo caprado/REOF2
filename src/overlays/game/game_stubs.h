@@ -16,8 +16,6 @@ void game_func_005cfff0(void);                 // mode 12 results
 void game_func_005d3a00(void);                 // mode 13 save
 
 /* room loads and the world tick */
-void game_func_005bf1d0(void);                 // room geometry load
-void game_func_005bf280(void);                 // room data load
 void game_func_005cf190(void);                 // world tick (mode 2)
 int32_t game_func_005cee50(void);              // pause gate
 void game_func_005ced20(void);                 // pause input when SELECT is not pressed
@@ -86,5 +84,26 @@ void game_func_0066be60(void);                 // skip to the end of an event bl
 void    game_func_0063d860(uint8_t* player);     // scenario record setup
 int32_t game_func_005c5b30(uint8_t* player);     // weapon model byte (continue path)
 void    game_func_005a6660(uint8_t* player);     // player matrices (0x5a5de0)
+
+/* mode 1 room data stage callees (game_room.c) */
+void game_func_006965e0(void);                 // enemies
+void game_func_00662dc0(void);
+void game_func_006b3800(void);
+void game_func_005ac0b0(void);
+void game_func_006973f0(void);                 // enemy placement
+void game_func_006402b0(void);
+void game_func_005656f0(void);                 // room items
+void game_func_00688ae0(void);
+void game_func_006621d0(void);
+void game_func_0063eaf0(void);
+void game_func_0063f040(void);
+void game_func_00662530(void);
+void game_func_005467f0(void);
+void game_func_006baf10(int32_t position);     // HUD
+void game_func_006bb0f0(int32_t a0);           // HUD
+void game_func_00550690(int32_t kind, int32_t a1, uint8_t* player);   // room entry scene dispatch (0x7512a0)
+void submain_func_00349a70(void);              // camera
+void submain_func_00349b60(void);              // camera
+void submain_func_00349bf0(void);              // camera
 
 #endif

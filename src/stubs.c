@@ -128,6 +128,22 @@ void    func_001b10e0(uint8_t* entry) { (void)entry; }          // model entry r
 void    func_001b1fd0(uint8_t* entry) { (void)entry; }          // 0x3bf590 entry release
 void    func_001b18f0(uint8_t* record) { (void)record; }        // entity record clear
 void    func_001d89c0(int32_t character) { (void)character; }   // per-character extra data (0x2476e0)
+// Mode 1 room load (game_room.c / loadRoomNbd): model lists, room effects, collision, RDT, speaker set (chunk 5c).
+void     func_001b1550(uint8_t* entry) { (void)entry; }                                   // model list release (0x474840 / 0x38fe64)
+uint32_t func_001b2780(int32_t count, int32_t kind) { (void)count; (void)kind; return 0; }   // object manager list allocation
+void     func_001d8da0(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room textures
+void     func_001d7800(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room NBD
+void     func_001d7a60(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // room effects
+void     func_001d5070(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // ST_HIT collision (0x1d9480)
+void     func_001db2e0(void) {}                                   // speaker / voice set (spk)
+void     func_001b2a00(void) {}                                   // room object list A
+void     func_001b2b20(void) {}                                   // room object list B
+void     func_001d6860(void) {}
+void     func_001d6e70(void) {}
+void     func_001da8f0(void) {}                                   // RDT load (0x1da850) and section table
+void     func_001b8e30(void) {}
+void     func_001dabc0(uint8_t* player) { (void)player; }         // weapon sound bank per player
+void     func_001af7d0(void) {}
 void func_001d8ec0(void) {}                                   // sii tm2 textures
 void func_001d93d0(void) {}                                   // room texture set A
 void func_001d9430(void) {}                                   // room texture set B

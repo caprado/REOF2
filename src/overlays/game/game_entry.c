@@ -11,6 +11,7 @@
 #include "../../graphics/fade_control.h"         // resetFadeState
 #include "../../audio/adx_stream.h"              // stopAllAdxStreams
 #include "../../core/utility/array.h"            // clearPointerArray
+#include "game_room.h"
 #include <stdint.h>
 
 /* Not ported yet (ELF) */
@@ -233,8 +234,8 @@ void gameModeInit(void) {
 void gameModeReload(void) {
     g_game.systemStateBuffer[0x12] = 1;                            // 0x3137b2
     g_game.gm.loadingFlag = 1;                                     // 0x491304
-    game_func_005bf1d0();
-    game_func_005bf280();
+    loadRoomGeometryStage();
+    loadRoomDataStage();
     submain_func_00348800();
     g_game.gm.loadingFlag = 0;
     startScreenFade(0x10, 0xff000000u);                            // 0x5ceb38 jal 0x1badc0
@@ -264,10 +265,10 @@ void gameModeFirstRoom(void) {
     g_game.systemStateBuffer[0x12] = 1;                            // 0x3137b2
     g_game.gm.loadingFlag = 1;                                     // 0x491304
     g_pools.sessionBlock[0x295] = g_game.sessionSave[0x21d];       // 0x490105 = 0x30a74d (delay slot)
-    game_func_005bf1d0();
+    loadRoomGeometryStage();
     submain_func_003529a0();
     sel[0x22] = 0;                                                 // 0x308092 (delay slot)
-    game_func_005bf280();
+    loadRoomDataStage();
     g_game.gm.loadingFlag = 0;                                     // delay slot
     submain_func_00348800();
     submain_func_00352e50();
