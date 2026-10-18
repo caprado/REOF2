@@ -7,11 +7,11 @@
 #include "../graphics/game_font.h"
 #include "../audio/sound_bank.h"
 #include "../core/utility/array.h"
+#include "../graphics/pit_textures.h"
 #include <string.h>
 
 // Not yet ported (GS texture uploads): pit_tex\demo_com.tex and pit_tex\init.tex loaders
 extern void func_001d8e00(void);
-extern void func_001d9040(void);
 // Not yet ported: text render draw callback registered by initTextSystem
 extern void func_001b3fa0(void);
 
@@ -164,5 +164,5 @@ void initCommonSystems(void) {
  */
 void initBootGraphics(void) {
     initCommonSystems();
-    func_001d9040();
+    loadInitTextures();
 }

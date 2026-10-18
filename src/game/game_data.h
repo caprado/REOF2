@@ -315,11 +315,11 @@ typedef struct GameData {
     void* resourceBufferAlt;         // Original: 0x0031388c - Copy of resourceBuffer
     void* heapBlock;                 // Allocated heap block from func_00106ee8 (0x11003f bytes)
 
-    // --- State buffer pointers (from func_001d33e0 / initializeStateBuffer) ---
-    uint8_t stateData[0x1000];       // Original: 0x0032ecd0 - 4KB state data cleared on init
-    uint8_t* stateBufferStart;       // Original: gp-0x6230 - Points to secondaryBuffer
-    uint8_t* stateBufferEnd;         // Original: gp-0x6234 - secondaryBuffer + 0x10000
-    int32_t stateBufferIndex;        // Original: gp-0x7ae4 - State buffer index (-1 on init)
+    // --- Texture slot table (func_001d33e0 / clearTextureSlotTable, src/graphics/texture_slot_table.c) ---
+    uint8_t stateData[0x1000];       // Original: 0x0032ecd0 - 256 texture slot entries of 16 bytes (TextureSlotEntry)
+    uint8_t* stateBufferStart;       // Original: gp-0x6230 - texture scratch area (secondaryBuffer)
+    uint8_t* stateBufferEnd;         // Original: gp-0x6234 - texture scratch area + 0x10000
+    int32_t stateBufferIndex;        // Original: gp-0x7ae4 - texture slot base (-1 = none)
 
     // --- Timer sync state (from func_001ae5a0 / initializeTimerSync) ---
     uint8_t timerSourceValue;        // Original: gp-0x6357 - Source timer value (read-only in init)

@@ -6,11 +6,10 @@
 #include "../compression/lz77_decompress.h"
 #include "../overlays/game/game_player.h"
 #include "../graphics/render_state_manager.h"
+#include "../graphics/texture_slot_table.h"
 #include <stdio.h>
 #include <string.h>
 
-extern void    func_001d3c20(int32_t slot);                                   // texture slot base (gp-0x7ae4)
-extern int32_t func_001d3a30(void* texture, int32_t slot);                    // texture upload to a slot
 extern void    func_001d71b0(uint8_t* player, int32_t character, int32_t variant);   // model table setup
 extern int32_t func_001d61c0(uint8_t* entry, int32_t a1, const uint8_t* model, const uint8_t* motion, int32_t a4);   // model / motion registration
 extern void    func_001d7340(uint8_t* player, int32_t character);             // 0x3bf590 entry setup
@@ -88,7 +87,7 @@ void loadPlayerNbd(int32_t index, uint8_t* player) {
     }
     memcpy(header, file, 0x80);
     slot = index * 8 + ((variant == 1) ? 0x1100 : 0x1000);
-    func_001d3c20(slot);
+    setTextureSlotBase(slot);
     if (header[1] == 0) {
         return;
     }
@@ -96,7 +95,7 @@ void loadPlayerNbd(int32_t index, uint8_t* player) {
     for (i = 0; i < header[3]; i++) {                              /* 0x1aa034 textures */
         uint32_t packed = *(const uint32_t*)p;
         decompressLZ77Data((uint16_t*)(p + 4), (uint16_t*)scratch);
-        func_001d3a30(scratch, slot);
+        registerTextureSlot(scratch, slot);
         slot++;
         p += 4 + packed;
     }
@@ -172,11 +171,11 @@ void loadRoomNbd(int32_t room, int32_t position, int32_t variant) {
     for (i = 0; i < count; i++) {                                  /* 0x1a9ca8 */
         readRoomEntryByIndex((int32_t)list[i], unpack);
         decompressLZ77Data((uint16_t*)unpack, (uint16_t*)texture);
-        func_001d3a30(texture, slot);
+        registerTextureSlot(texture, slot);
         slot++;
     }
     syncGraphicsHardware();
-    func_001d3c20((g_game.roomBufferIndex24afdc << 7) + 0x1800);
+    setTextureSlotBase((g_game.roomBufferIndex24afdc << 7) + 0x1800);
     *(uint32_t*)&g_pools.region4747e0[0x868] = func_001b2780(0x80, 6);   /* 0x475048 */
     *(uint32_t*)&g_pools.region4747e0[0x878] = 0;                        /* 0x475058 */
     func_001d61c0(&g_pools.region4747e0[0x60], 2, file + header[5], file + header[9], 0);   /* 0x474840 */
@@ -187,7 +186,7 @@ void loadRoomNbd(int32_t room, int32_t position, int32_t variant) {
     if (header[0xd] == 0) {
         return;
     }
-    func_001d3c20(g_game.roomBufferIndex24afdc * 48 + 0x2100);
+    setTextureSlotBase(g_game.roomBufferIndex24afdc * 48 + 0x2100);
     applyRenderState(0x15, 0);                                     /* 0x1aefd0 */
     applyRenderState(1, 0);
     applyRenderState(0x12, 0);

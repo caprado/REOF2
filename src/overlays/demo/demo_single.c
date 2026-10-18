@@ -13,14 +13,13 @@
 #include "../../audio/sound_bank.h"              // playSoundEffect
 #include "../../core/utility/array.h"
 #include "../../system/debug_flags.h"
+#include "../../graphics/pit_textures.h"
+#include "../../graphics/texture_slot_table.h"
 #include <string.h>
 
 /* ELF functions not ported yet (stubs in src/stubs.c) */
 extern int32_t func_001d6fc0(void* buffer);                              // size of the data already in the buffer
-extern void    func_001d9290(int32_t a0, void* textures, int32_t slot);  // loads pit_tex\select.tex
-extern void    func_001d3c20(int32_t value);                             // stores gp-0x7ae4
 extern int32_t func_001d6fa0(void* buffer);                              // loads data\rom\scene\... into the buffer (0x313870)
-extern void    func_001d9360(int32_t slot);                              // releases a texture slot group (0x1d3ae0, 0x18db10)
 extern int32_t func_001b9800(int32_t index, int32_t value, int32_t a2);  // game variable 0x4912f4[index] with BGM handling
 
 /**
@@ -143,12 +142,12 @@ void initCharacterSelect(DemoMenuWork* work) {
     cs = (CharSelectWork*)p;
     memset(cs, 0, 0xad00);                                        // 0x551884
     g_demoOv.select = cs;                                         // 0x55188c sw -0x6070($gp)
-    func_001d9290(0, cs->textures, 0x23);                         // 0x55189c
+    loadSelectTextures(0, cs->textures, 0x23);                         // 0x55189c
     cs->demoRef = 0x00313814;                                     // 0x5518a0: the PS2 pointer to the demo work block
     (void)work;
     cs->menuChoice = g_game.selectBlock[0x2a];                    // 0x5518b8 (0x30809a)
     cs->flag71 = g_game.selectBlock[1];                           // 0x5518d0 (0x308071, delay slot)
-    func_001d3c20(0x4200);                                        // 0x5518cc
+    setTextureSlotBase(0x4200);                                        // 0x5518cc
 }
 
 /**
@@ -182,7 +181,7 @@ void initLoadGameScreen(DemoMenuWork* work) {
 void releaseCharacterSelect(DemoMenuWork* work) {
     (void)work;
     stopAllAdxStreams();                                          // 0x552638 jal 0x1adbe0
-    func_001d9360(0x24);
+    releaseSelectTextures(0x24);
 }
 
 /**

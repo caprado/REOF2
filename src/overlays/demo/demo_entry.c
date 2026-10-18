@@ -12,13 +12,12 @@
 #include "../../core/utility/array.h"            // clearPointerArray
 #include "../../system/debug_flags.h"
 #include "../../platform/windows/splash.h"
+#include "../../graphics/pit_textures.h"
 #include <string.h>
 
 DemoOverlayState g_demoOv;
 
 /* ELF functions not ported yet (stubs in src/stubs.c) */
-extern void func_001d9170(int32_t* textureHandles);   // loads pit_tex\demo_com.tex, fills the handle list
-extern void func_001d9260(void);                       // releases the demo textures (0x1d3ae0(1, 0xf), 0x18db10)
 
 /**
  * @category game/ui
@@ -55,7 +54,7 @@ static void initDemoOverlay(uint8_t* entry) {
     }
     entry[8] = (uint8_t)(entry[8] + 1);                         // 0x5431a0 sb 8($s0)
     setFrameEntryDestructor(4, (uintptr_t)destroyDemoOverlay);  // 0x54319c jal 0x1b7890
-    func_001d9170(work->texture);                               // 0x5431a8 (a0 = work + 0x10)
+    loadDemoTextures(work->texture);                               // 0x5431a8 (a0 = work + 0x10)
     work->menuChoice = 0;                                       // 0x5431bc
     switch (g_game.demoReturnCode) {                            // 0x5431c0 lbu 0x313879
         case 1:                                                 // 0x5431ec
@@ -93,14 +92,14 @@ static void finishSubMenu(DemoMenuWork* work) {
     switch (work->selectedItem) {
         case 0:                                                   // 0x543b38
             g_game.selectBlock[0x2a] = (uint8_t)work->menuChoice; // sb 0x30809a
-            func_001d9260();
+            releaseDemoTextures();
             clearPointerArray();                                  // 0x543b48 jal 0x1af240
             g_game.menuSeqWord6348 = 0;
             g_game.state37d2 = 0;                                 // delay slot of jal 0x1b7970
             handOffToGame();                                      // 0x543b58 jal 0x1b7970
             break;
         case 1:                                                   // 0x543b68
-            func_001d9260();
+            releaseDemoTextures();
             clearPointerArray();
             g_game.state37d2 = 1;
             g_game.menuSeqWord6348 = 0;                           // delay slot of jal 0x1b79d0
@@ -231,6 +230,6 @@ void enterSubMenuDirect(DemoMenuWork* work) {
  * @author caprado
  */
 void destroyDemoOverlay(void) {
-    func_001d9260();
+    releaseDemoTextures();
     clearPointerArray();                                          // 0x543c20 jal 0x1af240
 }

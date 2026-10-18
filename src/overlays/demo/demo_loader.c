@@ -11,11 +11,11 @@
 #include "../../audio/sound_bank.h"              // playSoundEffect
 #include "../../core/utility/array.h"            // addToPointerArray / removeFromPointerArray
 #include "../../system/debug_flags.h"
+#include "../../graphics/texture_slot_table.h"
 #include <math.h>
 #include <string.h>
 
 /* ELF functions not ported yet (stubs in src/stubs.c) */
-extern int32_t func_001d3cb0(int32_t slot);                  // texture slot handle lookup
 extern void    func_0019d440(int32_t a0, int32_t* handle);   // texture bind for the sprite path
 extern void    func_001aea70(int32_t a0, int32_t a1);        // render state pair
 extern void    func_001ab230(const int32_t* spriteDef);      // sprite packet
@@ -268,7 +268,7 @@ void drawPressStartText(DemoMenuWork* work) {
  * @author caprado
  */
 void drawDemonstrationCaption(void) {
-    int32_t handle = func_001d3cb0(0xb);                       // 0x54f3d8
+    int32_t handle = (int32_t)textureSlotEntryBySlot(0xb);                       // 0x54f3d8
     if (handle == 0) {
         return;
     }

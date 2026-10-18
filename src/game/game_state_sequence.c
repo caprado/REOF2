@@ -2,10 +2,10 @@
 #include "game_data.h"
 #include "settings_buffer.h"
 #include "game_state_flags.h"
-#include "state_buffer.h"
 #include "../audio/audio_channel_init.h"
 #include "../graphics/display_brightness.h"
 #include "../core/utility/array.h"
+#include "../graphics/texture_slot_table.h"
 #include <string.h>
 
 /**
@@ -75,7 +75,7 @@ void initializeGameStateSequence(void) {
     // Was: jr $ra / nop
 
     // Original: jal 0x1d33e0
-    initializeStateBuffer();
+    clearTextureSlotTable();
 
     // Original: jal 0x1af240
     clearPointerArray();

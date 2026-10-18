@@ -15,7 +15,6 @@
 
 // Texture uploads and font/text internals (GS code, ported with the draw list)
 void func_001d8e00(void) {}       // pit_tex\\demo_com.tex load + upload
-void func_001d9040(void) {}       // pit_tex\\init.tex load + upload
 void func_001b3fa0(void) {}       // text render draw callback
 void func_001b47f0(int32_t fontIndex, void* buffer, int32_t a2, int32_t handle) { (void)fontIndex; (void)buffer; (void)a2; (void)handle; }  // glyph table build
 void func_001b5020(int32_t a0) { (void)a0; }     // text state reset
@@ -72,15 +71,9 @@ void func_001bc740(void) {}       // entry 0 destructor -> func_001d9130 (textur
 void func_001dd810(int32_t a0) { (void)a0; }
 
 /* demo.bin title flow (src/overlays/demo) */
-void func_001d9170(int32_t* textureHandles) { (void)textureHandles; }   // loads pit_tex\\demo_com.tex and fills the handle list
-void func_001d9260(void) {}        // releases the demo textures: 0x1d3ae0(1, 0xf), 0x18db10
 int32_t func_001d6fc0(void* buffer) { (void)buffer; return 0; }        // size of the item message data (spitem2.dat) in the additional buffer: nothing loaded yet
-void func_001d9290(int32_t a0, void* textures, int32_t slot) { (void)a0; (void)textures; (void)slot; }   // pit_tex\\select.tex load + upload
-void func_001d3c20(int32_t value) { (void)value; }                      // stores gp-0x7ae4 (texture base)
 int32_t func_001d6fa0(void* buffer) { (void)buffer; return 0; }                      // loads a scene data file into 0x313870
-void func_001d9360(int32_t slot) { (void)slot; }                        // releases texture group: 0x1d3ae0(0x4200, slot), 0x18db10
 int32_t func_001b9800(int32_t index, int32_t value, int32_t a2) { (void)index; (void)value; (void)a2; return 0; }   // game variable 0x4912f4[index] with BGM fade handling
-int32_t func_001d3cb0(int32_t slot) { (void)slot; return 1; }           // texture slot handle; 1 = resident (slot 0xb is loaded with demo_com.tex)
 void func_0019d440(int32_t a0, int32_t* handle) { (void)a0; (void)handle; }   // sprite texture bind
 void func_001aea70(int32_t a0, int32_t a1) { (void)a0; (void)a1; }      // render state pair
 void func_001ab230(const int32_t* spriteDef) { (void)spriteDef; }       // sprite packet (GS)     // builds the "BIO-VOL2" table
@@ -118,9 +111,7 @@ void func_001dab30(uint8_t* player) { (void)player; }        // player model loa
 void func_001dad60(uint8_t* player) { (void)player; }        // player motion load
 void func_001db700(void) {}                                   // rtp data
 void func_001dbba0(void) {}                                   // epp data
-void func_001d3ae0(int32_t size, int32_t count) { (void)size; (void)count; }   // texture slot release
 // Player model load (func_001a9e60 / func_005bfc40): texture slot upload and the model / motion tables (chunk 5c).
-int32_t func_001d3a30(void* texture, int32_t slot) { (void)texture; (void)slot; return 0; }   // texture upload to a slot
 void    func_001d71b0(uint8_t* player, int32_t character, int32_t variant) { (void)player; (void)character; (void)variant; }   // model table setup (0x484530 entry)
 int32_t func_001d61c0(uint8_t* entry, int32_t a1, const uint8_t* model, const uint8_t* motion, int32_t a4) { (void)entry; (void)a1; (void)model; (void)motion; (void)a4; return 0; }   // model / motion registration
 void    func_001d7340(uint8_t* player, int32_t character) { (void)player; (void)character; }   // 0x3bf590 entry setup

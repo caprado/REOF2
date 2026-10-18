@@ -35,12 +35,13 @@
 typedef struct {
     uint16_t width;
     uint16_t height;
+    uint8_t  format;    // TIM2 image type: 1 RGBA5551, 2 RGB24, 3 RGBA32, 4 4-bit indexed, 5 8-bit indexed
     uint8_t* rgba;      // RGBA8888 pixel data (width * height * 4 bytes, caller must free)
 } DecodedTexture;
 
 /**
  * @description Decode a TIM2 texture from raw data buffer to RGBA8888.
- *              Handles 8-bit indexed images with RGBA32 CLUT.
+ *              Formats 0 and 1 (picture header at +0x10 / +0x80), image types 1-5, CLUT types 1-3.
  * @param tim2Data Raw TIM2 file data
  * @param dataSize Size of the data in bytes
  * @param outTexture Output decoded texture

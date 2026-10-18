@@ -14,10 +14,10 @@
 #include "../../io/room_loader.h"
 #include "../../audio/sound_bank.h"
 #include "game_player.h"
+#include "../../graphics/texture_slot_table.h"
 #include <string.h>
 
 /* Not ported yet (ELF loaders and hooks) */
-extern int32_t func_001d3cb0(int32_t slot);       // texture slot handle
 extern void    func_001b8ff0(void);               // session hook after the subsystem inits
 extern void    func_001ac090(void);               // room resource list reset
 extern void    func_001aad20(int32_t roomId);     // room AFS index
@@ -26,7 +26,6 @@ extern void    func_001dab30(uint8_t* player);    // player model load
 extern void    func_001dad60(uint8_t* player);    // player motion load
 extern void    func_001db700(void);               // rtp data
 extern void    func_001dbba0(void);               // epp data
-extern void    func_001d3ae0(int32_t size, int32_t count);   // texture slot release
 extern void    func_001d8ec0(void);               // sii tm2 textures
 extern void    func_001d93d0(void);               // room texture set A
 extern void    func_001d9430(void);               // room texture set B
@@ -202,7 +201,7 @@ void showLoadingFrame(void) {
     if (g_game.systemStateBuffer[0x3e] != 0) {                     // 0x3137de
         return;
     }
-    if (func_001d3cb0(0) != 0) {                                   // 0x1afd4c: three passes of sync + frame update + sprite draw
+    if (textureSlotEntryBySlot(0) != 0) {                                   // 0x1afd4c: three passes of sync + frame update + sprite draw
         int32_t i;
         for (i = 0; i < 3; i++) {
             processFrameUpdates(1);                                // 0x1afd70 jal 0x1ba2a0 (the GS draw calls are dropped)
@@ -302,7 +301,7 @@ void initRoomData(void) {
     loadRoomMessageData();
     func_001db700();
     func_001dbba0();
-    func_001d3ae0(0x2600, 2);                                      // 0x5bf0f0
+    releaseTextureSlots(0x2600, 2);                                      // 0x5bf0f0
     func_001d8ec0();
     syncGraphicsHardware();
     game_func_006ba8c0();
