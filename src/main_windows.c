@@ -48,6 +48,7 @@
 #include "audio/sound_bank.h"
 #include "platform/windows/input.h"
 #include "platform/windows/trace.h"
+#include "platform/windows/room_debug_render.h"
 
 
 static bool g_isRunning = false;
@@ -246,6 +247,9 @@ static void renderFrame(void) {
     opengl_clear(0.0f, 0.0f, 0.0f, 1.0f);
 
     // Fade overlays (was drawn inside updateRenderState on the tick)
+    // Harness: room mesh view while game.bin is in a room (REOF2_ROOM_VIEW=1)
+    renderRoomDebugView();
+
     renderFadeOverlays();
 
     // Movies (Sofdec on the PS2): submain's movie player starts and stops the stream on the tick;

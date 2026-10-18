@@ -134,7 +134,6 @@ void     func_001b2a00(void) {}                                   // room object
 void     func_001b2b20(void) {}                                   // room object list B
 void     func_001d6860(void) {}
 void     func_001d6e70(void) {}
-void     func_001da8f0(void) {}                                   // RDT load (0x1da850) and section table
 void     func_001b8e30(void) {}
 void     func_001dabc0(uint8_t* player) { (void)player; }         // weapon sound bank per player
 void     func_001af7d0(void) {}

@@ -10,6 +10,7 @@
 #include "../../io/nbd_loader.h"
 #include "../../graphics/texture_slot_table.h"
 #include "../../graphics/model_registry.h"
+#include "../../io/rdt_loader.h"
 
 extern void     func_001d8da0(int32_t room, int32_t position, int32_t variant);   // loose-file room textures
 extern void     func_001d7800(int32_t room, int32_t position, int32_t variant);   // loose-file room NBD
@@ -21,7 +22,6 @@ extern void     func_001b2a00(void);
 extern void     func_001b2b20(void);
 extern void     func_001d6860(void);
 extern void     func_001d6e70(void);
-extern void     func_001da8f0(void);                                      // RDT load
 extern void     func_001b8e30(void);
 extern void     func_001dabc0(uint8_t* player);                           // weapon sound bank per player
 extern void     func_001af7d0(void);
@@ -153,7 +153,7 @@ void loadRoomDataStage(void) {
     game_func_006b3800();
     game_func_005ac0b0();
     game_func_006973f0();
-    func_001da8f0();
+    loadRoomData();
     runRoomEntryHook();                                            /* 0x5bf580 */
     syncGraphicsHardware();
     game_func_006402b0();
@@ -180,4 +180,66 @@ void loadRoomDataStage(void) {
     game_func_006baf10(g_game.state37bc);
     game_func_006bb0f0(-1);
     g_game.systemStateBuffer[0x3e] = 0;                            /* 0x3137de */
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_0063b170
+ * @address 0x0063b170
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Clears a player's remembered pose (+0xd98..+0xda4).
+ * @windows_compatibility high
+ * @author caprado
+ */
+static void resetPlayerPose(uint8_t* player) {
+    *(uint32_t*)&player[0xd98] = 0;
+    *(uint32_t*)&player[0xd9c] = 0;
+    *(uint32_t*)&player[0xda0] = 0;
+    *(uint16_t*)&player[0xda4] = 0;
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_00636b90
+ * @address 0x00636b90
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description RDT section 7 (start positions): the count goes to gp-0x6128 and the 32-byte rows
+ *              to 0x48ec70. Every active player whose 0x4900f0 entry is still pending and whose
+ *              status (+0xbb8) has no 0x1f0 bit takes row <entry byte 2>: position +0x38.. from the
+ *              row's integers (x, +0x14, +4), heading +0x92 from +8, +0x90 / +0x94 cleared, the
+ *              entry marked done, status bit 0 of +0xbbc set and the remembered pose cleared.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void placePlayersAtStart(uint8_t* section, uint32_t size) {
+    int32_t p;
+    (void)size;
+    g_game.startPositionCount24afc8 = *(int32_t*)section;
+    copyBytes18da10(g_pools.region48ec70, section + 4, g_game.startPositionCount24afc8 << 5);
+    for (p = 0; p < g_game.playerCount; p++) {                     /* 0x636bc4 */
+        uint8_t* player = g_pools.players[p];
+        uint8_t* entry = &g_pools.sessionBlock[0x280 + p * 3];     /* 0x4900f0 */
+        const uint8_t* row;
+        if (player[0] == 0) {
+            continue;
+        }
+        if (entry[0] != 0) {
+            continue;
+        }
+        if (*(uint32_t*)&player[0xbb8] & 0x1f0) {
+            continue;
+        }
+        row = &g_pools.region48ec70[entry[2] * 0x20];
+        *(float*)&player[0x38] = (float)*(const int32_t*)(row + 0);
+        *(float*)&player[0x3c] = (float)*(const int32_t*)(row + 0x14);
+        *(float*)&player[0x40] = (float)*(const int32_t*)(row + 4);
+        *(uint16_t*)&player[0x90] = 0;
+        *(uint16_t*)&player[0x92] = (uint16_t)*(const int32_t*)(row + 8);
+        *(uint16_t*)&player[0x94] = 0;
+        entry[0] = 1;
+        *(uint32_t*)&player[0xbbc] |= 1;
+        resetPlayerPose(player);                                   /* 0x63b170 */
+    }
 }

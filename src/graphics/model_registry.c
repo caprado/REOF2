@@ -6,6 +6,7 @@
 #include "../game/game_pools.h"
 #include "../game/game_mode.h"
 #include "../io/amo_format.h"
+#include "../platform/windows/room_debug_render.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -687,6 +688,7 @@ int32_t registerModel(uint8_t* entry, int32_t kind, const uint8_t* amo, const ui
     if (motion == NULL) {
         return 1;
     }
+    rememberModelMotion(entry, motion);                          /* harness: node block copy until 0x1d4c80 is ported */
     func_001d4c80(g_game.stateBufferIndex, entry, motion);         /* gp-0x7ae4 */
     return 3;
 }

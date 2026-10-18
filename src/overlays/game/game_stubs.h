@@ -106,4 +106,15 @@ void submain_func_00349a70(void);              // camera
 void submain_func_00349b60(void);              // camera
 void submain_func_00349bf0(void);              // camera
 
+/* RDT section handlers (table 0x21fb40, rdt_loader.c): (section copy, size) */
+void game_func_00594610(uint8_t* section, uint32_t size);   // section 0: fixed cameras -> 0x3b31d0
+void game_func_0068d6b0(uint8_t* section, uint32_t size);   // section 0xb
+void game_func_00663cf0(uint8_t* section, uint32_t size);   // section 4
+void game_func_0068dbb0(uint8_t* section, uint32_t size);   // section 0xd
+void game_func_0066b9e0(uint8_t* section, uint32_t size);   // section 1
+void game_func_005975c0(uint8_t* section, uint32_t size);   // section 0xa
+void game_func_00688da0(uint8_t* section, uint32_t size);   // section 0xe
+void game_func_006100b0(uint8_t* section, uint32_t size);   // section 0xf
+void game_func_00545b90(uint8_t* section, uint32_t size);   // section 0x10
+
 #endif

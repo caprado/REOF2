@@ -136,3 +136,14 @@ void game_func_00550690(int32_t kind, int32_t a1, uint8_t* player) { (void)kind;
 void submain_func_00349a70(void) { reportUnported("camera 0x349a70", 0x349a70); }
 void submain_func_00349b60(void) { reportUnported("camera 0x349b60", 0x349b60); }
 void submain_func_00349bf0(void) { reportUnported("camera 0x349bf0", 0x349bf0); }
+
+/* RDT section handlers */
+void game_func_00594610(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT cameras (section 0)", 0x594610); }
+void game_func_0068d6b0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xb", 0x68d6b0); }
+void game_func_00663cf0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 4", 0x663cf0); }
+void game_func_0068dbb0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xd", 0x68dbb0); }
+void game_func_0066b9e0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 1", 0x66b9e0); }
+void game_func_005975c0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xa", 0x5975c0); }
+void game_func_00688da0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xe", 0x688da0); }
+void game_func_006100b0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xf", 0x6100b0); }
+void game_func_00545b90(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0x10", 0x545b90); }

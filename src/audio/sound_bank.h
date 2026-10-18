@@ -50,6 +50,8 @@ int32_t loadSoundBank(int32_t afsIndex, int32_t category);
 /* func_001daef0: load "data\\rom\\sound\\ps2\\snd\\<name>.snd" into a category. */
 void loadSoundBankByName(const char* name, int32_t category);
 void loadRoomCommonSoundBank(int32_t roomId);                  // func_001dae30
+void parseRoomSoundBank3(void* section);                       // func_001b9bf0  RDT section 2 -> bank category 3
+void parseRoomSoundBank2(void* section);                       // func_001b9c00  RDT section 3 -> bank category 2
 void selectSoundBank(int32_t mode);      // func_001daca0: 0 start, 1 download, 2 result, 3 shop -> category 12
 void loadStartSoundBank(void);           // func_001dac60
 

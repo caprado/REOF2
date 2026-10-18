@@ -409,6 +409,32 @@ void loadRoomCommonSoundBank(int32_t roomId) {
 /**
  * @category audio/playback
  * @status complete
+ * @original func_001b9bf0
+ * @address 0x001b9bf0
+ * @description RDT section 2 handler: parses the room's first sound bank into category 3 (func_001ac160).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void parseRoomSoundBank3(void* section) {
+    func_001ac160(section, 3);
+}
+
+/**
+ * @category audio/playback
+ * @status complete
+ * @original func_001b9c00
+ * @address 0x001b9c00
+ * @description RDT section 3 handler: parses the room's second sound bank into category 2 (func_001ac160).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void parseRoomSoundBank2(void* section) {
+    func_001ac160(section, 2);
+}
+
+/**
+ * @category audio/playback
+ * @status complete
  * @original func_001daca0
  * @address 0x001daca0
  * @description Loads one of the four menu sound banks into category 12 by mode: 0 "start",

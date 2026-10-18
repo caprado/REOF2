@@ -446,6 +446,8 @@ typedef struct GameData {
     int32_t  roomBufferIndex24afdc;  // Original: gp-0x6114 (0x0024afdc) - room texture / model double-buffer index (0/1)
     int32_t  word24ac2c;             // Original: gp-0x64c4 (0x0024ac2c) - model packets in use (mesh_packets.c)
     int32_t  word24acd0;             // Original: gp-0x6420 (0x0024acd0) - largest part stream built so far
+    int32_t  rdtSize31380c;          // Original: 0x0031380c - size of the loaded room RDT
+    int32_t  startPositionCount24afc8;   // Original: gp-0x6128 (0x0024afc8) - start position rows at 0x48ec70
 } GameData;
 
 /**
