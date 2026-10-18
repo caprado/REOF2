@@ -77,16 +77,16 @@ void initializeGameState(void) {
     memset(g_game.gameStateBuffer, 0, 0x1474);
 
     // Original: v0 = 0x1f; sw $v0, 0x30bc($at) where at = 0x310000
-    g_game.gameStateValue1 = 0x1f;
+    *(uint32_t*)&g_game.gameStateBuffer[0x3130bc - 0x311d30] = 0x1f;
 
     // Original: v1 = 0x1e; sw $v1, 0x2758($at)
-    g_game.gameStateValue2 = 0x1e;
+    *(uint32_t*)&g_game.gameStateBuffer[0x312758 - 0x311d30] = 0x1e;
 
     // Original: v0 = 1; sb $v0, 0x1d51($at)
-    g_game.gameStateFlag1 = 1;
+    g_game.gameStateBuffer[0x311d51 - 0x311d30] = 1;
 
     // Original: lbu $v0, 0x1d55($at); ori $v0, $v0, 3; sb $v0, 0x1d55($at)
-    g_game.gameStateFlags |= 3;
+    g_game.gameStateBuffer[0x311d55 - 0x311d30] |= 3;
 
     // Original: jal 0x1aff00
     initializeBitmasks();
@@ -100,5 +100,5 @@ void initializeGameState(void) {
     }
 
     // Original: sb $a2, 0x1d54($at)
-    g_game.gameStateSearchResult = searchIndex;
+    g_game.gameStateBuffer[0x311d54 - 0x311d30] = searchIndex;
 }

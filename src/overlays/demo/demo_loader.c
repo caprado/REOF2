@@ -1,4 +1,5 @@
 #include "demo_loader.h"
+#include "../../utility/float_trig.h"
 #include "demo_stubs.h"
 #include "../submain/submain_movie.h"
 #include "../../game/game_data.h"
@@ -241,7 +242,7 @@ void drawPressStartText(DemoMenuWork* work) {
 
     work->blinkPhase = (work->blinkPhase + 0x300) & 0x7fff;        // 0x54f2b0..0x54f2b8
     phase = (uint16_t)work->blinkPhase;                            // 0x54f2bc lhu 0x60
-    scaled = 255.0f * sinf(6.2831855f * (float)phase / 32768.0f);  // gp-0x7f3c = 2 pi, 0x47800000 = 32768.0f, 0x437f0000 = 255.0f
+    scaled = 255.0f * computeSine(6.2831855f * (float)phase / 65536.0f);   // gp-0x7f3c = 2 pi, 0x47800000 = 65536.0f, 0x437f0000 = 255.0f; 0x54f310 jal 0x191f40
     if (scaled >= 2147483648.0f) {                                 // 0x54f330: float -> unsigned conversion idiom
         alpha = (int32_t)((int64_t)(scaled - 2147483648.0f) | 0x80000000);
     } else {

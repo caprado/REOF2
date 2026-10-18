@@ -1,4 +1,5 @@
 #include "demo_single.h"
+#include "demo_select.h"
 #include "demo_loader.h"
 #include "demo_title.h"
 #include "demo_stubs.h"
@@ -257,7 +258,7 @@ void updateCharacterSelect(DemoMenuWork* work) {
             playSoundEffect(12, 1);                               // 0x55270c
             cs->state = 0x14;
             cs->step = 0;
-            cs->byte0a = 0;
+            cs->dir = 0;
         }
     }
     if ((uint8_t)cs->state < 0x17) {
@@ -294,7 +295,7 @@ void updateCharacterSelect(DemoMenuWork* work) {
                 }
                 break;
             case 6:                                                   // 0x552830
-                demo_func_00551980(work);
+                initCharacterSelectData();                        // 0x552830 jal 0x551980
                 g_game.selectBlock[0x2a] = (uint8_t)cs->menuChoice;   // 0x30809a
                 func_001d6fa0((uint8_t*)g_game.secondaryBuffer + 0x33f000);
                 g_game.selectBlock[1] = (uint8_t)cs->flag71;          // 0x308071 (delay slot)
@@ -317,13 +318,13 @@ void updateCharacterSelect(DemoMenuWork* work) {
                 }
                 triggerFade(8);
                 break;
-            case 8:  demo_func_00552cf0(work, cs); break;             // 0x552920
-            case 9:  demo_func_00553c30(work, cs); break;
-            case 10: demo_func_005562c0(work, cs); break;
-            case 11: demo_func_005577a0(work, cs); break;
-            case 12: demo_func_00558430(work, cs); break;
-            case 13: demo_func_00558970(work, cs); break;
-            case 15: demo_func_00559050(work, cs); break;
+            case 8:  updateCharacterListScreen(work, cs); break;      // 0x552920
+            case 9:  updateScenarioListScreen(work, cs); break;
+            case 10: updateScenarioPickScreen(work, cs); break;
+            case 11: updateDifficultyDialog(work, cs); break;
+            case 12: updateSelectDialog90(work, cs); break;
+            case 13: updateSelectDialog91(work, cs); break;
+            case 15: updateScenarioSlotScreen(work, cs); break;
             case 20:                                                  // 0x5529ac
                 cs->state = (int8_t)(cs->state + 1);
                 cs->fadeTimer = 0x14;

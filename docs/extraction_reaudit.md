@@ -1,6 +1,6 @@
 # Extraction re-audit
 
-Functions checked: 358 (tagged in extracted/ or named by @original in src/).
+Functions checked: 422 (tagged in extracted/ or named by @original in src/).
 Instructions below were missing from the old pseudo-C these ports were based on.
 
 ## Totals by kind
@@ -78,7 +78,9 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0018db40 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_0018dba0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_0018dca0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| func_0018f190 | 0 | 0 | 0 | 0 | 0 | 0 | src/utility/float_trig.c |
 | func_00191ca0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/pad_blocks.c |
+| func_00191f40 | 0 | 0 | 0 | 0 | 0 | 0 | src/utility/float_trig.c |
 | func_00195e90 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/frame_update.c |
 | func_00195ea0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/frame_update.c |
 | func_00195ec0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
@@ -320,6 +322,7 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_001dd810 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001dd9a0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | func_001dd9c0 | 0 | 0 | 0 | 0 | 0 | 0 | src/game/install_check.c |
+| func_0034c200 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034cd90 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034d560 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034d9d0 | – | | | | | | no longer a function start (merged into a neighbour) |
@@ -329,6 +332,9 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_0034e220 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e310 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0034e3e0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0034e4f0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0034e530 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00350ce0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00543080 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_005430d0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00543230 | – | | | | | | no longer a function start (merged into a neighbour) |
@@ -362,11 +368,69 @@ Instructions below were missing from the old pseudo-C these ports were based on.
 | func_00550c90 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00550d00 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00550d50 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551690 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005516e0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551700 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551740 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551780 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005517c0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551810 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551820 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551830 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00551840 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005518f0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551980 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00551fc0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552060 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005520a0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552120 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552160 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552250 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552340 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00552630 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00552660 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552b50 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552b70 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552b90 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552bb0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552bd0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552bf0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00552c10 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552c60 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_00552c80 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00552cf0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00553c30 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005553d0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005553f0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00555e70 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00556020 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005562c0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_005577a0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00558430 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00558970 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00558eb0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00558fb0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_00559050 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055a1b0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055a310 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055a570 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055a8a0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055aad0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055aaf0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055abe0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055ada0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055adb0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055adc0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055adf0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055af40 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055af50 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055af60 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055b260 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055b3b0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055b570 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055b7c0 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055b870 | – | | | | | | no longer a function start (merged into a neighbour) |
+| func_0055baa0 | – | | | | | | no longer a function start (merged into a neighbour) |
 | func_0055bae0 | – | | | | | | no longer a function start (merged into a neighbour) |
 
 ## Details (functions with anything beyond ld/sd register saves)

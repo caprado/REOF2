@@ -1,6 +1,5 @@
 #include "demo_stubs.h"
 #include "../../game/options_screen.h"
-#include "../../core/utility/array.h"
 #include <stdio.h>
 
 /*
@@ -83,31 +82,14 @@ void demo_func_00551670(DemoMenuWork* work) {
 /* SINGLE PLAY sub-menu draws (panel 0x5507b0, items 0x54f480): renderFrame draws the two items as text. */
 void demo_func_0054f480(DemoMenuWork* work) { (void)work; }
 
-/* Character select data init (0x551980): fills the selection block 0x308070 (character, scenario,
- * difficulty defaults) and the select work data from the save state. Chunk 2c. */
-void demo_func_00551980(DemoMenuWork* work) { (void)work; reportUnported("character select data init", 0x551980); }
 
 /* Load-game screen (memory card browser, 13 states). Chunk 2c. */
 void demo_func_0055bc70(DemoMenuWork* work) { (void)work; reportUnported("LOAD GAME screen", 0x55bc70); }
 
-/* Character select sub-screens (states 8-13 and 15 of updateCharacterSelect). Chunk 2c: they drive
- * cs->state forward and end with finishCharacterSelect (0x552c10). */
-void demo_func_00552cf0(DemoMenuWork* work, CharSelectWork* cs) {
-    (void)work;
-    if (cs->step == 0) {                      // 0x552e1c / 0x552e34: step 0 registers the draw callback 0x553420
-        cs->step = 1;
-        addToPointerArray(demo_func_00553420);
-    }
-    reportUnported("character select screen 1", 0x552cf0);
-}
-void demo_func_00553c30(DemoMenuWork* work, CharSelectWork* cs) { (void)work; (void)cs; reportUnported("character select screen 2", 0x553c30); }
-void demo_func_005562c0(DemoMenuWork* work, CharSelectWork* cs) { (void)work; (void)cs; reportUnported("character select screen 3", 0x5562c0); }
-void demo_func_005577a0(DemoMenuWork* work, CharSelectWork* cs) { (void)work; (void)cs; reportUnported("character select screen 4", 0x5577a0); }
-void demo_func_00558430(DemoMenuWork* work, CharSelectWork* cs) { (void)work; (void)cs; reportUnported("character select screen 5", 0x558430); }
-void demo_func_00558970(DemoMenuWork* work, CharSelectWork* cs) { (void)work; (void)cs; reportUnported("character select screen 6", 0x558970); }
-void demo_func_00559050(DemoMenuWork* work, CharSelectWork* cs) { (void)work; (void)cs; reportUnported("character select screen 7", 0x559050); }
 
-/* Draw callbacks of the sub-screens, registered through the draw-callback list. */
+/* Draw callbacks of the character select screens (0x553420 list, 0x554870 scenario list, 0x557110 /
+ * 0x557dc0 dialogs), registered through the draw-callback list by demo_select.c. They only animate
+ * sprite visibility / word7a74 on the PS2; drawing is not wired on Windows yet. */
 void demo_func_00553420(void) {}
 void demo_func_00554870(void) {}
 void demo_func_00557110(void) {}

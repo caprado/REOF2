@@ -113,12 +113,9 @@ typedef struct GameData {
     void* workBufferPtr;             // Original: gp-0x64c0 - Work buffer pointer (set by func_001a0990)
 
     // --- Game state init (from func_001ae830) ---
-    uint8_t gameStateBuffer[0x1474]; // Original: 0x00311d30 - Game state buffer
-    uint8_t gameStateFlag1;          // Original: 0x00311d51 - Set to 1
-    uint8_t gameStateSearchResult;   // Original: 0x00311d54 - Result of 0xff search
-    uint8_t gameStateFlags;          // Original: 0x00311d55 - OR'd with 3
-    uint32_t gameStateValue1;        // Original: 0x003130bc - Set to 0x1f
-    uint32_t gameStateValue2;        // Original: 0x00312758 - Set to 0x1e
+    uint8_t gameStateBuffer[0x1474]; // Original: 0x00311d30 - Save/profile block: +0x21 (0x311d51) flag, +0x23 (0x311d53) option bits,
+                                     //   +0x24 (0x311d54) 0xff-table size, +0x25 (0x311d55) flags, +0x28 (0x311d58) unlock bits,
+                                     //   +0xa28 (0x312758) profile 0 character bits, +0x138c (0x3130bc) profile 1 character bits (profiles are 0x964 apart)
     uint32_t bitmask1[8];            // Original: 0x003130ec - Bitmask array (32 bytes)
     uint32_t bitmask2[8];            // Original: 0x00313100 - Bitmask array (32 bytes)
     uint32_t bitmask3[8];            // Original: 0x003130d8 - Bitmask array (32 bytes)
