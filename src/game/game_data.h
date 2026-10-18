@@ -145,7 +145,11 @@ typedef struct ObjectManager {
     uint8_t  pad0e[2];
     void*    heapBase;                  // +0x10 0x2aa910 count * 0x98 + 0x2b680 bytes
     void*    heapRecords;               // +0x14 0x2aa914 heapBase + count * 0x98
-    uint8_t  pad18[0x33c - 0x18];
+    uint8_t  pad18[4];                  // +0x18
+    uint32_t lists[0x64];               // +0x1c  object manager lists (heap references, OBJ_HEAP_REF)
+    int16_t  listSizes[0x64];           // +0x1ac records per list
+    uint8_t  listKinds[0x64];           // +0x274 kind + 1, 0 = released
+    uint8_t  pad2d8[0x33c - 0x2d8];
 } ObjectManager;
 
 typedef struct GameData {
@@ -440,6 +444,8 @@ typedef struct GameData {
     int32_t  itemDefCount24b1c0;     // Original: gp-0x5f30 (0x0024b1c0) - item definitions loaded
     void*    animPlayerBuffer24affc; // Original: gp-0x60f4 (0x0024affc) - animation buffer base for the player blocks (0x1324 each)
     int32_t  roomBufferIndex24afdc;  // Original: gp-0x6114 (0x0024afdc) - room texture / model double-buffer index (0/1)
+    int32_t  word24ac2c;             // Original: gp-0x64c4 (0x0024ac2c) - model packets in use (mesh_packets.c)
+    int32_t  word24acd0;             // Original: gp-0x6420 (0x0024acd0) - largest part stream built so far
 } GameData;
 
 /**

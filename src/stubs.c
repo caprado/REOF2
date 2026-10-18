@@ -112,21 +112,24 @@ void func_001dad60(uint8_t* player) { (void)player; }        // player motion lo
 void func_001db700(void) {}                                   // rtp data
 void func_001dbba0(void) {}                                   // epp data
 // Player model load (func_001a9e60 / func_005bfc40): texture slot upload and the model / motion tables (chunk 5c).
-void    func_001d71b0(uint8_t* player, int32_t character, int32_t variant) { (void)player; (void)character; (void)variant; }   // model table setup (0x484530 entry)
-int32_t func_001d61c0(uint8_t* entry, int32_t a1, const uint8_t* model, const uint8_t* motion, int32_t a4) { (void)entry; (void)a1; (void)model; (void)motion; (void)a4; return 0; }   // model / motion registration
 void    func_001d7340(uint8_t* player, int32_t character) { (void)player; (void)character; }   // 0x3bf590 entry setup
-void    func_001b10e0(uint8_t* entry) { (void)entry; }          // model entry release
 void    func_001b1fd0(uint8_t* entry) { (void)entry; }          // 0x3bf590 entry release
 void    func_001b18f0(uint8_t* record) { (void)record; }        // entity record clear
 void    func_001d89c0(int32_t character) { (void)character; }   // per-character extra data (0x2476e0)
 // Mode 1 room load (game_room.c / loadRoomNbd): model lists, room effects, collision, RDT, speaker set (chunk 5c).
-void     func_001b1550(uint8_t* entry) { (void)entry; }                                   // model list release (0x474840 / 0x38fe64)
-uint32_t func_001b2780(int32_t count, int32_t kind) { (void)count; (void)kind; return 0; }   // object manager list allocation
 void     func_001d8da0(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room textures
 void     func_001d7800(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // loose-file room NBD
 void     func_001d7a60(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // room effects
 void     func_001d5070(int32_t room, int32_t position, int32_t variant) { (void)room; (void)position; (void)variant; }   // ST_HIT collision (0x1d9480)
 void     func_001db2e0(void) {}                                   // speaker / voice set (spk)
+// Model registry callees still pending (model_registry.c): object record release, motion registration, loose files.
+void     func_001b17c0(uint8_t* entry) { (void)entry; }                          // object record release of an entry
+void     func_001b1700(uint8_t* entry) { (void)entry; }
+void     func_001b28a0(uint32_t listRef) { (void)listRef; }                      // object manager list release
+void     func_001b0e80(uint32_t ref) { (void)ref; }
+void     func_00192330(uint32_t ref) { (void)ref; }
+void     func_001d4c80(int32_t slot, uint8_t* entry, const uint8_t* motion) { (void)slot; (void)entry; (void)motion; }   // motion registration by slot range (0x1d9ac0 / 0x1d9b70 / ..)
+void     func_001d4db0(uint32_t id, int32_t a1, uint8_t* entry, int32_t flags) { (void)id; (void)a1; (void)entry; (void)flags; }   // loose-file model load
 void     func_001b2a00(void) {}                                   // room object list A
 void     func_001b2b20(void) {}                                   // room object list B
 void     func_001d6860(void) {}

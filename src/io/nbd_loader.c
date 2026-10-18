@@ -7,13 +7,11 @@
 #include "../overlays/game/game_player.h"
 #include "../graphics/render_state_manager.h"
 #include "../graphics/texture_slot_table.h"
+#include "../graphics/model_registry.h"
 #include <stdio.h>
 #include <string.h>
 
-extern void    func_001d71b0(uint8_t* player, int32_t character, int32_t variant);   // model table setup
-extern int32_t func_001d61c0(uint8_t* entry, int32_t a1, const uint8_t* model, const uint8_t* motion, int32_t a4);   // model / motion registration
 extern void    func_001d7340(uint8_t* player, int32_t character);             // 0x3bf590 entry setup
-extern uint32_t func_001b2780(int32_t count, int32_t kind);                   // object manager list allocation (PS2 pointer)
 
 /**
  * @category memory/cache
@@ -103,8 +101,8 @@ void loadPlayerNbd(int32_t index, uint8_t* player) {
     if (header[5] == 0 || header[9] == 0) {
         return;
     }
-    func_001d71b0(player, chr, player[0xbd0]);
-    func_001d61c0(&g_pools.region484530[index * 0x1468], 2, file + header[5], file + header[9], 0);
+    setupModelEntry(player, chr, player[0xbd0]);
+    registerModel(&g_pools.region484530[index * 0x1468], 2, file + header[5], file + header[9], NULL);
     syncGraphicsHardware();
     initPlayerObject(player, chr);                                 /* 0x1aa0e0 */
     if (*(uint16_t*)&player[0xbc8] != 0) {
@@ -128,7 +126,7 @@ void loadPlayerNbd(int32_t index, uint8_t* player) {
         if (entry[0] != 1) {
             return;
         }
-        func_001d61c0(entry + 4, 2, file + header[0x15], NULL, 0);
+        registerModel(entry + 4, 2, file + header[0x15], NULL, NULL);
     }
 }
 
@@ -176,9 +174,9 @@ void loadRoomNbd(int32_t room, int32_t position, int32_t variant) {
     }
     syncGraphicsHardware();
     setTextureSlotBase((g_game.roomBufferIndex24afdc << 7) + 0x1800);
-    *(uint32_t*)&g_pools.region4747e0[0x868] = func_001b2780(0x80, 6);   /* 0x475048 */
+    *(uint32_t*)&g_pools.region4747e0[0x868] = allocObjectList(0x80, 6);   /* 0x475048 */
     *(uint32_t*)&g_pools.region4747e0[0x878] = 0;                        /* 0x475058 */
-    func_001d61c0(&g_pools.region4747e0[0x60], 2, file + header[5], file + header[9], 0);   /* 0x474840 */
+    registerModel(&g_pools.region4747e0[0x60], 2, file + header[5], file + header[9], NULL);   /* 0x474840 */
     syncGraphicsHardware();
     for (i = 0; i < *(uint16_t*)&g_pools.region4747e0[0x60 + 0x812]; i++) {
         g_pools.region4747e0[0x8a0 + i] = 1;                       /* 0x4750c0 */
@@ -194,7 +192,7 @@ void loadRoomNbd(int32_t room, int32_t position, int32_t variant) {
     applyRenderState(0xc, 0);
     applyRenderState(0x66, 1);
     applyRenderState(2, 0);
-    *(uint32_t*)&g_pools.region38ae40[0x582c] = func_001b2780(0x400, 7);   /* 0x39066c */
+    *(uint32_t*)&g_pools.region38ae40[0x582c] = allocObjectList(0x400, 7);   /* 0x39066c */
     *(uint32_t*)&g_pools.region38ae40[0x583c] = 0;                         /* 0x39067c */
-    func_001d61c0(&g_pools.region38ae40[0x5024], 2, file + header[0xd], file + header[0x11], 0);   /* 0x38fe64 */
+    registerModel(&g_pools.region38ae40[0x5024], 2, file + header[0xd], file + header[0x11], NULL);   /* 0x38fe64 */
 }

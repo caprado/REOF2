@@ -9,8 +9,8 @@
 #include "../../game/game_state_manager.h"
 #include "../../io/nbd_loader.h"
 #include "../../graphics/texture_slot_table.h"
+#include "../../graphics/model_registry.h"
 
-extern void     func_001b1550(uint8_t* entry);                            // model list release
 extern void     func_001d8da0(int32_t room, int32_t position, int32_t variant);   // loose-file room textures
 extern void     func_001d7800(int32_t room, int32_t position, int32_t variant);   // loose-file room NBD
 extern void     func_001d7a60(int32_t room, int32_t position, int32_t variant);   // room effects
@@ -46,8 +46,8 @@ void loadRoomGeometry(int32_t room, int32_t position, int32_t variant) {
     if (cache[0] == (room & 0xff) && cache[1] == (position & 0xff) && cache[2] == (variant & 0xff)) {
         return;
     }
-    func_001b1550(&g_pools.region4747e0[0x60]);                    /* 0x474840 */
-    func_001b1550(&g_pools.region38ae40[0x5024]);                  /* 0x38fe64 */
+    releaseModelList(&g_pools.region4747e0[0x60]);                    /* 0x474840 */
+    releaseModelList(&g_pools.region38ae40[0x5024]);                  /* 0x38fe64 */
     releaseTextureSlots(0x1800, 0x800);
     syncGraphicsHardware();
     cache[0] = (uint8_t)room;

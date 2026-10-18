@@ -39,4 +39,9 @@ void    clearEntityPools(void);                          // func_001b1ea0
 int32_t mapDifficulty(int32_t difficulty);               // func_001ae5c0
 void    resetStreamLoader(void);                         // func_001ad120 (game_secondary_init.c)
 
+/* Object manager heap references: the PS2 stores pointers into the heap in 4-byte record fields;
+ * the port stores offset + 1 (0 keeps meaning "none") and resolves them with objectHeapPointer(). */
+#define OBJ_HEAP_REF(offset) ((uint32_t)(offset) + 1u)
+uint8_t* objectHeapPointer(uint32_t ref);
+
 #endif

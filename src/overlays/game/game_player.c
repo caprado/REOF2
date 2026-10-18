@@ -7,9 +7,9 @@
 #include "../../game/resource_queue.h"
 #include "../../io/nbd_loader.h"
 #include "../../graphics/texture_slot_table.h"
+#include "../../graphics/model_registry.h"
 #include <string.h>
 
-extern void func_001b10e0(uint8_t* entry);                       // model entry release
 extern void func_001b1fd0(uint8_t* entry);                       // 0x3bf590 entry release
 extern void func_001b18f0(uint8_t* record);                      // entity record clear
 extern void func_001d89c0(int32_t character);                    // per-character data load (0x2476e0)
@@ -34,7 +34,7 @@ uint8_t* playerModelEntry(const uint8_t* player) {
 static void releasePlayerModel(int32_t index, uint8_t* player, int32_t variant) {
     uint8_t* entry = &g_pools.region484530[index * 0x1468];
     if (*(uint32_t*)entry != 0) {
-        func_001b10e0(entry);
+        releaseModelEntry(entry);
     }
     if (variant == 0x1100) {
         func_001b1fd0(&g_pools.region3bf590[index * 0x834]);

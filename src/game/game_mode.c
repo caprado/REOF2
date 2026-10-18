@@ -162,10 +162,14 @@ void assignPlayerPads(void) {
 
 /*
  * The object manager heap keeps PS2 pointers in 4-byte slots. Windows pointers do not fit, so the
- * slots hold offsets from the heap base instead (a consumer resolves heapBase + offset).
+ * slots hold offset + 1 from the heap base instead (OBJ_HEAP_REF / objectHeapPointer).
  */
+uint8_t* objectHeapPointer(uint32_t ref) {
+    return (ref != 0) ? (uint8_t*)g_game.objMgr.heapBase + (ref - 1u) : NULL;
+}
+
 static void storeHeapOffset(uint8_t* at, const uint8_t* target) {
-    *(uint32_t*)at = (uint32_t)(target - (const uint8_t*)g_game.objMgr.heapBase);
+    *(uint32_t*)at = OBJ_HEAP_REF(target - (const uint8_t*)g_game.objMgr.heapBase);
 }
 
 /**
