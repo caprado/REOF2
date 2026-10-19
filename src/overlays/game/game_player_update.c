@@ -3,6 +3,7 @@
 #include "game_player_idle.h"
 #include "game_player_motion.h"
 #include "game_player_move.h"
+#include "game_player_collide.h"
 #include "game_player_walk.h"
 #include "../../game/player_pad.h"
 #include "../submain/submain_entity.h"
@@ -290,7 +291,7 @@ static void runStateHandler2(uint8_t* player) {
 void updatePlayerMain(uint8_t* player) {
     int32_t i;
     game_func_0063a380(player);
-    game_func_0063a290(player);
+    probePlayerGround(player);
     memcpy(player + 0x44, player + 0x38, 12);
     for (i = 0; i < 4; i++) {
         *(uint16_t*)(player + 0xa0 + i * 2) = *(uint16_t*)(player + 0x90 + i * 2);

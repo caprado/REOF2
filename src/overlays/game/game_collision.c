@@ -260,3 +260,39 @@ void probeGroundRecord(const float* pos, float* record, uint8_t kind) {
     record[12] = pos[0];
     record[14] = pos[2];
 }
+
+/**
+ * @category game/physics
+ * @status complete
+ * @original func_005f2b10
+ * @address 0x005f2b10
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Ground probe into a record: func_005f2c40 over pos with the record's +0x178 normal, +0x174 type,
+ *              +0x175 flags and +0x176 id, kind filter; the height goes to +0x170.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void probeRecordGround(uint8_t* record, const float* pos, uint8_t kind) {
+    float hit[16];
+    *(float*)(record + 0x170) = probeGround(pos, (float*)(record + 0x178), hit, record + 0x174, kind,
+                                            record + 0x175, (uint16_t*)(record + 0x176), 0);
+}
+
+/**
+ * @category game/physics
+ * @status complete
+ * @original func_005f2ba0
+ * @address 0x005f2ba0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Ground height at pos (func_005f2c40, kind filter) with the polygon flags written through flagsOut;
+ *              the normal, record, type and id go to the stack.
+ * @windows_compatibility high
+ * @author caprado
+ */
+float probeGroundFlags(const float* pos, uint8_t* flagsOut, uint8_t kind) {
+    float normal[3];
+    float hit[16];
+    uint8_t type;
+    uint16_t id;
+    return probeGround(pos, normal, hit, &type, kind, flagsOut, &id, 0);
+}

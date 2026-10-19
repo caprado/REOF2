@@ -35,5 +35,7 @@ float           probeGround(const float* pos, float* normalOut, float* record, u
                             uint8_t* flagsOut, uint16_t* idOut, int32_t fillRecord);       // func_005f2c40
 float           probeGroundHeight(const float* pos, uint8_t* typeOut, uint8_t kind);        // func_005f2b60
 void            probeGroundRecord(const float* pos, float* record, uint8_t kind);           // func_005f2be0
+void            probeRecordGround(uint8_t* record, const float* pos, uint8_t kind);          // func_005f2b10  +0x170 height, +0x174 type, +0x175 flags, +0x176 id, +0x178 normal
+float           probeGroundFlags(const float* pos, uint8_t* flagsOut, uint8_t kind);          // func_005f2ba0
 
 #endif

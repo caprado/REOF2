@@ -233,6 +233,10 @@ typedef struct GameData {
     int32_t  word755dc0;             // Original: 0x00755dc0 (game.bin) - -1 when the wall collision loads (func_005f5690)
     struct { uint16_t word0; uint16_t word2; void* entity; } entityList387dd0[32];   // Original: 0x00387dd0 - 8-byte entries {u16, u16, ptr} appended by func_005ac100
     int16_t  entityListCount24af4c;  // Original: 0x0024af4c (gp-0x61a4) - entries used (max 32; cleared by func_005ac0e0)
+    int8_t   byte24b1a4;             // Original: 0x0024b1a4 (gp-0x5f4c) - object floor data present (func_00688840 / func_00688ae0; read by func_0054b4f0)
+    float    float397214;            // Original: 0x00397214 - object floor reference height (func_0054b4f0)
+    uint8_t  objectVolumeCount24b0a4;   // Original: 0x0024b0a4 (gp-0x604c) - RDT section 0x10 volume count (func_00545b90)
+    uint8_t  objectZoneCount24b0a0;     // Original: 0x0024b0a0 (gp-0x6050) - RDT section 0x10 second table count
 
     // --- Keyframe library (ELF 0x18e210.., 0x192200..; src/graphics/keyframe.c) ---
     const uint8_t* keyframeSetBase;  // Original: gp-0x64dc (0x0024ac14) - base of the keyframe set being evaluated (func_00192200)

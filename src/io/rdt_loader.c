@@ -6,6 +6,7 @@
 #include "../overlays/game/game_room.h"
 #include "../overlays/game/game_camera.h"
 #include "../overlays/game/game_lighting.h"
+#include "../overlays/game/game_object_volumes.h"
 #include "../overlays/game/game_stubs.h"
 #include <stdio.h>
 #include <string.h>
@@ -33,7 +34,7 @@ static const RdtSectionRow s_rdtSections[] = {
     { (RdtSectionHandler)game_func_005975c0,       0xa,  0, 0 },
     { (RdtSectionHandler)game_func_00688da0,       0xe,  0, 0 },
     { (RdtSectionHandler)game_func_006100b0,       0xf,  0, 0 },
-    { (RdtSectionHandler)game_func_00545b90,       0x10, 0, 0 },
+    { (RdtSectionHandler)loadObjectVolumes,         0x10, 0, 0 },
     { NULL,                                        0x63, 0x63, 0x3e7 },
 };
 

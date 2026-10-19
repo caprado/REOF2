@@ -23,7 +23,6 @@ void game_func_00543620(uint32_t id, int32_t a1, int32_t a2);   // event timer e
 void game_func_0063afa0(int32_t a0);                            // play-time limit reached
 void game_func_00692940(int32_t a0);                            // type-11 node callback (func_00550da0)
 void game_func_006cbe40(void);
-void game_func_005ac160(void);
 void game_func_005ae150(void);
 void game_func_005ae1d0(void);
 void game_func_005ae210(void);
@@ -133,7 +132,6 @@ void game_func_0066b9e0(uint8_t* section, uint32_t size);   // section 1
 void game_func_005975c0(uint8_t* section, uint32_t size);   // section 0xa
 void game_func_00688da0(uint8_t* section, uint32_t size);   // section 0xe
 void game_func_006100b0(uint8_t* section, uint32_t size);   // section 0xf
-void game_func_00545b90(uint8_t* section, uint32_t size);   // section 0x10
 
 /* session draw callback callees (src/overlays/submain/submain_render.c) */
 void game_func_0068eb50(float* translation, uint8_t param);   // model draw params
@@ -162,7 +160,6 @@ void game_func_0065f360(uint8_t* player, int32_t a1, int32_t a2);
 void game_func_00639340(uint8_t* player);
 void game_func_0065d140(uint8_t* player, int32_t set);        // animation set
 void game_func_0063a380(uint8_t* player);
-void game_func_0063a290(uint8_t* player);
 void game_func_0063aab0(uint8_t* player);
 void game_func_0063ab00(uint8_t* player);
 void game_func_005c8a00(uint8_t* player);
@@ -210,5 +207,12 @@ int32_t game_func_00557010(uint8_t* player, uint8_t item);   // item usable here
 int32_t game_func_00624020(uint8_t* player);                 // interaction check
 
 void game_func_00545530(uint8_t* record);                    // animation event hooks (0x56a7f0 / 0x57d760: sounds, effects)
+
+/* collision pass callees (src/overlays/game/game_player_collide.c) */
+int32_t game_func_005f33d0(const float* from, float* to, float* contact, float* push, float* extra, uint32_t word190,
+                           uint32_t word194, float radius, int32_t isType2);   // wall sweep (0x5f3a80 / 0x5f4270)
+int32_t game_func_00545db0(const float* pos, uint8_t* entry);                   // point in object volume
+void game_func_0068c650(const float* pos, const float* previous, float* out);   // object floor resolve (0x68b150)
+void game_func_00614900(void);                                                  // enemy list ground pass
 
 #endif

@@ -101,6 +101,13 @@ typedef struct GamePools {
     uint8_t  lightTable3b11b0[0x10][0x60];   // 0x3b11b0 light sets of the current room (RDT section 0xd, game.bin 0x68dbb0 / 0x68d9d0)
     uint8_t  lightTable3b17b0[4][0x688];     // 0x3b17b0 room lights (RDT section 0xb, game.bin 0x68d6b0: u16 id, u16 count, 0x34-byte records)
     uint8_t  lightWork758b60[0x1d00];        // 0x758b60 (game.bin) light work areas cleared by 0x68d570: +0 32 words, +0x80 0x80 bytes, +0x100 / +0xf00 0xe00 bytes
+    uint8_t  objectVolumes395890[0x20][0x68];   // 0x395890 object volume table (byte 0 priority, byte 1 bit 0 active, +2 u16 id; func_00545b90 / func_00546420)
+    uint8_t  objectZones396590[4][0x1c];       // 0x396590 RDT section 0x10 second table (func_00545b90)
+    uint16_t word396600;                       // 0x396600 object id when no volume holds the point (func_00545b90 / func_00546420)
+    uint8_t  byte396602;                       // 0x396602 section 0x10 trailer word 1
+    uint8_t  byte396603;                       // 0x396603 section 0x10 trailer word 3
+    uint32_t word396604;                       // 0x396604 section 0x10 trailer word 2 or-ed over 0x80000000 (func_00545b50)
+    uint8_t  byte396608;                       // 0x396608 section 0x10 trailer word 4
     uint8_t  objectTable396e10[0x20][0x40];  // 0x396e10 room object table (byte 0 in use, +0x19 player bits, +0x1e height steps, +0x20 flags; func_0068aa90 / func_0068b270)
 } GamePools;
 

@@ -41,7 +41,6 @@ void game_func_00543620(uint32_t id, int32_t a1, int32_t a2) { (void)id; (void)a
 void game_func_0063afa0(int32_t a0) { (void)a0; reportUnported("time limit reached", 0x63afa0); }
 void game_func_00692940(int32_t a0) { (void)a0; reportUnported("type-11 node callback", 0x692940); }
 void game_func_006cbe40(void) { }
-void game_func_005ac160(void) { }
 void game_func_005ae150(void) { }
 void game_func_005ae1d0(void) { }
 void game_func_005ae210(void) { }
@@ -163,7 +162,6 @@ void game_func_0066b9e0(uint8_t* section, uint32_t size) { (void)section; (void)
 void game_func_005975c0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xa", 0x5975c0); }
 void game_func_00688da0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xe", 0x688da0); }
 void game_func_006100b0(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0xf", 0x6100b0); }
-void game_func_00545b90(uint8_t* section, uint32_t size) { (void)section; (void)size; reportUnported("RDT section 0x10", 0x545b90); }
 
 /* session draw callback callees (submain_render.c); silent: they run every rendered tick */
 void game_func_0068eb50(float* translation, uint8_t param) { (void)translation; (void)param; }
@@ -188,7 +186,6 @@ void game_func_005f6330(uint8_t* player) { (void)player; }
 void game_func_0063e970(uint8_t* player) { (void)player; }
 void game_func_00639340(uint8_t* player) { (void)player; }
 void game_func_0063a380(uint8_t* player) { (void)player; }
-void game_func_0063a290(uint8_t* player) { (void)player; }
 void game_func_0063aab0(uint8_t* player) { (void)player; }
 void game_func_0063ab00(uint8_t* player) { (void)player; }
 void game_func_005c8a00(uint8_t* player) { (void)player; }
@@ -241,3 +238,13 @@ int32_t game_func_00624020(uint8_t* player) { (void)player; return 0; }
 
 /* animation event hooks of func_0055eb00 (func_00545530 -> 0x56a7f0 / 0x56a910 / 0x57d760); silent */
 void game_func_00545530(uint8_t* record) { (void)record; }
+
+/* collision pass callees (game_player_collide.c); silent: they run every in-play frame */
+int32_t game_func_005f33d0(const float* from, float* to, float* contact, float* push, float* extra, uint32_t word190,
+                           uint32_t word194, float radius, int32_t isType2) {
+    (void)from; (void)to; (void)contact; (void)push; (void)extra; (void)word190; (void)word194; (void)radius; (void)isType2;
+    return 0;
+}
+int32_t game_func_00545db0(const float* pos, uint8_t* entry) { (void)pos; (void)entry; return 0; }
+void game_func_0068c650(const float* pos, const float* previous, float* out) { (void)previous; out[0] = pos[0]; out[1] = pos[1]; out[2] = pos[2]; }
+void game_func_00614900(void) { }

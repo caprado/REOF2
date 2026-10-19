@@ -1,3 +1,4 @@
+#include "game_player_collide.h"
 #include "game_world.h"
 #include "game_camera.h"
 #include "game_entry.h"                  // getGameFlag4912c8
@@ -82,7 +83,7 @@ void updateWorld(void) {
     game_func_006621d0();
     game_func_006973f0();
     game_func_006cbe40();
-    game_func_005ac160();
+    runCollisionPass();
     submain_func_00349a70();
     submain_func_00349b60();
     submain_func_00349bf0();
