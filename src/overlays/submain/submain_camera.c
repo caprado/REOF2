@@ -166,3 +166,18 @@ void buildViewMatrix(void) {
     multiplyMatrices(cam->viewMatrix, roll, basis);
     invertRigidMatrix(cam->viewMatrix);
 }
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00343100
+ * @address 0x00343100
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description cos(angle * 2 pi / 65536) through func_00191f50 (gp-0x7fbc = 2 pi / 65536). The halfword is
+ *              zero-extended, so its sign branch is never taken.
+ * @windows_compatibility high
+ * @author caprado
+ */
+float cosOfAngleUnits(uint16_t angle) {
+    return cosineRadians(9.58738019107841e-05f * (float)(int32_t)angle);
+}

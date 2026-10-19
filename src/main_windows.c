@@ -30,6 +30,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <windows.h>
+#include <fenv.h>
 #include "platform/windows/opengl_renderer.h"
 #include "game/texture_manager.h"
 #include "graphics/texture_slot.h"
@@ -386,6 +387,10 @@ int main(int argc, char* argv[]) {
     printf("  PS2 to Windows OpenGL Port\n");
     printf("================================================\n\n");
 
+    /* Validation aid: PCSX2 runs the EE FPU and VU0 with round-toward-zero; this makes the port truncate too. */
+    if (getenv("REOF2_FPU_CHOP")) {
+        fesetround(FE_TOWARDZERO);
+    }
     printf("[DEBUG] Starting initialization...\n");
     fflush(stdout);
 

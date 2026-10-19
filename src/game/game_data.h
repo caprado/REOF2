@@ -231,6 +231,8 @@ typedef struct GameData {
     struct CollisionGrid collisionGround;   // Original: 0x00394fb8..0x00394fd4 + 0x00394fdc - ground grid
     int32_t  word24b110;             // Original: gp-0x5fe0 (0x0024b110) - cleared when the wall collision loads (func_005f5690)
     int32_t  word755dc0;             // Original: 0x00755dc0 (game.bin) - -1 when the wall collision loads (func_005f5690)
+    struct { uint16_t word0; uint16_t word2; void* entity; } entityList387dd0[32];   // Original: 0x00387dd0 - 8-byte entries {u16, u16, ptr} appended by func_005ac100
+    int16_t  entityListCount24af4c;  // Original: 0x0024af4c (gp-0x61a4) - entries used (max 32; cleared by func_005ac0e0)
 
     // --- Keyframe library (ELF 0x18e210.., 0x192200..; src/graphics/keyframe.c) ---
     const uint8_t* keyframeSetBase;  // Original: gp-0x64dc (0x0024ac14) - base of the keyframe set being evaluated (func_00192200)

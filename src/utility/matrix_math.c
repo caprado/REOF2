@@ -472,3 +472,89 @@ void rotateVectorXZ(float* v, float angle) {
     v[0] = c * x + s * z;
     v[2] = (-s) * x + c * z;
 }
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_0018f2b0
+ * @address 0x0018f2b0
+ * @description VU0 cosine: the range reduction (gp-0x7fcc / gp-0x7fc8 = -+pi, 0x216420 = 1/pi, pi) and the
+ *              0x216430 polynomial of pi/2 -+ angle of func_0018f3a0 without the sine.
+ * @windows_compatibility high
+ * @author caprado
+ */
+float computeCosine(float angle) {
+    float x, x2, x4, x6, x8, c;
+    if (angle <= -PS2_PI || !(angle < PS2_PI)) {
+        int32_t k = (int32_t)(angle * 0.31830987334251404f);        /* vftoi0: truncation */
+        int32_t positive = (angle > 0.0f) ? 1 : 0;
+        k = (k + positive) & ~1;
+        angle = angle - (float)k * PS2_PI;
+    }
+    if (angle < 0.0f) {
+        x = PS2_HALF_PI + angle;
+    } else {
+        x = PS2_HALF_PI - angle;
+    }
+    x2 = x * x;
+    x4 = x2 * x2;
+    x6 = x2 * x4;
+    x8 = x4 * x4;
+    c = x;
+    c = c + x2 * (s_sinCoefficients[3] * x);
+    c = c + x4 * (s_sinCoefficients[2] * x);
+    c = c + x6 * (s_sinCoefficients[1] * x);
+    c = c + x8 * (s_sinCoefficients[0] * x);
+    return c;
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00191f50
+ * @address 0x00191f50
+ * @description Tail-calls func_0018f2b0: cos(angle).
+ * @windows_compatibility high
+ * @author caprado
+ */
+float cosineRadians(float angle) {
+    return computeCosine(angle);
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_001914f0
+ * @address 0x001914f0
+ * @description VU0 orthonormal basis from two vectors: row 1 = normalised b, row 0 = normalised
+ *              cross(row 1, normalised a) (vopmula / vopmsub), row 2 = cross(row 0, row 1); the w column is
+ *              0, 0, 0, 1 and row 3 xyz is left as it was.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void buildBasisFromVectors(float* out, const float* b, const float* a) {
+    float row0[3], row1[3], row2[3];
+    float d, q;
+    row0[0] = a[0]; row0[1] = a[1]; row0[2] = a[2];
+    row1[0] = b[0]; row1[1] = b[1]; row1[2] = b[2];
+    d = (row0[0] * row0[0] + row0[1] * row0[1]) + row0[2] * row0[2];
+    q = 1.0f / sqrtf(d);
+    row0[0] *= q; row0[1] *= q; row0[2] *= q;
+    d = (row1[0] * row1[0] + row1[1] * row1[1]) + row1[2] * row1[2];
+    q = 1.0f / sqrtf(d);
+    row1[0] *= q; row1[1] *= q; row1[2] *= q;
+    d = row1[1] * row0[2] - row0[1] * row1[2];                  /* row0 = row1 x row0 */
+    row2[1] = row1[2] * row0[0] - row0[2] * row1[0];
+    row2[2] = row1[0] * row0[1] - row0[0] * row1[1];
+    row0[0] = d; row0[1] = row2[1]; row0[2] = row2[2];
+    d = (row0[0] * row0[0] + row0[1] * row0[1]) + row0[2] * row0[2];
+    q = 1.0f / sqrtf(d);
+    row0[0] *= q; row0[1] *= q; row0[2] *= q;
+    row2[0] = row0[1] * row1[2] - row1[1] * row0[2];            /* row2 = row0 x row1 */
+    row2[1] = row0[2] * row1[0] - row1[2] * row0[0];
+    row2[2] = row0[0] * row1[1] - row1[0] * row0[1];
+    out[0] = row0[0]; out[1] = row0[1]; out[2]  = row0[2]; out[3]  = 0.0f;
+    out[4] = row1[0]; out[5] = row1[1]; out[6]  = row1[2]; out[7]  = 0.0f;
+    out[8] = row2[0]; out[9] = row2[1]; out[10] = row2[2]; out[11] = 0.0f;
+    out[15] = 1.0f;
+}

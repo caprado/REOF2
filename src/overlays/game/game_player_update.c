@@ -2,6 +2,7 @@
 #include "game_stubs.h"
 #include "game_player_idle.h"
 #include "game_player_motion.h"
+#include "game_player_move.h"
 #include "game_player_walk.h"
 #include "../../game/player_pad.h"
 #include "../submain/submain_entity.h"
@@ -437,14 +438,14 @@ void updatePlayers(void) {
         applyPendingRespawn(p);
         updatePlayerMain(p);
         if (game_func_00638990(p) != 0) {
-            game_func_006319e0(p);
+            applyPushVelocity(p);
             *(uint16_t*)(p + 0x546) |= 4;
         } else {
-            game_func_006318e0(p);
-            game_func_006319e0(p);
+            applyRootMotion(p);
+            applyPushVelocity(p);
         }
         updatePlayerBlend(p);
-        game_func_00631b00(p);
+        queuePlayerEntityListEntry(p);
         if (*(uint32_t*)(p + 0xbbc) & 0x8000000u) {
             *(uint32_t*)(p + 0xbbc) &= 0xf7ffffffu;
             transformPlayerVector(p);

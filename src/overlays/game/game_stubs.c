@@ -185,9 +185,6 @@ void game_func_0068d350(void) { }
 
 /* player update callees (game_player_update.c); silent: they run every in-play frame */
 void game_func_005f6330(uint8_t* player) { (void)player; }
-void game_func_006319e0(uint8_t* player) { (void)player; }
-void game_func_006318e0(uint8_t* player) { (void)player; }
-void game_func_00631b00(uint8_t* player) { (void)player; }
 void game_func_0063e970(uint8_t* player) { (void)player; }
 void game_func_00639340(uint8_t* player) { (void)player; }
 void game_func_0063a380(uint8_t* player) { (void)player; }

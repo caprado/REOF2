@@ -156,9 +156,6 @@ void game_func_0068d350(void);                               // mode 2
 /* player update callees (src/overlays/game/game_player_update.c); silent per-frame stubs */
 void game_func_005f6330(uint8_t* player);
 int32_t game_func_00638990(uint8_t* player);
-void game_func_006319e0(uint8_t* player);
-void game_func_006318e0(uint8_t* player);
-void game_func_00631b00(uint8_t* player);
 void game_func_0063e970(uint8_t* player);
 int32_t game_func_0068b150(uint8_t* out, float* position);   // floor object under a position
 void game_func_0065f360(uint8_t* player, int32_t a1, int32_t a2);
