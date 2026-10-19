@@ -1,4 +1,6 @@
 #include "submain_vector.h"
+#include "../../utility/matrix_math.h"      // floatAbs
+#include "../../utility/vector_math.h"
 
 /**
  * @category utility/math
@@ -41,4 +43,89 @@ void closestPointOnLine(const float* p0, const float* p1, const float* q, float*
     out[0] = p0[0] + dx * t;
     out[1] = p0[1] + dy * t;
     out[2] = p0[2] + dz * t;
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_003434f0
+ * @address 0x003434f0
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description out = a + b (three floats through VU0 vadd.xyz).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void addVectors(float* out, const float* a, const float* b) {
+    float t[3];
+    t[0] = a[0] + b[0];
+    t[1] = a[1] + b[1];
+    t[2] = a[2] + b[2];
+    out[0] = t[0];
+    out[1] = t[1];
+    out[2] = t[2];
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_003435d0
+ * @address 0x003435d0
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description out = v * s (three floats through VU0 vmulx.xyz).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void scaleVector(float* out, const float* v, float s) {
+    float t[3];
+    t[0] = v[0] * s;
+    t[1] = v[1] * s;
+    t[2] = v[2] * s;
+    out[0] = t[0];
+    out[1] = t[1];
+    out[2] = t[2];
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00343810
+ * @address 0x00343810
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description Copies v to out and zeroes every component whose magnitude is below 0.001 (gp-0x7dd0).
+ * @windows_compatibility high
+ * @author caprado
+ */
+void zeroSmallComponents(float* out, const float* v) {
+    out[0] = v[0];
+    out[1] = v[1];
+    out[2] = v[2];
+    if (floatAbs(v[0]) < 0.0010000000474974513f) {
+        out[0] = 0.0f;
+    }
+    if (floatAbs(v[1]) < 0.0010000000474974513f) {
+        out[1] = 0.0f;
+    }
+    if (floatAbs(v[2]) < 0.0010000000474974513f) {
+        out[2] = 0.0f;
+    }
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00343630
+ * @address 0x00343630
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description out = normalised cross(q - b, a - b); returns 1 when its length is not zero, else 0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t edgePlaneNormal(const float* a, const float* b, const float* q, float* out) {
+    float ab[3];
+    float qb[3];
+    subtractVectors(ab, a, b);
+    subtractVectors(qb, q, b);
+    crossProduct(out, qb, ab);
+    normalizeVector(out);
+    return (vectorLength(out) == 0.0f) ? 0 : 1;
 }

@@ -49,6 +49,7 @@
 #include "audio/sound_bank.h"
 #include "platform/windows/input.h"
 #include "platform/windows/trace.h"
+#include "platform/windows/collision_dump.h"
 #include "platform/windows/room_debug_render.h"
 #include "graphics/mesh_render.h"
 
@@ -182,6 +183,7 @@ static void gameTick(void) {
 
     // Validation: log watched state transitions (only when REOF2_TRACE is set)
     trace_frame();
+    collisionDumpTick();
     s_tickCount++;
     s_statTicks++;
 }

@@ -4,7 +4,7 @@
 #include "../../utility/matrix_math.h"
 
 /* The EE compiler's unsigned-int-to-float idiom (cvt.s.w of the halved value when bit 31 is set). */
-static float unsignedToFloat(int32_t v) {
+float unsignedToFloat(int32_t v) {
     if (v >= 0) {
         return (float)v;
     }

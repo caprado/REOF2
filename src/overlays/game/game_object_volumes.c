@@ -1,6 +1,8 @@
 #include "game_object_volumes.h"
 #include "../../game/game_data.h"
 #include "../../game/game_pools.h"
+#include "../submain/submain_vector.h"      // edgePlaneNormal, subtractVectors
+#include "../../utility/vector_math.h"
 #include <string.h>
 
 /**
@@ -81,4 +83,63 @@ void loadObjectVolumes(uint8_t* section, uint32_t size) {
     g_pools.word396604 = g_pools.word396604 | trailer[2];
     g_pools.byte396603 = (uint8_t)trailer[3];
     g_pools.byte396608 = (uint8_t)trailer[4];
+}
+
+/**
+ * @category game/physics
+ * @status complete
+ * @original func_00545d50
+ * @address 0x00545d50
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description 1 when point lies on the positive side of the plane through a with the given normal
+ *              (dot(point - a, normal) > 0), else 0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t isOutsidePlane(const float* point, const float* a, const float* normal) {
+    float d[3];
+    subtractVectors(d, point, a);
+    return (dotProduct(d, normal) <= 0.0f) ? 0 : 1;
+}
+
+/**
+ * @category game/physics
+ * @status complete
+ * @original func_00545db0
+ * @address 0x00545db0
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Point-in-volume test over the eight integer vertices of a 0x395890 entry (+4.., 12 bytes
+ *              each): the point (y + 10) must be on or behind the six face planes built by func_00343630
+ *              from the vertex triples (0 3 1), (0 1 4), (0 4 3), (6 7 5), (6 2 7), (6 5 2); a degenerate
+ *              face or a null argument gives 0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t isPointInObjectVolume(const float* pos, const uint8_t* entry) {
+    static const uint8_t s_faces[6][3] = { { 0, 3, 1 }, { 0, 1, 4 }, { 0, 4, 3 }, { 6, 7, 5 }, { 6, 2, 7 }, { 6, 5, 2 } };
+    float point[3];
+    float a[3], b[3], c[3];
+    float normal[3];
+    int32_t face, k;
+    if (pos == NULL || entry == NULL) {
+        return 0;
+    }
+    point[0] = pos[0];
+    point[1] = pos[1];
+    point[2] = pos[2];
+    point[1] = point[1] + 10.0f;
+    for (face = 0; face < 6; face++) {
+        for (k = 0; k < 3; k++) {
+            a[k] = (float)*(const int32_t*)(entry + 4 + s_faces[face][0] * 12 + k * 4);
+            b[k] = (float)*(const int32_t*)(entry + 4 + s_faces[face][1] * 12 + k * 4);
+            c[k] = (float)*(const int32_t*)(entry + 4 + s_faces[face][2] * 12 + k * 4);
+        }
+        if (edgePlaneNormal(a, b, c, normal) == 0) {
+            return 0;
+        }
+        if (isOutsidePlane(point, a, normal) != 0) {
+            return 0;
+        }
+    }
+    return 1;
 }

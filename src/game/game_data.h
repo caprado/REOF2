@@ -237,6 +237,9 @@ typedef struct GameData {
     float    float397214;            // Original: 0x00397214 - object floor reference height (func_0054b4f0)
     uint8_t  objectVolumeCount24b0a4;   // Original: 0x0024b0a4 (gp-0x604c) - RDT section 0x10 volume count (func_00545b90)
     uint8_t  objectZoneCount24b0a0;     // Original: 0x0024b0a0 (gp-0x6050) - RDT section 0x10 second table count
+    int32_t  wallContactCount24b118;    // Original: 0x0024b118 (gp-0x5fd8) - wall sweep contacts (max 6; func_005f33d0 / func_005f3a80)
+    int32_t  wallResolvedCount24b114;   // Original: 0x0024b114 (gp-0x5fdc) - contacts turned into a push (func_005f4270)
+    uint8_t  wallResolved24b120[8];     // Original: 0x0024b120 (gp-0x5fd0) - their contact indices
 
     // --- Keyframe library (ELF 0x18e210.., 0x192200..; src/graphics/keyframe.c) ---
     const uint8_t* keyframeSetBase;  // Original: gp-0x64dc (0x0024ac14) - base of the keyframe set being evaluated (func_00192200)

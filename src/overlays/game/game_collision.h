@@ -26,6 +26,7 @@ typedef struct CollisionGrid {
     int32_t   loaded;           /* 0x394fdc / 0x394fd8, cleared at load */
 } CollisionGrid;
 
+float           unsignedToFloat(int32_t v);                                                 // the PS2 unsigned -> float idiom (srl / andi / or / cvt / add)
 void            setupWallCollision(uint8_t* file);                                          // func_005f1e20
 void            setupGroundCollision(uint8_t* file);                                        // func_005f1f50
 void            resetCollisionMarkers(void);                                                // func_005f5690

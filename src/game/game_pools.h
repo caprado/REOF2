@@ -101,6 +101,15 @@ typedef struct GamePools {
     uint8_t  lightTable3b11b0[0x10][0x60];   // 0x3b11b0 light sets of the current room (RDT section 0xd, game.bin 0x68dbb0 / 0x68d9d0)
     uint8_t  lightTable3b17b0[4][0x688];     // 0x3b17b0 room lights (RDT section 0xb, game.bin 0x68d6b0: u16 id, u16 count, 0x34-byte records)
     uint8_t  lightWork758b60[0x1d00];        // 0x758b60 (game.bin) light work areas cleared by 0x68d570: +0 32 words, +0x80 0x80 bytes, +0x100 / +0xf00 0xe00 bytes
+    uint8_t  wallContacts756a40[8][0x38];      // 0x756a40 wall sweep contacts: polygon copies (6 used; func_005f3a80)
+    float    wallContactPoints7569e0[8][3];    // 0x7569e0 segment end per contact
+    float    wallContactNearest756980[8][3];   // 0x756980 nearest point on the polygon per contact
+    float    wallContactStarts756920[8][3];    // 0x756920 reference point of an edge contact
+    uint16_t wallContactFlags756910[8];        // 0x756910 side flags per contact (bit 0 end behind, bit 1 crossing)
+    uint16_t wallContactKinds756900[8];        // 0x756900 0 = face contact, 1 = edge / vertex contact
+    const uint8_t* wallHits756bd0[20];         // 0x756bd0 polygons that produced a contact in the current sweep
+    uint8_t  dynamicWalls755e80[0x2f][0x38];   // 0x755e80 dynamic wall polygons (count gp-0x5fe0; func_005f54d0)
+    uint8_t  doorRecords479700[0x10][0x60];    // 0x479700 door / event object records: +0x21 state (func_00543810), +0x34 state (func_005f3070); base inferred from the 0x60 stride
     uint8_t  objectVolumes395890[0x20][0x68];   // 0x395890 object volume table (byte 0 priority, byte 1 bit 0 active, +2 u16 id; func_00545b90 / func_00546420)
     uint8_t  objectZones396590[4][0x1c];       // 0x396590 RDT section 0x10 second table (func_00545b90)
     uint16_t word396600;                       // 0x396600 object id when no volume holds the point (func_00545b90 / func_00546420)

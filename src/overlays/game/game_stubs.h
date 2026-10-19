@@ -187,7 +187,6 @@ void game_func_0059d250(uint8_t* player);
 void game_func_006173e0(uint8_t* player);
 void game_func_00652900(uint8_t* player);
 void game_func_00652ca0(uint8_t* player);
-void game_func_00640a30(uint8_t* player);
 void game_func_006413b0(uint8_t* player);
 void game_func_00641790(uint8_t* player);
 void game_func_00641a80(uint8_t* player);
@@ -209,9 +208,6 @@ int32_t game_func_00624020(uint8_t* player);                 // interaction chec
 void game_func_00545530(uint8_t* record);                    // animation event hooks (0x56a7f0 / 0x57d760: sounds, effects)
 
 /* collision pass callees (src/overlays/game/game_player_collide.c) */
-int32_t game_func_005f33d0(const float* from, float* to, float* contact, float* push, float* extra, uint32_t word190,
-                           uint32_t word194, float radius, int32_t isType2);   // wall sweep (0x5f3a80 / 0x5f4270)
-int32_t game_func_00545db0(const float* pos, uint8_t* entry);                   // point in object volume
 void game_func_0068c650(const float* pos, const float* previous, float* out);   // object floor resolve (0x68b150)
 void game_func_00614900(void);                                                  // enemy list ground pass
 

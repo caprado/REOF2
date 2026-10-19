@@ -1,4 +1,5 @@
 #include "game_player_motion.h"
+#include "game_player_walk.h"              // turnRate
 #include "game_animation.h"
 #include "game_motion_tables.h"
 #include "game_player_idle.h"
@@ -257,4 +258,105 @@ void playerMotionIdle(uint8_t* player) {
         default:
             return;
     }
+}
+
+/**
+ * @category game/entity
+ * @status complete
+ * @original func_00640a30
+ * @address 0x00640a30
+ * @overlay game.bin (BIN/2.DAT, slot 2)
+ * @description Motion phase of turning in place (sub-states 1 left / 2 right): +0xbbc |= 0x100; a state
+ *              reset (func_0063b190) restarts the idle (0x2050 over 10 frames). The heading +0x92 moves by
+ *              the turn rate (func_00632da0) each frame, down for sub-state 1. Step 0: pose 0, saved pose
+ *              cleared, +0xd14 = 1, speed +0xbc0 = 1.0 (1.2 under flag 0x20), then step 1: step 2 and,
+ *              unless flag 0x800000 of +0xbb8, the track is marked pending and the turn motion (0x2004 when
+ *              it already plays, else 0x2003) is started from its loop start over 14 frames, or advanced
+ *              when it is the current one. Step 2: the animation advances. Step 0xff or any other step
+ *              restarts the idle over 12 frames. The root delta is cleared on every path.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void playerMotionTurn(uint8_t* player) {
+    FLAGS2(player) |= 0x100;
+    if (checkStateReset(player) != 0) {
+        player[0x54b] = 0;
+        *(uint16_t*)(player + 0x544) &= 0xfffe;
+        player[8] = 1;
+        player[9] = 0;
+        player[0xa] = 1;
+        savePlayerPose(player);
+        player[0xb] = 0;
+        playAnimation(player, 0x2050, 0.0f, 10.0f);
+        enableTrackLoops(player);
+        return;
+    }
+    if (player[9] == 1) {
+        *(uint16_t*)(player + 0x92) = (uint16_t)(*(int16_t*)(player + 0x92) - turnRate(player));
+    } else {
+        *(uint16_t*)(player + 0x92) = (uint16_t)(*(int16_t*)(player + 0x92) + turnRate(player));
+    }
+    switch (player[0xa]) {
+    case 0:
+        player[0xa] = 1;
+        player[0x54b] = 0;
+        clearSavedPose(player);
+        player[0xd14] = 1;
+        *(uint32_t*)(player + 0xbc0) = 0x3f800000u;
+        if (FLAGS(player) & 8) {
+            *(float*)(player + 0xbc0) = 1.0f;
+        }
+        if (FLAGS(player) & 0x20) {
+            *(float*)(player + 0xbc0) = 1.2000000476837158f;                 /* gp-0x7e70 */
+        }
+        /* fall through */
+    case 1: {
+        uint16_t current;
+        uint16_t target;
+        player[0xa] = player[0xa] + 1;
+        if (FLAGS(player) & 0x800000) {
+            advanceAnimation(player, *(float*)(player + 0xbc0));
+            *(uint32_t*)(player + 0x4e4) = 0;
+            *(uint32_t*)(player + 0x4e8) = 0;
+            *(uint32_t*)(player + 0x4ec) = 0;
+            return;
+        }
+        markTrackPending(player);
+        current = *(uint16_t*)(player + 0x520);
+        target = (current == 0x2004) ? 0x2004 : 0x2003;
+        if (current == target) {
+            advanceAnimation(player, *(float*)(player + 0xbc0));
+            enableTrackLoops(player);
+            *(uint32_t*)(player + 0x4e4) = 0;
+        } else {
+            float start = motionSetLoopStart(player, target, 0);
+            playAnimation(player, target, start, 14.0f);
+            *(uint32_t*)(player + 0x4e4) = 0;
+            enableTrackLoops(player);
+        }
+        *(uint32_t*)(player + 0x4e8) = 0;
+        *(uint32_t*)(player + 0x4ec) = 0;
+        return;
+    }
+    case 2:
+        advanceAnimation(player, *(float*)(player + 0xbc0));
+        *(uint32_t*)(player + 0x4e4) = 0;
+        *(uint32_t*)(player + 0x4e8) = 0;
+        *(uint32_t*)(player + 0x4ec) = 0;
+        return;
+    case 0xff:
+        player[0x54b] = 0;
+        break;
+    default:
+        player[0x54b] = 0;
+        break;
+    }
+    *(uint16_t*)(player + 0x544) &= 0xfffe;
+    player[8] = 1;
+    player[9] = 0;
+    player[0xa] = 1;
+    savePlayerPose(player);
+    player[0xb] = 0;
+    playAnimation(player, 0x2050, 0.0f, 12.0f);
+    enableTrackLoops(player);
 }

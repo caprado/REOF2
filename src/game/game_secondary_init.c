@@ -132,9 +132,10 @@ static void initializeResourceSubsystems(void) {
     // Original: jal 0x12b2e0 - PS2 thread/rendering init
     // PS2-specific, removed for Windows
 
-    // Original: sb $v0, 0x37b7($at) where v0 = 1
-    // Set subsystem ready flag
-    g_game.systemStateBuffer[0x17] = 1;                    // 0x3137b7: files come from the archives
+    // Original: sb $v0, 0x37b7($at) where v0 = the result of func_001a8600(-1), the "0flist.dir" load
+    // (the disc carries 0FLIST.DIR, PCSX2 reports 1): room files come from the room archives (r%03d.afs)
+    // through the "w%s" / "g%s" style names of the loaders, not from romdata paths.
+    g_game.systemStateBuffer[0x17] = 1;                    // 0x3137b7
 
     // Original: jal 0x1a8600 - loads "0flist.dir" from "cdrom0:"
     // PS2 filesystem, removed for Windows

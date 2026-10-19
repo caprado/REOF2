@@ -1,5 +1,7 @@
 #include "game_player_collide.h"
 #include "game_collision.h"
+#include "game_wall_sweep.h"
+#include "game_object_volumes.h"
 #include "game_stubs.h"
 #include "game_player.h"                    // playerModelEntry
 #include "../../game/game_data.h"
@@ -88,7 +90,7 @@ void applyWallCollision(uint8_t* record) {
     if (*(uint16_t*)(record + 0x546) & 1) {
         return;
     }
-    if (game_func_005f33d0(from, to, contact, push, extra, *(uint32_t*)(record + 0x190), *(uint32_t*)(record + 0x194),
+    if (sweepWalls(from, to, contact, push, extra, *(uint32_t*)(record + 0x190), *(uint32_t*)(record + 0x194),
                            *(float*)(record + 0x1b8), (record[2] == 2) ? 1 : 0) == 0) {
         return;
     }
@@ -129,7 +131,7 @@ uint16_t findObjectVolume(const float* pos) {
         if (entry[0] == 0 || !(entry[1] & 1)) {
             continue;
         }
-        if (game_func_00545db0(pos, entry) != 1) {
+        if (isPointInObjectVolume(pos, entry) != 1) {
             continue;
         }
         if (bestPriority < entry[0]) {

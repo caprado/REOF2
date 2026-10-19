@@ -10,5 +10,6 @@ int32_t updateStance(uint8_t* player);                       // func_006332c0
 int32_t checkStanceChange(uint8_t* player);                  // func_006243d0
 void    playStanceMotion(uint8_t* player);                   // func_0064ca50
 void    playerMotionIdle(uint8_t* player);                   // func_006408a0
+void    playerMotionTurn(uint8_t* player);                   // func_00640a30
 
 #endif

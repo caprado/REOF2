@@ -208,7 +208,7 @@ void playerSubStateDispatch(uint8_t* player) {
     *(uint32_t*)(player + 0xbb8) &= ~0x400u;
     switch (player[9]) {
         case 0: case 12: case 13: case 14: playerMotionIdle(player); break;
-        case 1: case 2:                    game_func_00640a30(player); break;
+        case 1: case 2:                    playerMotionTurn(player); break;
         case 3: case 4: case 5:            playerMotionWalk(player); break;
         case 6: case 7: case 8:            game_func_006413b0(player); break;
         case 9: case 10: case 11:          game_func_00641790(player); break;
