@@ -1,0 +1,29 @@
+void func_00677d20() {
+    // MIPS register variables
+    int32_t v0, v1, a0, a1, a2, a3, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9;
+    int32_t s0, s1, s2, s3, s4, s5, s6, s7;
+    uintptr_t sp, gp, fp, ra;                                   // Pointer registers (as integers for arithmetic)
+    int32_t at;                                                 // Assembler temporary register
+    int32_t hi, lo;                                             // Multiply/divide result registers
+    
+    sp = sp + -0x20;                                            // 0x00677d20: addiu $sp, $sp, -0x20
+    a1 = 0;                                                     // 0x00677d24: move $a1, $zero
+    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00677d28: sd $ra, 0x10($sp)
+    *(vec128_t*)(sp) = s0;                                      // 0x00677d2c: sq $s0, 0($sp)
+    v0 = *(uint8_t*)((a0) + 0xa);                               // 0x00677d30: lbu $v0, 0xa($a0)
+    v0 = v0 + 1;                                                // 0x00677d34: addiu $v0, $v0, 1
+    *(uint8_t*)((a0) + 0xa) = v0;                               // 0x00677d38: sb $v0, 0xa($a0)
+    a2 = *(int8_t*)((a0) + 0xbb5);                              // 0x00677d3c: lb $a2, 0xbb5($a0)
+    func_00615370();  // 615370                                 // 0x00677d40: jal 0x615370
+    s0 = a0;                                                    // 0x00677d44: move $s0, $a0
+    a0 = s0;                                                    // 0x00677d48: move $a0, $s0
+    a1 = 2;                                                     // 0x00677d4c: addiu $a1, $zero, 2
+    func_00686670();  // 686670                                 // 0x00677d50: jal 0x686670
+    a2 = 0;                                                     // 0x00677d54: move $a2, $zero
+    func_0055efb0();  // 55efb0                                 // 0x00677d58: jal 0x55efb0
+    a0 = s0;                                                    // 0x00677d5c: move $a0, $s0
+    ra = *(int64_t*)((sp) + 0x10);                              // 0x00677d60: ld $ra, 0x10($sp)
+    s0 = *(vec128_t*)(sp);                                      // 0x00677d64: lq $s0, 0($sp)
+    return;                                                     // 0x00677d68: jr $ra
+    sp = sp + 0x20;                                             // 0x00677d6c: addiu $sp, $sp, 0x20
+}

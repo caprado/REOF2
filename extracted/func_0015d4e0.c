@@ -25,9 +25,6 @@ void func_0015d4e0() {
 label_0x15d520:
     s0 = *(int64_t*)(sp);                                       // 0x0015d520: ld $s0, 0($sp)
     ra = *(int64_t*)((sp) + 8);                                 // 0x0015d524: ld $ra, 8($sp)
-    goto label_0x15d530;                                        // 0x0015d528: j 0x15d530
+    return func_0015d530();  // Tail call                       // 0x0015d528: j 0x15d530
     sp = sp + 0x10;                                             // 0x0015d52c: addiu $sp, $sp, 0x10
-label_0x15d530:
-    return;                                                     // 0x0015d530: jr $ra
-    v0 = *(int32_t*)((a0) + 0x54);                              // 0x0015d534: lw $v0, 0x54($a0)
 }

@@ -12,22 +12,4 @@ void func_00679160() {
     v0 = v0 + v1;                                               // 0x0067916c: addu $v0, $v0, $v1
     v0 = *(int32_t*)(v0);                                       // 0x00679170: lw $v0, 0($v0)
     /* indirect jump via v0 (switch / jump table) */            // 0x00679174: jr $v0
-    /* nop */                                                   // 0x00679178: nop 
-    /* nop */                                                   // 0x0067917c: nop 
-    sp = sp + -0x20;                                            // 0x00679180: addiu $sp, $sp, -0x20
-    a1 = 0x13;                                                  // 0x00679184: addiu $a1, $zero, 0x13
-    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x00679188: sd $ra, 0x10($sp)
-    a2 = 0;                                                     // 0x0067918c: move $a2, $zero
-    *(vec128_t*)(sp) = s0;                                      // 0x00679190: sq $s0, 0($sp)
-    v0 = *(uint8_t*)((a0) + 0xa);                               // 0x00679194: lbu $v0, 0xa($a0)
-    s0 = a0;                                                    // 0x00679198: move $s0, $a0
-    v0 = v0 + 1;                                                // 0x0067919c: addiu $v0, $v0, 1
-    func_00686670();  // 686670                                 // 0x006791a0: jal 0x686670
-    *(uint8_t*)((a0) + 0xa) = v0;                               // 0x006791a4: sb $v0, 0xa($a0)
-    func_0055efb0();  // 55efb0                                 // 0x006791a8: jal 0x55efb0
-    a0 = s0;                                                    // 0x006791ac: move $a0, $s0
-    ra = *(int64_t*)((sp) + 0x10);                              // 0x006791b0: ld $ra, 0x10($sp)
-    s0 = *(vec128_t*)(sp);                                      // 0x006791b4: lq $s0, 0($sp)
-    return;                                                     // 0x006791b8: jr $ra
-    sp = sp + 0x20;                                             // 0x006791bc: addiu $sp, $sp, 0x20
 }

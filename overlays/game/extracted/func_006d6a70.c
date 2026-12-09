@@ -12,21 +12,4 @@ void func_006d6a70() {
     v0 = v0 + v1;                                               // 0x006d6a7c: addu $v0, $v0, $v1
     v0 = *(int32_t*)(v0);                                       // 0x006d6a80: lw $v0, 0($v0)
     /* indirect jump via v0 (switch / jump table) */            // 0x006d6a84: jr $v0
-    /* nop */                                                   // 0x006d6a88: nop 
-    /* nop */                                                   // 0x006d6a8c: nop 
-    sp = sp + -0x10;                                            // 0x006d6a90: addiu $sp, $sp, -0x10
-    *(uint64_t*)(sp) = ra;                                      // 0x006d6a94: sd $ra, 0($sp)
-    v1 = *(int16_t*)((a0) + 0xe);                               // 0x006d6a98: lh $v1, 0xe($a0)
-    v1 = v1 + -1;                                               // 0x006d6a9c: addiu $v1, $v1, -1
-    *(uint16_t*)((a0) + 0xe) = v1;                              // 0x006d6aa0: sh $v1, 0xe($a0)
-    v1 = (int64_t)v1 << 0x30;                                   // 0x006d6aa4: dsll32 $v1, $v1, 0x10
-    v1 = (int64_t)v1 >> 0x30;                                   // 0x006d6aa8: dsra32 $v1, $v1, 0x10
-    if (v1 > 0) goto label_0x6d6abc;                            // 0x006d6aac: bgtz $v1, 0x6d6abc
-    a1 = 2;                                                     // 0x006d6ab0: addiu $a1, $zero, 2
-    func_006d6d20();  // 6d6d20                                 // 0x006d6ab4: jal 0x6d6d20
-    a2 = 0;                                                     // 0x006d6ab8: move $a2, $zero
-label_0x6d6abc:
-    ra = *(int64_t*)(sp);                                       // 0x006d6abc: ld $ra, 0($sp)
-    return;                                                     // 0x006d6ac0: jr $ra
-    sp = sp + 0x10;                                             // 0x006d6ac4: addiu $sp, $sp, 0x10
 }

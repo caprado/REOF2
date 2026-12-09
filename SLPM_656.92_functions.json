@@ -2778,9 +2778,19 @@
   {
    "name": "func_0010c4a0",
    "start": "0x0010c4a0",
-   "end": "0x0010c584",
-   "size": 228,
+   "end": "0x0010c4c0",
+   "size": 32,
    "has_prologue": true,
+   "has_epilogue": true,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_0010c4c0",
+   "start": "0x0010c4c0",
+   "end": "0x0010c584",
+   "size": 196,
+   "has_prologue": false,
    "has_epilogue": true,
    "call_refs": [],
    "data_refs": []
@@ -16033,6 +16043,22 @@
    "data_refs": []
   },
   {
+   "name": "func_001332f0",
+   "start": "0x001332f0",
+   "end": "0x001333c4",
+   "size": 212,
+   "has_prologue": true,
+   "has_epilogue": true,
+   "call_refs": [
+    "0x00131af8",
+    "0x001261a0",
+    "0x0013f020",
+    "0x001261b8",
+    "0x00131820"
+   ],
+   "data_refs": []
+  },
+  {
    "name": "func_001333c8",
    "start": "0x001333c8",
    "end": "0x00133530",
@@ -24534,14 +24560,24 @@
   {
    "name": "func_001507f0",
    "start": "0x001507f0",
-   "end": "0x001508fc",
-   "size": 268,
+   "end": "0x00150858",
+   "size": 104,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
     "0x00155af8",
     "0x00150900"
    ],
+   "data_refs": []
+  },
+  {
+   "name": "func_00150858",
+   "start": "0x00150858",
+   "end": "0x001508fc",
+   "size": 164,
+   "has_prologue": false,
+   "has_epilogue": true,
+   "call_refs": [],
    "data_refs": []
   },
   {
@@ -24758,8 +24794,8 @@
   {
    "name": "func_00155670",
    "start": "0x00155670",
-   "end": "0x00155740",
-   "size": 208,
+   "end": "0x00155700",
+   "size": 144,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -24767,6 +24803,16 @@
     "0x00150708",
     "0x00155748"
    ],
+   "data_refs": []
+  },
+  {
+   "name": "func_00155700",
+   "start": "0x00155700",
+   "end": "0x00155740",
+   "size": 64,
+   "has_prologue": false,
+   "has_epilogue": true,
+   "call_refs": [],
    "data_refs": []
   },
   {
@@ -26795,14 +26841,24 @@
   {
    "name": "func_0015d4e0",
    "start": "0x0015d4e0",
-   "end": "0x0015d538",
-   "size": 88,
+   "end": "0x0015d530",
+   "size": 80,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
     "0x0015fc80",
     "0x00163410"
    ],
+   "data_refs": []
+  },
+  {
+   "name": "func_0015d530",
+   "start": "0x0015d530",
+   "end": "0x0015d538",
+   "size": 8,
+   "has_prologue": false,
+   "has_epilogue": true,
+   "call_refs": [],
    "data_refs": []
   },
   {
@@ -27576,6 +27632,21 @@
    "has_epilogue": true,
    "call_refs": [
     "0x0015fc80"
+   ],
+   "data_refs": []
+  },
+  {
+   "name": "func_0015ee00",
+   "start": "0x0015ee00",
+   "end": "0x0015ee80",
+   "size": 128,
+   "has_prologue": true,
+   "has_epilogue": true,
+   "call_refs": [
+    "0x0015efb0",
+    "0x0015ec78",
+    "0x0015f398",
+    "0x0015f768"
    ],
    "data_refs": []
   },
@@ -40753,9 +40824,19 @@
   {
    "name": "func_0017c4c0",
    "start": "0x0017c4c0",
-   "end": "0x0017c588",
-   "size": 200,
+   "end": "0x0017c4d8",
+   "size": 24,
    "has_prologue": true,
+   "has_epilogue": true,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_0017c4d8",
+   "start": "0x0017c4d8",
+   "end": "0x0017c588",
+   "size": 176,
+   "has_prologue": false,
    "has_epilogue": true,
    "call_refs": [],
    "data_refs": []

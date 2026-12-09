@@ -1,5 +1,7 @@
 # Resident Evil Outbreak File #2 Decompilation Project
 
+**This is a true decompilation: every function is read from the PS2 assembly and rewritten by hand as native C with OpenGL. It is not a static recompilation, not a matching decompilation against the original compiler, and there is no PS2 emulation or compatibility layer underneath. Nothing PS2-specific is kept.**
+
 ![Decompilation Progress](https://raw.githubusercontent.com/caprado/REOF2/main/.github/data/badge.svg)
 
 ## Project Description
@@ -93,3 +95,7 @@ This project is for educational and preservation purposes only. It does not endo
 ## Acknowledgments
 - Capcom for creating "Resident Evil Outbreak File #2"
 - The emulation and reverse-engineering communities for providing the tools and knowledge necessary to undertake this project
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).

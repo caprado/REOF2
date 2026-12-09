@@ -12,25 +12,4 @@ void func_006782a0() {
     v0 = v0 + v1;                                               // 0x006782ac: addu $v0, $v0, $v1
     v0 = *(int32_t*)(v0);                                       // 0x006782b0: lw $v0, 0($v0)
     /* indirect jump via v0 (switch / jump table) */            // 0x006782b4: jr $v0
-    /* nop */                                                   // 0x006782b8: nop 
-    /* nop */                                                   // 0x006782bc: nop 
-    sp = sp + -0x20;                                            // 0x006782c0: addiu $sp, $sp, -0x20
-    a1 = 0x22;                                                  // 0x006782c4: addiu $a1, $zero, 0x22
-    *(uint64_t*)((sp) + 0x10) = ra;                             // 0x006782c8: sd $ra, 0x10($sp)
-    a2 = 0;                                                     // 0x006782cc: move $a2, $zero
-    *(vec128_t*)(sp) = s0;                                      // 0x006782d0: sq $s0, 0($sp)
-    v0 = *(uint8_t*)((a0) + 0xa);                               // 0x006782d4: lbu $v0, 0xa($a0)
-    s0 = a0;                                                    // 0x006782d8: move $s0, $a0
-    v0 = v0 + 1;                                                // 0x006782dc: addiu $v0, $v0, 1
-    func_00686670();  // 686670                                 // 0x006782e0: jal 0x686670
-    *(uint8_t*)((a0) + 0xa) = v0;                               // 0x006782e4: sb $v0, 0xa($a0)
-    func_0055efb0();  // 55efb0                                 // 0x006782e8: jal 0x55efb0
-    a0 = s0;                                                    // 0x006782ec: move $a0, $s0
-    a0 = s0;                                                    // 0x006782f0: move $a0, $s0
-    func_006154c0();  // 6154c0                                 // 0x006782f4: jal 0x6154c0
-    a1 = 0;                                                     // 0x006782f8: move $a1, $zero
-    ra = *(int64_t*)((sp) + 0x10);                              // 0x006782fc: ld $ra, 0x10($sp)
-    s0 = *(vec128_t*)(sp);                                      // 0x00678300: lq $s0, 0($sp)
-    return;                                                     // 0x00678304: jr $ra
-    sp = sp + 0x20;                                             // 0x00678308: addiu $sp, $sp, 0x20
 }

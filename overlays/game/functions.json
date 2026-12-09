@@ -5754,8 +5754,18 @@
   {
    "name": "func_00561c30",
    "start": "0x00561c30",
+   "end": "0x00561c6c",
+   "size": 60,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00561c70",
+   "start": "0x00561c70",
    "end": "0x00561d48",
-   "size": 280,
+   "size": 216,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -5770,8 +5780,18 @@
   {
    "name": "func_00561d50",
    "start": "0x00561d50",
+   "end": "0x00561d8c",
+   "size": 60,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00561d90",
+   "start": "0x00561d90",
    "end": "0x00561e90",
-   "size": 320,
+   "size": 256,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -7544,8 +7564,18 @@
   {
    "name": "func_00569c70",
    "start": "0x00569c70",
+   "end": "0x00569c88",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00569c90",
+   "start": "0x00569c90",
    "end": "0x00569ea8",
-   "size": 568,
+   "size": 536,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -12636,8 +12666,18 @@
   {
    "name": "func_00584e10",
    "start": "0x00584e10",
+   "end": "0x00584e44",
+   "size": 52,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00584e50",
+   "start": "0x00584e50",
    "end": "0x00584f80",
-   "size": 368,
+   "size": 304,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -14505,8 +14545,18 @@
   {
    "name": "func_0058cfa0",
    "start": "0x0058cfa0",
+   "end": "0x0058cff0",
+   "size": 80,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_0058d000",
+   "start": "0x0058d000",
    "end": "0x0058d080",
-   "size": 224,
+   "size": 128,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -14533,8 +14583,18 @@
   {
    "name": "func_0058d130",
    "start": "0x0058d130",
+   "end": "0x0058d148",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_0058d150",
+   "start": "0x0058d150",
    "end": "0x0058d254",
-   "size": 292,
+   "size": 260,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -16322,8 +16382,18 @@
   {
    "name": "func_005969c0",
    "start": "0x005969c0",
+   "end": "0x005969f0",
+   "size": 48,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_005969f0",
+   "start": "0x005969f0",
    "end": "0x00596a54",
-   "size": 148,
+   "size": 100,
    "has_prologue": false,
    "has_epilogue": true,
    "call_refs": [],
@@ -21804,8 +21874,18 @@
   {
    "name": "func_005b8fd0",
    "start": "0x005b8fd0",
+   "end": "0x005b9008",
+   "size": 56,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_005b9010",
+   "start": "0x005b9010",
    "end": "0x005b90b0",
-   "size": 224,
+   "size": 160,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -21892,8 +21972,18 @@
   {
    "name": "func_005b96a0",
    "start": "0x005b96a0",
+   "end": "0x005b96b8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_005b96c0",
+   "start": "0x005b96c0",
    "end": "0x005b9798",
-   "size": 248,
+   "size": 216,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -33038,8 +33128,18 @@
   {
    "name": "func_005efb70",
    "start": "0x005efb70",
+   "end": "0x005efb8c",
+   "size": 28,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_005efb90",
+   "start": "0x005efb90",
    "end": "0x005efcd0",
-   "size": 352,
+   "size": 320,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -56714,8 +56814,18 @@
   {
    "name": "func_00676090",
    "start": "0x00676090",
+   "end": "0x006760a8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006760b0",
+   "start": "0x006760b0",
    "end": "0x00676100",
-   "size": 112,
+   "size": 80,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -56740,8 +56850,18 @@
   {
    "name": "func_00676190",
    "start": "0x00676190",
+   "end": "0x006761a8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006761b0",
+   "start": "0x006761b0",
    "end": "0x0067622c",
-   "size": 156,
+   "size": 124,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -56788,8 +56908,18 @@
   {
    "name": "func_006762f0",
    "start": "0x006762f0",
+   "end": "0x00676308",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00676310",
+   "start": "0x00676310",
    "end": "0x00676358",
-   "size": 104,
+   "size": 72,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57077,8 +57207,18 @@
   {
    "name": "func_00676fe0",
    "start": "0x00676fe0",
+   "end": "0x00676ff8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00677000",
+   "start": "0x00677000",
    "end": "0x006770f4",
-   "size": 276,
+   "size": 244,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57128,8 +57268,18 @@
   {
    "name": "func_00677190",
    "start": "0x00677190",
+   "end": "0x006771a8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006771b0",
+   "start": "0x006771b0",
    "end": "0x0067731c",
-   "size": 396,
+   "size": 364,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57317,8 +57467,18 @@
   {
    "name": "func_00677b90",
    "start": "0x00677b90",
+   "end": "0x00677ba8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00677bb0",
+   "start": "0x00677bb0",
    "end": "0x00677c68",
-   "size": 216,
+   "size": 184,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57346,8 +57506,18 @@
   {
    "name": "func_00677d00",
    "start": "0x00677d00",
+   "end": "0x00677d18",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00677d20",
+   "start": "0x00677d20",
    "end": "0x00677d70",
-   "size": 112,
+   "size": 80,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57374,8 +57544,18 @@
   {
    "name": "func_00677dc0",
    "start": "0x00677dc0",
+   "end": "0x00677df4",
+   "size": 52,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00677e00",
+   "start": "0x00677e00",
    "end": "0x00677ec0",
-   "size": 256,
+   "size": 192,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57505,8 +57685,18 @@
   {
    "name": "func_006782a0",
    "start": "0x006782a0",
+   "end": "0x006782b8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006782c0",
+   "start": "0x006782c0",
    "end": "0x0067830c",
-   "size": 108,
+   "size": 76,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57535,8 +57725,18 @@
   {
    "name": "func_006783d0",
    "start": "0x006783d0",
+   "end": "0x006783e8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006783f0",
+   "start": "0x006783f0",
    "end": "0x00678430",
-   "size": 96,
+   "size": 64,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57652,8 +57852,18 @@
   {
    "name": "func_00678870",
    "start": "0x00678870",
+   "end": "0x006788a4",
+   "size": 52,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006788b0",
+   "start": "0x006788b0",
    "end": "0x006788f8",
-   "size": 136,
+   "size": 72,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57679,8 +57889,18 @@
   {
    "name": "func_006789a0",
    "start": "0x006789a0",
+   "end": "0x006789b8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006789c0",
+   "start": "0x006789c0",
    "end": "0x00678a10",
-   "size": 112,
+   "size": 80,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -57783,8 +58003,18 @@
   {
    "name": "func_00679160",
    "start": "0x00679160",
+   "end": "0x00679178",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00679180",
+   "start": "0x00679180",
    "end": "0x006791c0",
-   "size": 96,
+   "size": 64,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -58254,8 +58484,18 @@
   {
    "name": "func_0067ac50",
    "start": "0x0067ac50",
+   "end": "0x0067ac68",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_0067ac70",
+   "start": "0x0067ac70",
    "end": "0x0067acd0",
-   "size": 128,
+   "size": 96,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -58648,8 +58888,18 @@
   {
    "name": "func_0067c0d0",
    "start": "0x0067c0d0",
+   "end": "0x0067c0f8",
+   "size": 40,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_0067c100",
+   "start": "0x0067c100",
    "end": "0x0067c144",
-   "size": 116,
+   "size": 68,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -60259,8 +60509,18 @@
   {
    "name": "func_00683740",
    "start": "0x00683740",
+   "end": "0x00683774",
+   "size": 52,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00683780",
+   "start": "0x00683780",
    "end": "0x006837dc",
-   "size": 156,
+   "size": 92,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -60477,8 +60737,18 @@
   {
    "name": "func_00684350",
    "start": "0x00684350",
+   "end": "0x00684384",
+   "size": 52,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00684390",
+   "start": "0x00684390",
    "end": "0x006844a8",
-   "size": 344,
+   "size": 280,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -64003,8 +64273,18 @@
   {
    "name": "func_00698920",
    "start": "0x00698920",
+   "end": "0x00698938",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00698940",
+   "start": "0x00698940",
    "end": "0x00698d48",
-   "size": 1064,
+   "size": 1032,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -64022,8 +64302,18 @@
   {
    "name": "func_00698d50",
    "start": "0x00698d50",
+   "end": "0x00698d68",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00698d70",
+   "start": "0x00698d70",
    "end": "0x00699004",
-   "size": 692,
+   "size": 660,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -66290,8 +66580,18 @@
   {
    "name": "func_006a5060",
    "start": "0x006a5060",
+   "end": "0x006a5078",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006a5080",
+   "start": "0x006a5080",
    "end": "0x006a51c4",
-   "size": 356,
+   "size": 324,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -66884,8 +67184,18 @@
   {
    "name": "func_006a7db0",
    "start": "0x006a7db0",
+   "end": "0x006a7dc8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006a7dd0",
+   "start": "0x006a7dd0",
    "end": "0x006a8114",
-   "size": 868,
+   "size": 836,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -67295,8 +67605,18 @@
   {
    "name": "func_006a9cf0",
    "start": "0x006a9cf0",
+   "end": "0x006a9d20",
+   "size": 48,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006a9d30",
+   "start": "0x006a9d30",
    "end": "0x006a9ddc",
-   "size": 236,
+   "size": 172,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -69079,8 +69399,18 @@
   {
    "name": "func_006b2f30",
    "start": "0x006b2f30",
+   "end": "0x006b2f48",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006b2f50",
+   "start": "0x006b2f50",
    "end": "0x006b300c",
-   "size": 220,
+   "size": 188,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -69092,8 +69422,18 @@
   {
    "name": "func_006b3010",
    "start": "0x006b3010",
+   "end": "0x006b3028",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006b3030",
+   "start": "0x006b3030",
    "end": "0x006b34f4",
-   "size": 1252,
+   "size": 1220,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -73179,8 +73519,18 @@
   {
    "name": "func_006caf70",
    "start": "0x006caf70",
+   "end": "0x006cafa0",
+   "size": 48,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006cafb0",
+   "start": "0x006cafb0",
    "end": "0x006cb014",
-   "size": 164,
+   "size": 100,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -73374,8 +73724,18 @@
   {
    "name": "func_006cb7b0",
    "start": "0x006cb7b0",
+   "end": "0x006cb7f0",
+   "size": 64,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006cb800",
+   "start": "0x006cb800",
    "end": "0x006cb8d4",
-   "size": 292,
+   "size": 212,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -73399,8 +73759,18 @@
   {
    "name": "func_006cb910",
    "start": "0x006cb910",
+   "end": "0x006cb928",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006cb930",
+   "start": "0x006cb930",
    "end": "0x006cb99c",
-   "size": 140,
+   "size": 108,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -73973,8 +74343,18 @@
   {
    "name": "func_006cece0",
    "start": "0x006cece0",
+   "end": "0x006cecf8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006ced00",
+   "start": "0x006ced00",
    "end": "0x006cf0b0",
-   "size": 976,
+   "size": 944,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -74549,8 +74929,18 @@
   {
    "name": "func_006d2f00",
    "start": "0x006d2f00",
+   "end": "0x006d2f18",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006d2f20",
+   "start": "0x006d2f20",
    "end": "0x006d332c",
-   "size": 1068,
+   "size": 1036,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -74800,8 +75190,18 @@
   {
    "name": "func_006d4680",
    "start": "0x006d4680",
+   "end": "0x006d46a4",
+   "size": 36,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006d46b0",
+   "start": "0x006d46b0",
    "end": "0x006d47e8",
-   "size": 360,
+   "size": 312,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -75227,8 +75627,18 @@
   {
    "name": "func_006d6a70",
    "start": "0x006d6a70",
+   "end": "0x006d6a88",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006d6a90",
+   "start": "0x006d6a90",
    "end": "0x006d6ac8",
-   "size": 88,
+   "size": 56,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -75239,8 +75649,18 @@
   {
    "name": "func_006d6ad0",
    "start": "0x006d6ad0",
+   "end": "0x006d6ae8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006d6af0",
+   "start": "0x006d6af0",
    "end": "0x006d6cac",
-   "size": 476,
+   "size": 444,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -75987,8 +76407,18 @@
   {
    "name": "func_006da2b0",
    "start": "0x006da2b0",
+   "end": "0x006da2c8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006da2d0",
+   "start": "0x006da2d0",
    "end": "0x006da574",
-   "size": 708,
+   "size": 676,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -76422,8 +76852,18 @@
   {
    "name": "func_006dd7f0",
    "start": "0x006dd7f0",
+   "end": "0x006dd83c",
+   "size": 76,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006dd840",
+   "start": "0x006dd840",
    "end": "0x006dd998",
-   "size": 424,
+   "size": 344,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -79933,8 +80373,18 @@
   {
    "name": "func_006f18c0",
    "start": "0x006f18c0",
+   "end": "0x006f1900",
+   "size": 64,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006f1910",
+   "start": "0x006f1910",
    "end": "0x006f1a0c",
-   "size": 332,
+   "size": 252,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -79949,8 +80399,18 @@
   {
    "name": "func_006f1a10",
    "start": "0x006f1a10",
+   "end": "0x006f1a3c",
+   "size": 44,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006f1a40",
+   "start": "0x006f1a40",
    "end": "0x006f1a9c",
-   "size": 140,
+   "size": 92,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -80951,8 +81411,18 @@
   {
    "name": "func_006f6510",
    "start": "0x006f6510",
+   "end": "0x006f6548",
+   "size": 56,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006f6550",
+   "start": "0x006f6550",
    "end": "0x006f65f0",
-   "size": 224,
+   "size": 160,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -81039,8 +81509,18 @@
   {
    "name": "func_006f6be0",
    "start": "0x006f6be0",
+   "end": "0x006f6bf8",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006f6c00",
+   "start": "0x006f6c00",
    "end": "0x006f6cd8",
-   "size": 248,
+   "size": 216,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -82478,8 +82958,18 @@
   {
    "name": "func_006fe170",
    "start": "0x006fe170",
+   "end": "0x006fe188",
+   "size": 24,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006fe190",
+   "start": "0x006fe190",
    "end": "0x006fe5d4",
-   "size": 1124,
+   "size": 1092,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -82498,8 +82988,18 @@
   {
    "name": "func_006fe5e0",
    "start": "0x006fe5e0",
+   "end": "0x006fe5fc",
+   "size": 28,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006fe600",
+   "start": "0x006fe600",
    "end": "0x006fe7e0",
-   "size": 512,
+   "size": 480,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -82660,8 +83160,18 @@
   {
    "name": "func_006ff230",
    "start": "0x006ff230",
+   "end": "0x006ff24c",
+   "size": 28,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_006ff250",
+   "start": "0x006ff250",
    "end": "0x006ff55c",
-   "size": 812,
+   "size": 780,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -83033,8 +83543,18 @@
   {
    "name": "func_00701a70",
    "start": "0x00701a70",
+   "end": "0x00701ab4",
+   "size": 68,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00701ac0",
+   "start": "0x00701ac0",
    "end": "0x00701bbc",
-   "size": 332,
+   "size": 252,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -83049,8 +83569,18 @@
   {
    "name": "func_00701bc0",
    "start": "0x00701bc0",
+   "end": "0x00701be4",
+   "size": 36,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00701bf0",
+   "start": "0x00701bf0",
    "end": "0x00701f00",
-   "size": 832,
+   "size": 784,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -83521,8 +84051,18 @@
   {
    "name": "func_00703ed0",
    "start": "0x00703ed0",
+   "end": "0x00703eec",
+   "size": 28,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00703ef0",
+   "start": "0x00703ef0",
    "end": "0x007043c8",
-   "size": 1272,
+   "size": 1240,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -83539,8 +84079,18 @@
   {
    "name": "func_007043d0",
    "start": "0x007043d0",
+   "end": "0x007043ec",
+   "size": 28,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_007043f0",
+   "start": "0x007043f0",
    "end": "0x00704610",
-   "size": 576,
+   "size": 544,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -84140,8 +84690,18 @@
   {
    "name": "func_00707ec0",
    "start": "0x00707ec0",
+   "end": "0x00707f08",
+   "size": 72,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00707f10",
+   "start": "0x00707f10",
    "end": "0x0070800c",
-   "size": 332,
+   "size": 252,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
@@ -84156,8 +84716,18 @@
   {
    "name": "func_00708010",
    "start": "0x00708010",
+   "end": "0x00708034",
+   "size": 36,
+   "has_prologue": false,
+   "has_epilogue": false,
+   "call_refs": [],
+   "data_refs": []
+  },
+  {
+   "name": "func_00708040",
+   "start": "0x00708040",
    "end": "0x0070834c",
-   "size": 828,
+   "size": 780,
    "has_prologue": true,
    "has_epilogue": true,
    "call_refs": [
