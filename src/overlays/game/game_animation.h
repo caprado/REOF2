@@ -30,6 +30,7 @@ typedef struct AnimTrack {
 
 #define ANIM_TRACK(record, i) ((AnimTrack*)((record) + 0x1e4 + (i) * 0x20))
 
+uint8_t* entityRecordPointer(uint32_t ps2Address);                                          // port: record address -> pointer, NULL for records not in the pools
 uint8_t* getRecordByKind(uint8_t kind, uint8_t index);                                   // func_006372c0
 void     setAnimationEventKind(uint8_t* record, uint8_t slot);                            // func_005a4320
 uint8_t* getMotionData(uint8_t* record, uint8_t slot);                                    // func_005a46c0

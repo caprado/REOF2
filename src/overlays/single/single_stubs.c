@@ -17,3 +17,6 @@ void single_func_007d62d0(void) {}             // sgl data loaded (func_001db050
 void single_func_007d5d30(int32_t a0) { (void)a0; }   // per-player event channel run (0x6d6ee0)
 void single_func_007e9620(void) {}                       // world tick player pre-step (single play)
 void single_func_007e99d0(uint8_t* player) { (void)player; }   // per-player single-play step (+0xbb4 set)
+/* Room authority of a player: 0x7f31e0[room] == player. The table is 0xff-filled by 0x7d2080 and its
+ * writers in single.bin are not ported, so no player matches. */
+int32_t single_func_007d3c50(int32_t player) { (void)player; return 0; }

@@ -138,11 +138,11 @@ int32_t wallPolygonPasses(const uint8_t* poly, uint32_t word190, uint32_t word19
     id = idBits >> 16;
     slot = (id & 0xf00) >> 8;
     if (isType2 != 0) {
-        if (g_pools.doorRecords479700[slot][0x34] != 2) {
+        if (DOOR_RECORD(slot)[0x34] != 2) {
             return 1;
         }
     }
-    if (g_pools.doorRecords479700[slot][0x21] != 2) {
+    if (DOOR_RECORD(slot)[0x21] != 2) {
         return 1;
     }
     return (id & 0x40) ? 1 : 0;

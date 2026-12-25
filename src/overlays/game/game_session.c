@@ -1,6 +1,7 @@
 #include "../../io/motion_loader.h"
 #include "game_entry.h"
 #include "game_stubs.h"
+#include "game_hit_volumes.h"
 #include "game_room.h"
 #include "game_lighting.h"
 #include "../submain/submain_session.h"
@@ -110,7 +111,7 @@ void initGameSubsystems(void) {
     game_func_00695820();
     game_func_005649b0();
     game_func_00551760();
-    game_func_005abb80();
+    resetHitVolumes();                                             // 0x5abb80
     game_func_005973a0();
     initRoomBlock();                                               // 0x5a88f0
     game_func_006bbac0();
