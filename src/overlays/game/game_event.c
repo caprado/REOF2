@@ -1,4 +1,5 @@
 #include "game_event.h"
+#include "game_door_damage.h"
 #include "game_event_tables.h"
 #include "game_items.h"
 #include "game_camera.h"
@@ -221,21 +222,6 @@ static int32_t eventOpGiveCharacterItem(const uint32_t* args) {
 /**
  * @category game/state
  * @status complete
- * @original func_005436a0
- * @address 0x005436a0
- * @overlay game.bin (BIN/2.DAT, slot 2)
- * @description Sets bit <bit> in halfword <word> of row <row> of the 12-byte flag rows at 0x490210.
- * @windows_compatibility high
- * @author caprado
- */
-static void setSessionFlagBit(int32_t row, int32_t bit, int32_t word) {
-    uint16_t* flags = (uint16_t*)&g_pools.sessionBlock[0x3a0 + row * 12 + (word & 0xff) * 2];
-    *flags = (uint16_t)(*flags | ((1u << bit) & 0xffff));
-}
-
-/**
- * @category game/state
- * @status complete
  * @original func_0066d630
  * @address 0x0066d630
  * @overlay game.bin (BIN/2.DAT, slot 2)
@@ -244,7 +230,7 @@ static void setSessionFlagBit(int32_t row, int32_t bit, int32_t word) {
  * @author caprado
  */
 static int32_t eventOpSetRoomFlag(const uint32_t* args) {
-    setSessionFlagBit((int32_t)args[0], (int32_t)args[1], 0);
+    setDoorFlag((int32_t)args[0], (int32_t)args[1], 0);
     return 0;
 }
 

@@ -1,5 +1,7 @@
 #include "game_stubs.h"
+#include "../../game/game_pools.h"
 #include <stdio.h>
+#include <string.h>
 
 /*
  * game.bin (BIN/2.DAT, loads at 0x543040) — functions not ported yet. Pseudo-C:
@@ -45,7 +47,8 @@ void game_func_005ae150(void) { }
 void game_func_005ae1d0(void) { }
 void game_func_005ae210(void) { }
 void game_func_0058dfa0(void) { }
-void game_func_005a8d00(void) { }
+/* 0x5a8d00 (door update): only its last step is ported, the clear of the wall damage func_005ac1e0 collects */
+void game_func_005a8d00(void) { memset(&WALL_DAMAGE(0), 0, 0x40); }
 void game_func_00564c20(void) { }
 void game_func_005519a0(void) { }
 void game_func_005458d0(void) { }
@@ -54,7 +57,6 @@ void game_func_00545af0(void) { }
 void game_func_006933e0(void) { }
 void game_func_00689e90(void) { }
 void game_func_00610230(void) { }
-void game_func_005ac1e0(void) { }
 void game_func_006607e0(void) { }
 void game_func_00660d40(void) { }
 void game_func_005d43b0(void) { }
@@ -86,7 +88,6 @@ void game_func_00661ed0(void) {}
 void game_func_00695820(void) {}
 void game_func_005649b0(void) {}
 void game_func_00551760(void) {}
-void game_func_005abb80(void) {}
 void game_func_005973a0(void) {}
 void game_func_006bbac0(void) {}
 void game_func_00626500(void) {}
@@ -241,3 +242,15 @@ void game_func_00545530(uint8_t* record) { (void)record; }
 /* collision pass callees (game_player_collide.c); silent: they run every in-play frame */
 void game_func_0068c650(const float* pos, const float* previous, float* out) { (void)previous; out[0] = pos[0]; out[1] = pos[1]; out[2] = pos[2]; }
 void game_func_00614900(void) { }
+
+/* hit volume pass callees (game_hit_volumes.c). The record tests answer "nothing hit" */
+int32_t game_func_0054a040(HitVolume* volume, const float* from, const float* to, float* pointOut, float radius) { (void)volume; (void)from; (void)to; (void)pointOut; (void)radius; return 0; }
+int32_t game_func_0054a860(HitVolume* volume, const float* previous, const float* position, float radius) { (void)volume; (void)previous; (void)position; (void)radius; return 0; }
+int32_t game_func_0054adf0(HitVolume* volume, const float* from, const float* direction, float radius, float length) { (void)volume; (void)from; (void)direction; (void)radius; (void)length; return 0; }
+void game_func_005af680(uint8_t* record, const float* matrix, const float* position, uint8_t attackId) { (void)record; (void)matrix; (void)position; (void)attackId; reportUnported("impact effect", 0x5af680); }
+void game_func_005afa00(uint8_t* record, const float* matrix, const float* position, uint8_t attackId) { (void)record; (void)matrix; (void)position; (void)attackId; reportUnported("water impact effect", 0x5afa00); }
+
+/* door damage callees (game_door_damage.c) */
+void game_func_005b3bf0(const float* matrix) { (void)matrix; reportUnported("door hit effect", 0x5b3bf0); }
+void game_func_0065cc40(int32_t room, int32_t slot, int32_t set, int32_t kind) { (void)room; (void)slot; (void)set; (void)kind; reportUnported("door state notification", 0x65cc40); }
+void game_func_00691760(uint8_t slot) { (void)slot; reportUnported("door break-open sequence", 0x691760); }

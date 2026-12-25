@@ -33,6 +33,7 @@ float floatAbs(float x);                                                        
 void  rotateVectorXZ(float* v, float angle);                                  // func_00191970  x / z rotated about y
 float computeCosine(float angle);                                              // func_0018f2b0
 float cosineRadians(float angle);                                              // func_00191f50
+void  buildViewMatrixFromPoints(float* out, const float* eye, const float* target, const float* up);   // func_00190e20
 void  buildBasisFromVectors(float* out, const float* b, const float* a);       // func_001914f0  rows: cross(b, a), b, cross(row0, b)
 
 #endif

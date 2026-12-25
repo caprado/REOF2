@@ -36,7 +36,6 @@ void game_func_00545af0(void);
 void game_func_006933e0(void);
 void game_func_00689e90(void);
 void game_func_00610230(void);
-void game_func_005ac1e0(void);
 void game_func_006607e0(void);
 void game_func_00660d40(void);
 void game_func_005d43b0(void);
@@ -68,7 +67,6 @@ void game_func_00661ed0(void);
 void game_func_00695820(void);
 void game_func_005649b0(void);
 void game_func_00551760(void);
-void game_func_005abb80(void);
 void game_func_005973a0(void);
 void game_func_006bbac0(void);
 void game_func_00626500(void);
@@ -210,5 +208,18 @@ void game_func_00545530(uint8_t* record);                    // animation event 
 /* collision pass callees (src/overlays/game/game_player_collide.c) */
 void game_func_0068c650(const float* pos, const float* previous, float* out);   // object floor resolve (0x68b150)
 void game_func_00614900(void);                                                  // enemy list ground pass
+
+/* hit volume pass callees (src/overlays/game/game_hit_volumes.c) */
+struct HitVolume;
+int32_t game_func_0054a040(struct HitVolume* volume, const float* from, const float* to, float* pointOut, float radius);          // line / capsule against the records
+int32_t game_func_0054a860(struct HitVolume* volume, const float* previous, const float* position, float radius);                 // swept sphere against the records
+int32_t game_func_0054adf0(struct HitVolume* volume, const float* from, const float* direction, float radius, float length);      // cone against the records
+void game_func_005af680(uint8_t* record, const float* matrix, const float* position, uint8_t attackId);                           // impact effect
+void game_func_005afa00(uint8_t* record, const float* matrix, const float* position, uint8_t attackId);                           // water impact effect
+
+/* door damage callees (src/overlays/game/game_door_damage.c) */
+void game_func_005b3bf0(const float* matrix);                                          // door hit effect at a room part
+void game_func_0065cc40(int32_t room, int32_t slot, int32_t set, int32_t kind);        // door state notification
+void game_func_00691760(uint8_t slot);                                                 // door break-open sequence
 
 #endif

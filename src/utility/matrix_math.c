@@ -558,3 +558,37 @@ void buildBasisFromVectors(float* out, const float* b, const float* a) {
     out[8] = row2[0]; out[9] = row2[1]; out[10] = row2[2]; out[11] = 0.0f;
     out[15] = 1.0f;
 }
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00190e20
+ * @address 0x00190e20
+ * @description View matrix: z = normalised eye - target, x = normalised cross(up, z), y = cross(z, x) in the
+ *              columns and -dot(eye, axis) in row 3.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void buildViewMatrixFromPoints(float* out, const float* eye, const float* target, const float* up) {
+    float x[3], y[3], z[3], u[3];
+    int32_t i;
+    for (i = 0; i < 3; i++) {
+        z[i] = eye[i] - target[i];
+        u[i] = up[i];
+    }
+    normalizeVector(z);
+    normalizeVector(u);
+    crossProduct(x, u, z);
+    normalizeVector(x);
+    crossProduct(y, z, x);
+    for (i = 0; i < 3; i++) {
+        out[i * 4] = x[i];
+        out[i * 4 + 1] = y[i];
+        out[i * 4 + 2] = z[i];
+        out[i * 4 + 3] = 0.0f;
+    }
+    out[12] = -dotProduct(eye, x);
+    out[13] = -dotProduct(eye, y);
+    out[14] = -dotProduct(eye, z);
+    out[15] = 1.0f;
+}

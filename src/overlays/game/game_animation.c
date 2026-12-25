@@ -34,7 +34,7 @@ uint8_t weaponAnimClass(uint16_t weapon) {
 
 /* The PS2 address of a player record (0x47bd30 + index * 0x1100) as a pointer; other records are not
  * in the port's pools yet. */
-static uint8_t* entityRecordPointer(uint32_t ps2Address) {
+uint8_t* entityRecordPointer(uint32_t ps2Address) {
     if (ps2Address >= 0x0047bd30u && ps2Address < 0x0047bd30u + sizeof(g_pools.players)) {
         return &g_pools.players[0][0] + (ps2Address - 0x0047bd30u);
     }

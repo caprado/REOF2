@@ -22,3 +22,6 @@ void netwk_func_00594050(void* entry) {
 
 /* Entry 4 callback used when the game returns to the network menu (func_001b7a10). */
 void netwk_func_00594220(void* entry) { (void)entry; }
+
+/* Room authority of a player in network play (func_001af980). */
+int32_t netwk_func_007d34c0(int32_t player) { (void)player; return 0; }

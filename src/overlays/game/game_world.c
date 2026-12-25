@@ -5,6 +5,7 @@
 #include "game_stubs.h"
 #include "game_player_update.h"
 #include "game_event.h"
+#include "game_hit_volumes.h"
 #include "../../game/game_pools.h"
 #include <stddef.h>
 #include "../../game/game_data.h"
@@ -106,7 +107,7 @@ void updateWorld(void) {
     if (g_game.word24ada4 == 0) {                                      // gp-0x634c
         game_func_00689e90();
         game_func_00610230();
-        game_func_005ac1e0();
+        updateHitVolumes();                                        // 0x5ac1e0
         game_func_006607e0();
         game_func_00660d40();
         game_func_005d43b0();

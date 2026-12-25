@@ -129,3 +129,97 @@ int32_t edgePlaneNormal(const float* a, const float* b, const float* q, float* o
     normalizeVector(out);
     return (vectorLength(out) == 0.0f) ? 0 : 1;
 }
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00343f30
+ * @address 0x00343f30
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description out = base + normalised direction * distance; direction is left untouched.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void offsetAlongDirection(const float* direction, const float* base, float* out, float distance) {
+    float n[3];
+    n[0] = direction[0];
+    n[1] = direction[1];
+    n[2] = direction[2];
+    normalizeVector(n);
+    out[0] = base[0] + n[0] * distance;
+    out[1] = base[1] + n[1] * distance;
+    out[2] = base[2] + n[2] * distance;
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_00343fc0
+ * @address 0x00343fc0
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description 1 when the sphere at center touches the segment a -> b: the closest point of the line
+ *              must be within the radius and lie between the ends, or an end must be inside the sphere.
+ * @windows_compatibility high
+ * @author caprado
+ */
+int32_t sphereTouchesSegment(const float* a, const float* b, const float* center, float radius) {
+    float closest[3];
+    float toA[3];
+    float toB[3];
+    closestPointOnLine(a, b, center, closest);
+    if (!(vectorDistance(closest, center) <= radius)) {
+        return 0;
+    }
+    subtractVectors(toA, a, closest);
+    subtractVectors(toB, b, closest);
+    if (dotProduct(toA, toB) < 0.0f) {
+        return 1;
+    }
+    if (vectorDistance(a, center) < radius) {
+        return 1;
+    }
+    return (vectorDistance(b, center) < radius) ? 1 : 0;
+}
+
+/**
+ * @category utility/math
+ * @status complete
+ * @original func_003441c0
+ * @address 0x003441c0
+ * @overlay submain.bin (BIN/0.DAT, slot 0)
+ * @description Pulls the segment end back towards from until its x and z are not negative (the
+ *              collision grids start at 0); what rounding leaves below 0 becomes 0.
+ * @windows_compatibility high
+ * @author caprado
+ */
+void clipSegmentToPositive(const float* from, float* to) {
+    float t = 0.0f;
+    float d;
+    if (!(to[0] < 0.0f) && !(to[2] < 0.0f)) {
+        return;
+    }
+    if (to[0] < 0.0f) {
+        d = from[0] - to[0];
+        if (d != 0.0f) {
+            t = floatAbs(to[0] / d);
+        }
+    }
+    if (to[2] < 0.0f) {
+        d = from[2] - to[2];
+        if (d != 0.0f) {
+            d = floatAbs(to[2] / d);
+            if (t < d) {
+                t = d;
+            }
+        }
+    }
+    to[0] = to[0] + t * (from[0] - to[0]);
+    to[1] = to[1] + t * (from[1] - to[1]);
+    to[2] = to[2] + t * (from[2] - to[2]);
+    if (to[0] < 0.0f) {
+        to[0] = 0.0f;
+    }
+    if (to[2] < 0.0f) {
+        to[2] = 0.0f;
+    }
+}

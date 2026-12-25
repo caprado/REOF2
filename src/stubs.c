@@ -141,3 +141,6 @@ void     func_001b2470(void) { }                                                
 void     func_001bbda0(void) { }                                                  // HUD draw unless 0x3137b5
 void     func_001b3120(uint8_t* record) { (void)record; }                         // debug feature 0x38 object draw
 void     func_001af800(int32_t player) { (void)player; }                          // player state notification by network mode (0x7d3980 in single play)
+void     func_001b83f0(uint8_t* record, uint8_t sound) { (void)record; (void)sound; }                     // player sound (hit volumes)
+void     func_001b8950(uint8_t* record, uint8_t sound, int32_t variant) { (void)record; (void)sound; (void)variant; }   // record sound (hit volumes)
+void     func_001af640(int32_t a0, const uint8_t* packet, int32_t a2, int32_t a3) { (void)a0; (void)packet; (void)a2; (void)a3; }   // network send

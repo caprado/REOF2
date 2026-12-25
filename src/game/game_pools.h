@@ -56,6 +56,30 @@ typedef struct CameraTable {
     CameraRecord records[32];           // 0x3b3200
 } CameraTable;
 
+/* Attack hit volume (game.bin 0x5abc00..0x5ad9e0): 0x40 bytes on the PS2, offsets in the comments are the
+ * PS2 ones; the pointer fields are 4 bytes there. */
+typedef struct HitVolume {
+    struct HitVolume* next;             // +0
+    struct HitVolume* previous;         // +4
+    uint8_t* owner;                     // +8    record that attacks
+    uint8_t  active;                    // +0xc
+    uint8_t  attackId;                  // +0xd  definition byte 0x13 (table 0) or the attack index
+    uint8_t  delay;                     // +0xe  frames before the first test
+    uint8_t  duration;                  // +0xf  frames left, 0xff = until the hit count is used up
+    const struct AttackShape* shape;    // +0x10
+    const struct AttackDefinition* definition;   // +0x14
+    uint8_t  testFlags;                 // +0x19 0x10 / 0x40 walls, 0x20 ground
+    uint8_t  byte1a;                    // +0x1a
+    uint8_t  surface;                   // +0x1b what the last test hit: 0 none or a record, 1 wall, 2 ground
+    float    hitPoint[3];               // +0x1c wall hit point
+    uint8_t  hitCount;                  // +0x28
+    uint8_t  rehitDelay;                // +0x29
+    uint8_t  tableKind;                 // +0x2a
+    uint8_t  hasPrevious;               // +0x2b previousPosition is valid
+    uint8_t* parent;                    // +0x2c the owner's own owner (+0x28), e.g. who fired a projectile
+    float    previousPosition[3];       // +0x30 swept sphere position of the last test
+} HitVolume;
+
 typedef struct GamePools {
     uint8_t  players[8][0x1100];        // 0x47bd30 per-player records (+3 index, +0xbb0, +0xbb4, +0xbc8 u16, +0xbd0, +0xf88..)
     uint8_t  region484530[0xa340];      // 0x484530
@@ -66,7 +90,7 @@ typedef struct GamePools {
     uint8_t  region39b740[0x15a70];     // 0x39b740
     uint8_t  region4c2dd0[0x60];        // 0x4c2dd0
     uint8_t  region4c2d30[0xa0];        // 0x4c2d30
-    uint8_t  region4747e0[0x7550];      // 0x4747e0
+    uint8_t  region4747e0[0x7550];      // 0x4747e0 (+0x2f00 wall object durability, +0x4f00 wall damage, +0x4f20 door records)
     uint8_t  region3bf590[0x2090];      // 0x3bf590
     uint8_t  region3bd500[0x2090];      // 0x3bd500
     uint8_t  region757370[0x848];       // 0x757370 (game.bin, 0x660530)
@@ -109,7 +133,6 @@ typedef struct GamePools {
     uint16_t wallContactKinds756900[8];        // 0x756900 0 = face contact, 1 = edge / vertex contact
     const uint8_t* wallHits756bd0[20];         // 0x756bd0 polygons that produced a contact in the current sweep
     uint8_t  dynamicWalls755e80[0x2f][0x38];   // 0x755e80 dynamic wall polygons (count gp-0x5fe0; func_005f54d0)
-    uint8_t  doorRecords479700[0x10][0x60];    // 0x479700 door / event object records: +0x21 state (func_00543810), +0x34 state (func_005f3070); base inferred from the 0x60 stride
     uint8_t  objectVolumes395890[0x20][0x68];   // 0x395890 object volume table (byte 0 priority, byte 1 bit 0 active, +2 u16 id; func_00545b90 / func_00546420)
     uint8_t  objectZones396590[4][0x1c];       // 0x396590 RDT section 0x10 second table (func_00545b90)
     uint16_t word396600;                       // 0x396600 object id when no volume holds the point (func_00545b90 / func_00546420)
@@ -118,8 +141,20 @@ typedef struct GamePools {
     uint32_t word396604;                       // 0x396604 section 0x10 trailer word 2 or-ed over 0x80000000 (func_00545b50)
     uint8_t  byte396608;                       // 0x396608 section 0x10 trailer word 4
     uint8_t  objectTable396e10[0x20][0x40];  // 0x396e10 room object table (byte 0 in use, +0x19 player bits, +0x1e height steps, +0x20 flags; func_0068aa90 / func_0068b270)
+    HitVolume  hitVolumes3bc500[0x40];         // 0x3bc500 attack hit volumes (func_005abb80)
+    HitVolume* hitVolumeStack387ed0[0x40];     // 0x387ed0 free hit volumes (count gp-0x61a0)
 } GamePools;
 
 extern GamePools g_pools;
+
+/* Door / event object record 0x479700 + slot * 0x60, inside region4747e0: +0x21 state (func_00543810),
+ * +0x2b hit this frame, +0x34 state (func_005f3070), +0x35 who hit it, +0x36 timer (func_005a8d00). */
+#define DOOR_RECORD(slot)          (g_pools.region4747e0 + 0x4f20 + (slot) * 0x60)
+/* 0x4776e0: durability of the 32 wall objects of a room (0..15 doors, 16..31 breakable walls). */
+#define WALL_DURABILITY(room, i)   (((int16_t*)(g_pools.region4747e0 + 0x2f00 + (room) * 0x40))[i])
+/* 0x4796e0: damage done to the wall objects of the current room in this frame. */
+#define WALL_DAMAGE(i)             (((int16_t*)(g_pools.region4747e0 + 0x4f00))[i])
+/* 0x490210: door state bit masks, six halfwords per room (one bit per door). */
+#define DOOR_FLAGS(room, kind)     (((uint16_t*)(g_pools.sessionBlock + 0x3a0 + (room) * 12))[kind])
 
 #endif
